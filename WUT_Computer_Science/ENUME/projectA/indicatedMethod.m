@@ -2,9 +2,15 @@ function x = indicatedMethod(Matrix, Vector) % Name of the method as in the text
 % x stands for obtained result
     checkIfMatrixIsSquareMatrix(Matrix);
     [Matrix, Vector, x] = solveSystem(Matrix, Vector);
-    norm(x)
+    errorBeforeResidualCorrection = norm(Matrix*x - Vector);
     x = iterativeResidualCorrection(Matrix, x, Vector); % Improve on the solution
-    norm(x)
+    disp("errorBeforeResidualCorrection")
+    disp(errorBeforeResidualCorrection);
+    disp("errorAfterResidualCorrection")
+    disp(norm(Matrix*x - Vector));
+    disp("A\b error:")
+    disp(norm(Matrix *  (Matrix \ Vector)  - Vector));
+
 end % end function
 
 function [Matrix, Vector, x] = solveSystem(Matrix, Vector)
@@ -93,14 +99,13 @@ function [Matrix, Vector, x] = backSubstitutionPhase(Columns, Matrix, Vector)
     end % end for
 end % end function
 
+
 function x = iterativeResidualCorrection(A, x, b)
     r = A*x - b;
-    euclideanNormOfR = norm(r);
-    new_euclideanNormOfR = euclideanNormOfR;    
-    while new_euclideanNormOfR <= euclideanNormOfR
-           euclideanNormOfR = new_euclideanNormOfR;
-           r = A*x - b;
-           x = x - r;
-           new_euclideanNormOfR = norm(r);
-    end
+    for i = 1 : 10
+        deltaX = solveSystem(A, r);
+        newX = x - deltaX;
+        r = A*newX - b;
+        x = newX;
+    end 
 end % end function
