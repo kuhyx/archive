@@ -1,7 +1,7 @@
 function x = jacobiMethod(Matrix, Vector)
     [L, D, U, initial_x, whichIterationAreWeOn, demandedTolerance, flag] = initializeValues(Matrix);
     [x, whichIterationAreWeOn, demandedTolerance] = jacobiLoop(Matrix, L, D, U, initial_x, whichIterationAreWeOn, demandedTolerance, Vector, flag);
-    dispFinalResults(demandedTolerance, whichIterationAreWeOn, Matrix, Vector);
+    dispFinalResults(x, demandedTolerance, whichIterationAreWeOn, Matrix, Vector);
 end
 
 function [L, D, U, initial_x, whichIterationAreWeOn, demandedTolerance, flag] = initializeValues(Matrix)
@@ -9,7 +9,9 @@ function [L, D, U, initial_x, whichIterationAreWeOn, demandedTolerance, flag] = 
     [L, D, U] = decomposeMatrix(Matrix);
     initial_x = ones(Rows, 1);
     whichIterationAreWeOn = 0;
-    demandedTolerance = 1e-10; % as per task description
+    demandedTolerance = 10e-10; % as per task description
+    % Minimal values I got: 3.202372833989376e-15 for both system of
+    % equations - original and task 2a)
     flag = 0;
 end
 
@@ -46,10 +48,11 @@ function [flag, demandedTolerance] = checkError(x, initial_x, demandedTolerance,
     currentError = norm(x - initial_x);
     if currentError <= demandedTolerance
         currentError = norm(Matrix*x-Vector);
+
         if currentError <= demandedTolerance % if sequence as per textbook
             flag = 1;
         else 
-            demandedTolerance = demandedTolerance * 2; % arbitrary value
+            demandedTolerance = demandedTolerance * 1; % arbitrary value
         end
     end
 end
@@ -60,11 +63,15 @@ function [initial_x, whichIterationAreWeOn, flag] = endOfLoop(x, whichIterationA
     flag = 0;
 end
  
-function dispFinalResults(demandedTolerance, whichIterationAreWeOn, Matrix, Vector)
+function dispFinalResults(x, demandedTolerance, whichIterationAreWeOn, Matrix, Vector)
     disp("Final demandedTolerance");
     disp(demandedTolerance);
     disp("Final Iteration: ");
     disp(whichIterationAreWeOn);
     disp("A\b matlab:");
     disp(Matrix \ Vector);
+    disp("Error:");
+    disp(norm(Matrix*x - Vector));
+    disp("A\b error:");
+    disp(norm(Matrix * (Matrix\Vector) - Vector));
 end
