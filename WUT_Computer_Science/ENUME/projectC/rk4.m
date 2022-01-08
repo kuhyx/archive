@@ -1,5 +1,5 @@
 % solve ODE system using RK4 with constant step size
-function [x, derivativesTable] = rk4(equations, initialValues, interval, stepSize, maxSteps)
+function [x, derivativesTable] = RK4(equations, initialValues, interval, stepSize, maxSteps)
     x = initialValues;
 
     derivativesTable = buildDerivatiesTable(x, equations);
