@@ -1,10 +1,56 @@
 \documentclass{report}
 \usepackage{fontspec}
-\setmainfont[Ligatures=TeX]{Adagio_Slab}
+\usepackage{mathptmx}
+\usepackage{anyfontsize}
+\usepackage{t1enc}
+\usepackage{kantlipsum}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{geometry}
+ \geometry{
+    inner=30mm,
+    outer=20mm,
+ }
+\graphicspath{ {./images/} }
+
+
+\newenvironment{centereq}[1][0.90]
+ {%
+  \trivlist
+  \centering
+  \setlength{\leftskip}{\dimexpr(\columnwidth-#1\columnwidth)/2\relax plus 1em}%
+  \setlength{\rightskip}{\leftskip}%
+  \item\relax
+ }
+ {\endtrivlist}
+
+
+
+ 
+\newfontfamily{\adagio}{Adagio_Slab}
 \begin{document} 
 \begin{titlepage}
+\begin{minipage}{0.8\textwidth}%
     \begin{center}
-    Politechnika Warszawska 2
+        {\fontsize{24}{24}\adagio Politechnika Warszawska }
+    
+    
+        \end{center}
+        \begin{center}
+            {\fontsize{12}{12}\adagio \addfontfeature{LetterSpace=41.0} Wydział Elektroniki i Technik Informacyjnych}
+            
+        \end{center}
+    \end{minipage}
+\begin{minipage}{0.1\textwidth}%
+    \includegraphics[width=25mm, height=25mm]{logo.jpg}%
+    \end{minipage}
+
+
+
+    \begin{center}
+        {\fontsize{43}{43}\adagio Praca dyplomowa inżynierska }
     \end{center}
+    
 \end{titlepage}
+
 \end{document}
