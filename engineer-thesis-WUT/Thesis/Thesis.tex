@@ -7,6 +7,13 @@
 \usepackage{graphicx}
 \usepackage{wrapfig}
 \usepackage{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{times}
+
+
  \geometry{
     inner=30mm,
     outer=20mm,
@@ -28,6 +35,10 @@
 
  
 \newfontfamily{\adagio}{Adagio_Slab}
+\newfontfamily{\adagioLight}{Adagio Slab Light}
+\newfontfamily{\helveticaLight}{/usr/share/fonts/HelveticaLt.ttf}
+\newfontfamily{\helvetica}{Helvetica.ttf}
+
 \begin{document} 
 \begin{titlepage}
 \begin{minipage}{0.8\textwidth}%
@@ -48,8 +59,16 @@
 
 
     \begin{center}
-        {\fontsize{43}{43}\adagio Praca dyplomowa inżynierska }
+        {\fontsize{43}{43}\adagioLight Praca dyplomowa inżynierska}
     \end{center}
+
+    \begin{center}
+        {\fontsize{12}{12}\helveticaLight na kierunku Computer Science} 
+    \end{center}
+
+    \begin{center}
+    {\fontsize{12}{12}\helveticaLight na specjalno{\adagioLight ś}ci Computer Systems and Networks  } 
+\end{center}
     
 \end{titlepage}
 
