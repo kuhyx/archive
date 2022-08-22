@@ -2,11 +2,16 @@
 % From specification:
 % kroj bezszeryfowy rozmiar 11
 % Druk dwustronny A4
+% Pod rozdzialy do trzech poziomow -> domyslnie zalatwione przez latexa 
+% Rozdzialy poziomu I od nowej strony -> domyslnie przez latexa 
+% Wyliczenia -> tylko kropka lub myslnik -> tylko kropka domylsnie przez latexa
+
 \usepackage{fontspec}
 \usepackage{anyfontsize}
 \usepackage{graphicx}
 \usepackage{geometry}
 \usepackage{leading}
+
 \usepackage{titleps}
 % From specification:
 % Tytuł tabeli
@@ -15,7 +20,21 @@
 % Czcionka bezszeryfowa rozmiar 9 -> footnotesize (see: https://www.sascha-frank.com/latex-font-size.html)
 % Podpis rysunku -> pod rysunkiem (manually by setting caption below table)
 % Źródło rysunku/tabeli -> Pod rysunkiem lub tabelą (manually by setting caption below table)
+% Przypis dolny -> numeracja ciagla w calej pracy, kroj bezszeryfowy analogiczy jak w tekscie, rozmiar 9
 \usepackage[font=footnotesize, justification=raggedright]{caption}
+
+% Kroj pisma tytulow glownych rozdzialow
+% pogrubiony bezszeryfowy -> wyzej
+% tytul 1 poziomu 14
+% tytul 2 poziomu 13
+% tytul 3 poziomu 12
+\usepackage{sectsty}
+\chapterfont{\fontsize{14}{14}\selectfont}
+
+\sectionfont{\fontsize{13}{13}\selectfont}
+
+\subsectionfont{\fontsize{12}{12}\selectfont}
+
 
 % From specification:
 % Numeracja tabel i rysunków:
@@ -146,6 +165,21 @@
     taest
 \end{table}
 
+\newpage 
+\chapter{Chapter}
+Chapter
+\section{section1}
+sekcja
+\subsection{subsection2}
+subsekcja
+\subsubsection{subsubsection3}
+subsubsekcja 
+
+\paragraph{paragraf}
+\begin{itemize}
+    \item test 
+    \item test
+\end{itemize}
 
 
 \end{document}
