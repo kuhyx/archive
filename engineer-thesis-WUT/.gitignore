@@ -12,3 +12,13 @@ Thesis/Thesis.toc
 Thesis/Thesis.out
 learnopengl.pdf
 Engine/glfw-3.3.8
+Thesis/missfont.log
+.gitignore
+Thesis/4_2022_zał 1_ Zarz_wymogi edytorskie_.pdf
+.gitignore
+Thesis/Thesis.synctex(busy)
+Thesis/4_2022_załącznik nr 4.pdf
+Thesis/Fonty
+dependencies/include/GLFW/glfw3.h
+dependencies/include/GLFW/glfw3native.h
+dependencies/library/libglfw3.a

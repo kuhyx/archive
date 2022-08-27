@@ -3,13 +3,20 @@
         {
             "type": "cppbuild",
             "label": "C/C++: g++-11 build active file",
-            "command": "/home/linuxbrew/.linuxbrew/bin/g++-11",
+            "command": "/usr/bin/g++",
             "args": [
+                "-lGL", "-lm", 
+                "-lX11", "-lpthread", "-lXi", "-lXrandr", "-ldl",
+                "-std=c++17",
                 "-fdiagnostics-color=always",
+                "-Wall",
                 "-g",
-                "${file}",
+                "-I${workspaceFolder}/dependencies/include",
+                "-LI${workspaceFolder}/dependencies/library",
+                "${workspaceFolder}/dependencies/library/libglfw3.a",
+                "${workspaceFolder}/Engine/engine/*.cpp",
                 "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                "${workspaceFolder}/app",
             ],
             "options": {
                 "cwd": "${fileDirname}"
