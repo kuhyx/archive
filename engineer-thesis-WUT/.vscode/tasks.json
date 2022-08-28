@@ -6,8 +6,11 @@
             "command": "/usr/bin/g++",
             "args": [
                 "-Wall",                                 "${workspaceFolder}/Engine/engine/*.cpp",
+                "${workspaceFolder}/Engine/engine/glad.c",
                 "-o",
-                "${workspaceFolder}/Engine/engine/match", "-lglfw", "-lGLU", "-lGL", "-lm", 
+                "${workspaceFolder}/Engine/engine/match", "-lglut", "-lglfw", "-lGLU", "-lGL", "-lm",
+                "-I${workspaceFolder}/dependencies/include",
+                 
 
             ],
             "options": {
