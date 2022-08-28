@@ -5,18 +5,10 @@
             "label": "C/C++: g++-11 build active file",
             "command": "/usr/bin/g++",
             "args": [
-                "-lGL", "-lm", 
-                "-lX11", "-lpthread", "-lXi", "-lXrandr", "-ldl",
-                "-std=c++17",
-                "-fdiagnostics-color=always",
-                "-Wall",
-                "-g",
-                "-I${workspaceFolder}/dependencies/include",
-                "-LI${workspaceFolder}/dependencies/library",
-                "${workspaceFolder}/dependencies/library/libglfw3.a",
-                "${workspaceFolder}/Engine/engine/*.cpp",
+                "-Wall",                                 "${workspaceFolder}/Engine/engine/*.cpp",
                 "-o",
-                "${workspaceFolder}/app",
+                "${workspaceFolder}/Engine/engine/match", "-lglfw", "-lGLU", "-lGL", "-lm", 
+
             ],
             "options": {
                 "cwd": "${fileDirname}"
