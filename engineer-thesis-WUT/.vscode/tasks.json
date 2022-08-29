@@ -5,11 +5,16 @@
             "label": "C/C++: g++-11 build active file",
             "command": "/usr/bin/g++",
             "args": [
+                "-g",
+                "-std=c++17",
+                "-I${workspaceFolder}/dependencies/include",
+                "-L${workspaceFolder}/dependencies/library",
                 "-Wall",                                 "${workspaceFolder}/Engine/engine/*.cpp",
                 "${workspaceFolder}/Engine/engine/glad.c",
                 "-o",
                 "${workspaceFolder}/Engine/engine/match", "-lglut", "-lglfw", "-lGLU", "-lGL", "-lm",
-                "-I${workspaceFolder}/dependencies/include",
+                "-ldl",
+                
                  
 
             ],
