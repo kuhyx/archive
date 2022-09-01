@@ -30,6 +30,27 @@ namespace constants
         GLfloat alpha = 1.0f;
     } LEARN_OPEN_GL_COLOR;
 
+    // we write vertex shader 
+    // version of glsl (since ogl 3.3 same as ogl so we pick 330)
+    // in this shader we just forward input data to shader output
+    inline const char *vertexShaderSource { "#version 330 core\n"
+    "layout (location = 0) in vec3 aPos;\n"
+    "void main()\n"
+    "{\n"
+    "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
+    "}\0" } ;
+
+    // write fragment shader
+    // we set the color of each pixel to be orange
+    inline const char *fragmentShaderSource {
+        "#version 330 core\n"
+        "out vec4 FragColor;\n"
+        "void main()\n"
+        "{\n"
+            "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+        "}\0"
+    };
+
 }
 
 #endif
