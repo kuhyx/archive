@@ -51,6 +51,17 @@ namespace constants
         "}\0"
     };
 
+    // we specify three vertices
+    // each of them with position in 3d space
+    // x y z
+    inline constexpr float TRIANGLE_VERTICES[] {
+        -0.5f, -0.5f, 0.0f,
+        0.5f, -0.5f, 0.0f,
+        0.0f,  0.5f, 0.0f
+    };
+
+    inline constexpr size_t TRIANGLE_VERTICES_SIZE = { sizeof(TRIANGLE_VERTICES) };
+
 }
 
 #endif
