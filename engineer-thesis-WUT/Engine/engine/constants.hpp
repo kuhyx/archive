@@ -62,6 +62,36 @@ namespace constants
 
     inline constexpr size_t TRIANGLE_VERTICES_SIZE = { sizeof(TRIANGLE_VERTICES) };
 
+    // compare with square done with only vertices:
+    /*
+    float vertices[] = {
+    // first triangle
+     0.5f,  0.5f, 0.0f,  // top right
+     0.5f, -0.5f, 0.0f,  // bottom right
+    -0.5f,  0.5f, 0.0f,  // top left 
+    // second triangle
+     0.5f, -0.5f, 0.0f,  // bottom right
+    -0.5f, -0.5f, 0.0f,  // bottom left
+    -0.5f,  0.5f, 0.0f   // top left
+    };
+    bottom right and top left is specified twice ! 
+    */
+    inline constexpr float SQUARE_VERTICES[] {
+        0.5f,  0.5f, 0.0f,  // top right
+        0.5f, -0.5f, 0.0f,  // bottom right
+        -0.5f, -0.5f, 0.0f,  // bottom left
+        -0.5f,  0.5f, 0.0f   // top left 
+    };
+
+    inline constexpr unsigned int SQUARE_INDICES[] {
+        0, 1, 3,   // first triangle
+        1, 2, 3    // second triangle
+    };
+
+    inline constexpr size_t SQUARE_INDICES_SIZE = { sizeof(SQUARE_INDICES) };
+
+    inline constexpr size_t SQUARE_VERTICES_SIZE = { sizeof(SQUARE_VERTICES) };
+
 }
 
 #endif
