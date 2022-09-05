@@ -1,10 +1,13 @@
 #ifndef CONSTANTS_HPP
+#define CONSTANTS_HPP
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include <string_view>
 
 namespace constants 
 {
+    inline constexpr int GLFW_MAJOR_VERSION { 3 };
+    inline constexpr int GLFW_MINOR_VERSION { 3 };
     // best practice is to use inline constexpr std::string_view but glfwCreateWindow takes only char* as input
     inline const char* MAIN_WINDOW_NAME { "Match" }; 
     inline constexpr int MAIN_WINDOW_WIDTH { 800 };
