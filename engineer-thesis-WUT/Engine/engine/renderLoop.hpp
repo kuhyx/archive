@@ -12,7 +12,9 @@ unsigned int generateBindVAO();
 void configureVertexAttribute();
 bool processInput(GLFWwindow *window, bool whatToDraw);
 
-template <class T> unsigned int copyVerticesMemory(const T vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget);
+
+unsigned int copyVerticesMemory(const float vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget);
+unsigned int copyVerticesMemory(const unsigned int vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget);
 
 
 #endif 

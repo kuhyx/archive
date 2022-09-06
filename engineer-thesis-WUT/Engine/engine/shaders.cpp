@@ -21,7 +21,7 @@ unsigned int linkShaderObjectsShaderProgram(unsigned int vertexShaders, unsigned
 
     // link shaders
     glLinkProgram(shaderProgram);
-    if(!shaderProgramLinkingSuccessful(shaderProgram)) return 0;
+    if(!shaderSuccessful(shaderProgram, false)) return 0;
 
     // activate program
     // after that every shader and rendering call will use this program object
@@ -32,6 +32,21 @@ unsigned int linkShaderObjectsShaderProgram(unsigned int vertexShaders, unsigned
     glDeleteShader(fragmentShader);
     if(shaderProgram == 0) print("Shader Program Linking Failed");
     return shaderProgram;
+}
+
+unsigned int compileShader(const GLenum shaderType, const char * shaderSource)
+{
+    // we create vertex shader and assign its id to shader variable
+    unsigned int shaderID;
+    shaderID = glCreateShader(shaderType);
+
+    // attach shader source code to shader object
+    // from left: shader object to compile, how many strings as source code, actual source code (we leave the 4th as NULL)
+    glShaderSource(shaderID, 1, &shaderSource, NULL);
+    // compile shader
+    glCompileShader(shaderID);
+    if(!shaderSuccessful(shaderID, true)) return 0;
+    return shaderID;
 }
 
 std::pair<unsigned int, unsigned int> compileShaders()
@@ -52,40 +67,32 @@ std::pair<unsigned int, unsigned int> compileShaders()
     return std::make_pair(vertexShader, fragmentShader);
 }
 
-int shaderCompilationSuccessful(const unsigned int shader)
+void shaderFailedMessage(const unsigned int shader, bool compilation)
 {
-    // check if compilation was successful
-    // int because glGetShaderiv requires int
-    int successfulCompilation;
-    // here we store info about compilation
     char infoLog[512];
-    // check if compilation was successful 
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &successfulCompilation);
-    // if not display compilation log
-    if(!successfulCompilation)
-    {
-        glGetShaderInfoLog(shader, sizeof(infoLog) / sizeof(infoLog[0]), NULL, infoLog);
-        std::cout << "ERROR vertex shader compilation failed \n" << infoLog << std::endl;
-    }
-    return successfulCompilation;
+    const size_t sizeOfInfoLog = sizeof(infoLog) / sizeof(infoLog[0]);
+    compilation ? 
+    glGetShaderInfoLog(shader, sizeOfInfoLog, NULL, infoLog) 
+    : glGetProgramInfoLog(shader, sizeOfInfoLog, NULL, infoLog);
+    std::cout << "ERROR vertex shader compilation failed \n" << infoLog << std::endl;
 }
 
-int shaderProgramLinkingSuccessful(const unsigned int shaderProgram)
+int shaderSuccessful(const unsigned int shader, const bool compilation) 
 {
     // check if compilation was successful
     // int because glGetShaderiv requires int
-    int successfulLinking;
+    int success;
     // here we store info about compilation
-    char infoLog[512];
     // check if compilation was successful 
-    glGetProgramiv(shaderProgram, GL_LINK_STATUS, &successfulLinking);
+    compilation ? 
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &success)
+    : glGetProgramiv(shader, GL_LINK_STATUS, &success);
     // if not display compilation log
-    if(!successfulLinking)
+    if(!success)
     {
-        glGetProgramInfoLog(shaderProgram, sizeof(infoLog) / sizeof(infoLog[0]), NULL, infoLog);
-        std::cout << "ERROR shaderProgram compilation failed \n" << infoLog << std::endl;
+        shaderFailedMessage(shader, compilation);
     }
-    return successfulLinking;
+    return success;
 }
 
 #endif

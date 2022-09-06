@@ -4,7 +4,7 @@
 
 void configureGLFW(const int GLFWMajorVersion, const int GLFWMinorVersion);
 void instantiateGLFWwindow();
-GLFWwindow* createWindowObject();
+const GLFWwindow* createWindowObject();
 int initializeGLAD();
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 void viewPort(GLFWwindow* window);

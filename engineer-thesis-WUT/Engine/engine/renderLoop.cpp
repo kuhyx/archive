@@ -21,24 +21,30 @@ bool processInput(GLFWwindow *window, bool whatToDraw)
     return whatToDraw;
 }
 
-unsigned int compileShader(const GLenum shaderType, const char * shaderSource)
-{
-    // we create vertex shader and assign its id to shader variable
-    unsigned int shaderID;
-    shaderID = glCreateShader(shaderType);
 
-    // attach shader source code to shader object
-    // from left: shader object to compile, how many strings as source code, actual source code (we leave the 4th as NULL)
-    glShaderSource(shaderID, 1, &shaderSource, NULL);
-    // compile shader
-    glCompileShader(shaderID);
-    if(!shaderCompilationSuccessful(shaderID)) return 0;
-    return shaderID;
+
+
+// https://stackoverflow.com/a/25680092
+unsigned int copyVerticesMemory(const float vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget)
+{
+    // stores vertices in gpu memory
+    unsigned int vertexBufferObject;
+    // this is open gl object so we refer it by its ID generated here and stored in vertexBufferObject variable
+    glGenBuffers(1, &vertexBufferObject);
+    // buffer type of vertex buffer object is GL_ARRAY_BUFFER
+    glBindBuffer(boundBufferTarget, vertexBufferObject);
+    // now whenever we change GL_ARRAY_BUFFER we change bound buffer vertexBufferObject
+
+    /* we copy vertex data into buffer memory
+    GL_STREAM_DRAW: the data is set only once and used by the GPU at most a few times.
+    GL_STATIC_DRAW: the data is set only once and used many times.
+    GL_DYNAMIC_DRAW: the data is changed a lot and used many times.
+    */
+    glBufferData(boundBufferTarget, sizeOfVertices, vertices, GL_STATIC_DRAW);
+    return vertexBufferObject;
 }
 
-template <typename T>
-// https://stackoverflow.com/a/25680092
-unsigned int copyVerticesMemory(const T vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget)
+unsigned int copyVerticesMemory(const unsigned int vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget)
 {
     // stores vertices in gpu memory
     unsigned int vertexBufferObject;

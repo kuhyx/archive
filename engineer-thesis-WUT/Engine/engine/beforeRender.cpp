@@ -30,11 +30,11 @@ void instantiateGLFWwindow() {
     configureGLFW(constants::GLFW_MAJOR_VERSION, constants::GLFW_MINOR_VERSION);
 }
 
-GLFWwindow* createWindowObject() {
+const GLFWwindow* createWindowObject() {
     // First two arguments are width and height 
     // Third is the name of the window
     // We ignore last two
-    GLFWwindow* window = glfwCreateWindow(constants::MAIN_WINDOW_WIDTH, constants::MAIN_WINDOW_HEIGHT, constants::MAIN_WINDOW_NAME, NULL, NULL);
+    const GLFWwindow* window = glfwCreateWindow(constants::MAIN_WINDOW_WIDTH, constants::MAIN_WINDOW_HEIGHT, constants::MAIN_WINDOW_NAME, NULL, NULL);
     return window;
 }
 
