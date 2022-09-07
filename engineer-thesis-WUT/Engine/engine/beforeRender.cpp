@@ -53,7 +53,7 @@ int initializeGLAD()
 }
 
 // resizes viewport when user resizes window
-void framebuffer_size_callback(GLFWwindow *window, int width, int height)
+void framebuffer_size_callback(GLFWwindow *window, const int width, const int height)
 {
     glViewport(0, 0, width, height);
 }

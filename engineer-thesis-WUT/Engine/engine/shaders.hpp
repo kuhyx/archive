@@ -6,11 +6,10 @@
 
 unsigned int linkShaderObjectsShaderProgram(unsigned int vertexShaders, unsigned int fragmentShader);
 std::pair<unsigned int, unsigned int> compileShaders();
-unsigned int compileShader(const GLenum shaderType, const char * shaderSource);
+unsigned int compileShader(const GLenum shaderType, const char *shaderSource);
 int shaderCompilationSuccessful(const unsigned int shader);
 int shaderProgramLinkingSuccessful(const unsigned int shaderProgram);
 int shaderSuccessful(const unsigned int shader, const bool compilation);
-void shaderFailedMessage(const unsigned int shader, bool compilation);
-
+void shaderFailedMessage(const unsigned int shader, const bool compilation);
 
 #endif
