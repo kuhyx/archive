@@ -4,7 +4,7 @@
 #include <GLFW/glfw3.h>
 #include <iostream>
 
-unsigned int linkShaderObjectsShaderProgram(unsigned int vertexShaders, unsigned int fragmentShader);
+unsigned int linkShaderObjectsShaderProgram(const unsigned int vertexShaders, const unsigned int fragmentShader);
 std::pair<unsigned int, unsigned int> compileShaders();
 unsigned int compileShader(const GLenum shaderType, const char *shaderSource);
 int shaderCompilationSuccessful(const unsigned int shader);

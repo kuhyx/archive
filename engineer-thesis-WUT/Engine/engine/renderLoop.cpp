@@ -89,7 +89,7 @@ unsigned int generateBindVAO()
     return vertexArrayObject;
 }
 
-void copyVerticesArray(unsigned int vertexBufferObject, const float vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget)
+void copyVerticesArray(const unsigned int vertexBufferObject, const float vertices[], const size_t sizeOfVertices, const GLenum boundBufferTarget)
 {
     // copy vertices array in array useful for OGL
     glBindBuffer(boundBufferTarget, vertexBufferObject);

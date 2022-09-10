@@ -6,13 +6,12 @@
 #include "constants.hpp"
 #include "misc.hpp"
 
-unsigned int linkShaderObjectsShaderProgram(unsigned int vertexShaders, unsigned int fragmentShader)
+unsigned int linkShaderObjectsShaderProgram(const unsigned int vertexShaders, const unsigned int fragmentShader)
 {
     // link shader objects into shader program
     // will store shader program id
-    unsigned int shaderProgram;
     // creates program
-    shaderProgram = glCreateProgram();
+    const unsigned int shaderProgram = glCreateProgram();
 
     // attachShaders
     glAttachShader(shaderProgram, vertexShaders);
