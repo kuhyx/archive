@@ -9,25 +9,19 @@
 #include "constants.hpp"
 #include "misc.hpp"
 
-int drawFigure(const bool whatToDraw)
+int drawFigure(const int whatToDraw)
 {
-    if (whatToDraw)
+    switch (whatToDraw)
     {
-        if (drawTriangle() == -1)
-        {
-            print("Error with drawing triangle! ");
-            return -1;
-        }
+    case 0:
+        return drawTriangle();
+    case 1:
+        return drawSquare();
+    case constants::MAX_DRAW_CALL:
+        return drawTriangle();
+    default:
+        throw "No function for this draw call";
     }
-    else
-    {
-        if (drawSquare() == -1)
-        {
-            print("Error with drawing square! ");
-            return -1;
-        }
-    }
-    return 0;
 }
 
 int drawSquare()

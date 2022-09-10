@@ -95,6 +95,8 @@ namespace constants
 
     inline constexpr size_t SQUARE_VERTICES_SIZE = { sizeof(SQUARE_VERTICES) };
 
+    inline constexpr int MAX_DRAW_CALL = { 2 };
+
 }
 
 #endif
