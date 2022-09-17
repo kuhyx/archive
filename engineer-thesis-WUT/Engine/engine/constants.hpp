@@ -33,6 +33,16 @@ namespace constants
         GLfloat alpha = 1.0f;
     } LEARN_OPEN_GL_COLOR;
 
+    // we send output from vertex shader (vertexColor)...
+    inline const char *VERTEX_SHADER_COLOR { "#version 330 core\n"
+    "layout (location = 0) in vec3 aPos;\n"
+    "out vec3 vertexColor;\n" // color output to fragment shader
+    "void main()\n"
+    "{\n"
+    "   gl_Position = vec4(aPos, 1.0);\n" // we directly give xyz of aPos as an argument
+    "   vertexColor = vec3(0.5, 0.0, 0.0);\n" // dark red color
+    "}\0" } ;
+    
     // we write vertex shader 
     // version of glsl (since ogl 3.3 same as ogl so we pick 330)
     // in this shader we just forward input data to shader output
@@ -42,6 +52,38 @@ namespace constants
     "{\n"
     "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
     "}\0" } ;
+
+    inline const char *VERTEX_SHADER_VERTICE_COLOR { "#version 330 core\n"
+    "layout (location = 0) in vec3 aPos;\n" // position has attribute position 0
+    "layout (location = 1) in vec3 aColor;\n" // color has attribute position 1
+    "out vec3 vertexColor;\n" // output a color to fragment shader
+    "void main()\n"
+    "{\n"
+    "   gl_Position = vec4(aPos, 1.0);\n"
+    "   vertexColor = aColor;\n"
+    "}\0" } ;
+
+        // ... to fragment shader (vertexColor)
+    inline const char *FRAGMENT_SHADER_COLOR_FROM_VERTEX {
+        "#version 330 core\n"
+        "out vec4 FragColor;\n"
+        "in vec3 vertexColor;\n" // from vertex
+        "void main()\n"
+        "{\n"
+            "FragColor = vec4(vertexColor, 1.0);\n"
+        "}\0"
+    };
+
+    // uniforms
+    inline const char *FRAGMENT_SHADER_UNIFORMS {
+        "#version 330 core\n"
+        "out vec4 FragColor;\n"
+        "uniform vec4 ourColor;\n" // set in OGL code
+        "void main()\n"
+        "{\n"
+            "FragColor = ourColor;\n"
+        "}\0"
+    };
 
     // write fragment shader
     // we set the color of each pixel to be orange
@@ -105,6 +147,15 @@ namespace constants
 
     inline constexpr size_t TRIANGLE_TWO_SIZE = { sizeof(TRIANGLE_TWO) };
 
+    inline constexpr float TRIANGLE_COLORS[] {
+        // positions         // colors
+        0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // bottom right
+        -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // bottom left
+        0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
+    };
+
+    inline constexpr size_t TRIANGLE_COLORS_SIZE = { sizeof(TRIANGLE_COLORS) };
+
 
     // compare with square done with only vertices:
     /*
@@ -136,7 +187,7 @@ namespace constants
 
     inline constexpr size_t SQUARE_VERTICES_SIZE = { sizeof(SQUARE_VERTICES) };
 
-    inline constexpr int MAX_DRAW_CALL = { 4 };
+    inline constexpr int MAX_DRAW_CALL = { 7 };
 
 }
 

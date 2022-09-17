@@ -77,5 +77,8 @@
     "ctime": "cpp",
     "ratio": "cpp"
   },
-  "C_Cpp.errorSquiggles": "Disabled"
+  "C_Cpp.errorSquiggles": "Disabled",
+  "cSpell.words": [
+    "VERTICE"
+  ]
 }
