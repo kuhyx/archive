@@ -49,16 +49,16 @@ unsigned int compileShader(const GLenum shaderType, const char *shaderSource)
     return shaderID;
 }
 
-std::pair<unsigned int, unsigned int> compileShaders()
+std::pair<unsigned int, unsigned int> compileShaders(const char* vertexShaderSource, const char* fragmentShaderSource)
 {
-    const unsigned int vertexShader = compileShader(GL_VERTEX_SHADER, constants::vertexShaderSource);
+    const unsigned int vertexShader = compileShader(GL_VERTEX_SHADER, vertexShaderSource);
     if (vertexShader == 0)
     {
         print("Vertex Shader Compilation Failed");
         return std::make_pair(0, 0);
     }
 
-    const unsigned int fragmentShader = compileShader(GL_FRAGMENT_SHADER, constants::fragmentShaderSource);
+    const unsigned int fragmentShader = compileShader(GL_FRAGMENT_SHADER, fragmentShaderSource);
     if (fragmentShader == 0)
     {
         print("Fragment Shader Compilation Failed");

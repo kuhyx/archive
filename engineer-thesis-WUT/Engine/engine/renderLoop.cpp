@@ -9,16 +9,24 @@
 #include "constants.hpp"
 #include "misc.hpp"
 
-bool processInput(GLFWwindow *window, const int whatToDraw)
+int processInput(GLFWwindow *window, const int whatToDraw)
 {
+    static bool locked = false;
+    const bool PRESSED_CHANGE_DRAW = (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS);
+
     // glfwGetKey takes window and key as an input and checks is currently being pressed
     // if the user pressed escape we close window
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
         glfwSetWindowShouldClose(window, true);
     if (glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS)
         glfwSetWindowShouldClose(window, true);
-    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+    if ( !PRESSED_CHANGE_DRAW ) 
+        locked = 0;
+    if ( PRESSED_CHANGE_DRAW && locked == 0 )
+    {
+        locked = 1;
         return (whatToDraw == constants::MAX_DRAW_CALL ? 0 : whatToDraw + 1);
+    }
     return whatToDraw;
 }
 
@@ -96,7 +104,7 @@ void copyVerticesArray(const unsigned int vertexBufferObject, const float vertic
     glBufferData(boundBufferTarget, sizeOfVertices, vertices, GL_STATIC_DRAW);
 }
 
-bool renderLoopInside(GLFWwindow *window, int whatToDraw)
+int renderLoopInside(GLFWwindow *window, int whatToDraw)
 {
     // input
     whatToDraw = processInput(window, whatToDraw);
@@ -119,6 +127,7 @@ bool renderLoopInside(GLFWwindow *window, int whatToDraw)
 
     // glfwPollEvents checks if any event (like mouse/keyboard input was triggered), updates window state and calls functions (which we register via callback methods)
     glfwPollEvents();
+
     return whatToDraw;
 }
 

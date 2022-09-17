@@ -36,7 +36,7 @@ namespace constants
     // we write vertex shader 
     // version of glsl (since ogl 3.3 same as ogl so we pick 330)
     // in this shader we just forward input data to shader output
-    inline const char *vertexShaderSource { "#version 330 core\n"
+    inline const char *VERTEX_SHADER_SOURCE { "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
     "void main()\n"
     "{\n"
@@ -45,12 +45,21 @@ namespace constants
 
     // write fragment shader
     // we set the color of each pixel to be orange
-    inline const char *fragmentShaderSource {
+    inline const char *FRAGMENT_SHADER_SOURCE {
         "#version 330 core\n"
         "out vec4 FragColor;\n"
         "void main()\n"
         "{\n"
             "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
+        "}\0"
+    };
+
+    inline const char *FRAGMENT_SHADER_SOURCE_YELLOW {
+        "#version 330 core\n"
+        "out vec4 FragColor;\n"
+        "void main()\n"
+        "{\n"
+            "FragColor = vec4(1.0f, 1.0f, 0.0f, 1.0f);\n"
         "}\0"
     };
 
@@ -64,6 +73,38 @@ namespace constants
     };
 
     inline constexpr size_t TRIANGLE_VERTICES_SIZE = { sizeof(TRIANGLE_VERTICES) };
+
+    inline constexpr float TRIANGLES_VERTICES[] {
+        // first triangle
+        -0.9f, -0.5f, 0.0f,  // left 
+        -0.0f, -0.5f, 0.0f,  // right
+        -0.45f, 0.5f, 0.0f,  // top 
+        // second triangle
+         0.0f, -0.5f, 0.0f,  // left
+         0.9f, -0.5f, 0.0f,  // right
+         0.45f, 0.5f, 0.0f   // top 
+    };
+
+    inline constexpr size_t TRIANGLES_VERTICES_SIZE = { sizeof(TRIANGLES_VERTICES) };
+
+    inline constexpr float TRIANGLE_ONE[] {
+        // first triangle
+        -0.9f, -0.5f, 0.0f,  // left 
+        -0.0f, -0.5f, 0.0f,  // right
+        -0.45f, 0.5f, 0.0f,  // top 
+    };
+
+    inline constexpr size_t TRIANGLE_ONE_SIZE = { sizeof(TRIANGLE_ONE) };
+
+    inline constexpr float TRIANGLE_TWO[] {
+        // second triangle
+         0.0f, -0.5f, 0.0f,  // left
+         0.9f, -0.5f, 0.0f,  // right
+         0.45f, 0.5f, 0.0f   // top 
+    };
+
+    inline constexpr size_t TRIANGLE_TWO_SIZE = { sizeof(TRIANGLE_TWO) };
+
 
     // compare with square done with only vertices:
     /*
@@ -95,7 +136,7 @@ namespace constants
 
     inline constexpr size_t SQUARE_VERTICES_SIZE = { sizeof(SQUARE_VERTICES) };
 
-    inline constexpr int MAX_DRAW_CALL = { 2 };
+    inline constexpr int MAX_DRAW_CALL = { 4 };
 
 }
 

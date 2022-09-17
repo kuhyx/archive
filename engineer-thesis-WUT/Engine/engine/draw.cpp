@@ -14,19 +14,26 @@ int drawFigure(const int whatToDraw)
     switch (whatToDraw)
     {
     case 0:
-        return drawTriangle();
+        return drawTriangle(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE);
     case 1:
-        return drawSquare();
+        return drawSquare(constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE);
+    case 2:
+        // Try to draw 2 triangles next to each other using glDrawArrays by adding more vertices to your data.
+        return drawTriangle(constants::TRIANGLES_VERTICES, constants::TRIANGLES_VERTICES_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE);
+    case 3:
+        // Now create the same 2 triangles using two different VAOs and VBOs for their data
+        return (drawTriangle(constants::TRIANGLE_ONE, constants::TRIANGLE_ONE_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE) == -1 || drawTriangle(constants::TRIANGLE_TWO, constants::TRIANGLE_TWO_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE) == -1);
     case constants::MAX_DRAW_CALL:
-        return drawTriangle();
+        // Create two shader programs where the second program uses a different fragment shader that outputs the color yellow; draw both triangles again where one outputs the color yellow
+        return (drawTriangle(constants::TRIANGLE_ONE, constants::TRIANGLE_ONE_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE) == -1 || drawTriangle(constants::TRIANGLE_TWO, constants::TRIANGLE_TWO_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE_YELLOW) == -1);
     default:
         throw "No function for this draw call";
     }
 }
 
-int drawSquare()
+int drawSquare(const char* vertexShaderSource, const char* fragmentShaderSource)
 {
-    const std::pair<unsigned int, unsigned int> shaders = compileShaders();
+    const std::pair<unsigned int, unsigned int> shaders = compileShaders(vertexShaderSource, fragmentShaderSource);
     if (shaders.first == 0 || shaders.second == 0)
         return -1;
 
@@ -54,11 +61,11 @@ void doDrawElements(const unsigned int shaderProgram, const unsigned int vertexA
     glBindVertexArray(0);
 }
 
-int drawTriangle()
+int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexShaderSource, const char* fragmentShaderSource)
 {
-    const unsigned int vertexBufferObject = copyVerticesMemory(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, GL_ARRAY_BUFFER);
+    const unsigned int vertexBufferObject = copyVerticesMemory(triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
 
-    const std::pair<unsigned int, unsigned int> shaders = compileShaders();
+    const std::pair<unsigned int, unsigned int> shaders = compileShaders(vertexShaderSource, fragmentShaderSource);
     if (shaders.first == 0 || shaders.second == 0)
         return -1;
 
@@ -68,12 +75,12 @@ int drawTriangle()
 
     configureVertexAttribute();
     const unsigned int vertexArrayObject = generateBindVAO();
-    copyVerticesArray(vertexBufferObject, constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, GL_ARRAY_BUFFER);
+    copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
 
     // set vertex attribute pointers
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
     glEnableVertexAttribArray(0);
-    doDrawArrays(shaderProgram, vertexArrayObject, GL_TRIANGLES, 0, 3);
+    doDrawArrays(shaderProgram, vertexArrayObject, GL_TRIANGLES, 0, triangleVerticesSize);
     return 0;
 }
 

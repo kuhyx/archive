@@ -5,7 +5,7 @@
 #include <iostream>
 
 unsigned int linkShaderObjectsShaderProgram(const unsigned int vertexShaders, const unsigned int fragmentShader);
-std::pair<unsigned int, unsigned int> compileShaders();
+std::pair<unsigned int, unsigned int> compileShaders(const char* vertexShaderSource, const char* fragmentShaderSource);
 unsigned int compileShader(const GLenum shaderType, const char *shaderSource);
 int shaderCompilationSuccessful(const unsigned int shader);
 int shaderProgramLinkingSuccessful(const unsigned int shaderProgram);
