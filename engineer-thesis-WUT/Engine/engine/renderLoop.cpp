@@ -11,10 +11,8 @@
 
 int processInput(GLFWwindow *window, const int whatToDraw)
 {
-    static bool lockedLeft = false;
-    static bool lockedRight = false;
-    const bool PRESSED_CHANGE_LEFT = (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS);
-    const bool PRESSED_CHANGE_RIGHT = (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS);
+    static bool locked = false;
+    const bool PRESSED_CHANGE_DRAW = (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS);
 
     // glfwGetKey takes window and key as an input and checks is currently being pressed
     // if the user pressed escape we close window
@@ -22,19 +20,12 @@ int processInput(GLFWwindow *window, const int whatToDraw)
         glfwSetWindowShouldClose(window, true);
     if (glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS)
         glfwSetWindowShouldClose(window, true);
-    if ( !PRESSED_CHANGE_LEFT ) 
-        lockedLeft = 0;
-    if ( !PRESSED_CHANGE_RIGHT ) 
-        lockedRight = 0;
-    if ( PRESSED_CHANGE_RIGHT && lockedRight == 0 )
+    if ( !PRESSED_CHANGE_DRAW ) 
+        locked = 0;
+    if ( PRESSED_CHANGE_DRAW && locked == 0 )
     {
-        lockedRight = 1;
+        locked = 1;
         return (whatToDraw == constants::MAX_DRAW_CALL ? 0 : whatToDraw + 1);
-    }
-        if ( PRESSED_CHANGE_LEFT && lockedLeft == 0 )
-    {
-        lockedLeft = 1;
-        return (whatToDraw == 0 ? constants::MAX_DRAW_CALL : whatToDraw - 1);
     }
     return whatToDraw;
 }
@@ -78,35 +69,21 @@ unsigned int copyVerticesMemory(const unsigned int vertices[], const size_t size
     return vertexBufferObject;
 }
 
-void configureVertexAttribute(const bool colorIncluded)
+void configureVertexAttribute()
 {
-    /* specify how OGL interprets vertex data
-    From left:
-    which vertex attribute we configure (from shader source code layout (location = 0))
-    size of vertex attribute (we use vec3 so it contains 3 values)
-    type of data of which vec consists of
-    should data be normalized, (useful when we use integer data)
-    space between vertex attributes, each position data is 3 times the size of float
-    offset of where position data begins in buffer
-    see: https://learnopengl.com/img/getting-started/vertex_attribute_pointer.png
-    vertex attribute data take data from memory managed by VBO bound to GL_ARRAY_BUFFER */
-    if(!colorIncluded) {
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
-        // enable vertex attribute
-        glEnableVertexAttribArray(0);
-        return;
-    }
-
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)0);
+    // specify how OGL interprets vertex data
+    // From left:
+    // which vertex attribute we configure (from shader source code layout (location = 0))
+    // size of vertex attribute (we use vec3 so it contains 3 values)
+    // type of data of which vec consists of
+    // should data be normalized, (useful when we use integer data)
+    // space between vertex attributes, each position data is 3 times the size of float
+    // offset of where position data begins in buffer
+    // see: https://learnopengl.com/img/getting-started/vertex_attribute_pointer.png
+    // vertex attribute data take data from memory managed by VBO bound to GL_ARRAY_BUFFER
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
     // enable vertex attribute
     glEnableVertexAttribArray(0);
-
-    /* we change attribute location, color values have size of 3 floats
-    we do not normalize values, in order to get the next attribute value in data array we need to move 6 floats, (3 for position and 3 for color), we also need to specify an offset, first we have position then after 3 floats we have color
-    https://learnopengl.com/img/getting-started/vertex_attribute_pointer_interleaved.png */
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)(3* sizeof(float)));
-    // enable vertex attribute
-    glEnableVertexAttribArray(1);
 }
 
 unsigned int generateBindVAO()
