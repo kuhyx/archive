@@ -33,35 +33,6 @@ namespace constants
         GLfloat alpha = 1.0f;
     } LEARN_OPEN_GL_COLOR;
 
-    inline const std::string_view VERTEX_SHADER_OUTPUT_FILE {
-        "./shaders/vertexShaderOutput.vs"
-    };
-
-    inline const std::string_view VERTEX_FIRST_SHADER {
-        "./shaders/firstShader.vs"
-    };
-
-    inline const std::string_view VERTEX_WITH_COLOR {
-    "./shaders/vertexWithColor.vs"
-    };
-
-    inline const std::string_view FRAGMENT_YELLOW {
-    "./shaders/yellow.fs"
-    };
-
-    inline const std::string_view FRAGMENT_ORANGE {
-        "./shaders/orange.fs"
-    };
-
-    inline const std::string_view FRAGMENT_COLOR_INPUT {
-        "./shaders/fragmentColorInput.fs"
-    };
-
-    inline const std::string_view FRAGMENT_UNIFORMS {
-        "./shaders/fragmentUniforms.fs"
-    };
-
-
     // we send output from vertex shader (vertexColor)...
     inline const char *VERTEX_SHADER_COLOR { "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
