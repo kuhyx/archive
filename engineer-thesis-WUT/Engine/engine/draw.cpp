@@ -9,6 +9,7 @@
 #include "shaders.hpp"
 #include "constants.hpp"
 #include "misc.hpp"
+#include "shader.hpp"
 
 int drawFigure(const int whatToDraw)
 {
@@ -33,24 +34,48 @@ int drawFigure(const int whatToDraw)
     case 6:
         // set color from opengl code to uniform value in fragment shader
         return drawTriangle(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_COLOR, constants::FRAGMENT_SHADER_UNIFORMS, false);
-    case constants::MAX_DRAW_CALL:
+    case 7:
         // set color from opengl code to uniform value in fragment shader
         return drawTriangle(constants::TRIANGLE_COLORS, constants::TRIANGLE_COLORS_SIZE, constants::VERTEX_SHADER_VERTICE_COLOR, constants::FRAGMENT_SHADER_COLOR_FROM_VERTEX, true);
+    case constants::MAX_DRAW_CALL:
+        // set color from opengl code to uniform value in fragment shader
+        return drawTriangleClass(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_SOURCE_FILENAME, constants::FRAGMENT_SHADER_SOURCE_FILENAME, false);
     default:
         throw "No function for this draw call";
     }
 }
 
-int drawSquare(const char* vertexShaderSource, const char* fragmentShaderSource)
+int drawTriangleClass(const float triangleVertices[], const size_t triangleVerticesSize, const std::string vertexPath, const std::string fragmentPath, const bool colorIncluded) 
+{
+    Shader ourShader(vertexPath, fragmentPath);
+    ourShader.use();
+    const unsigned int vertexBufferObject = copyVerticesMemory(triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
+    const unsigned int vertexArrayObject = generateBindVAO();
+    copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
+
+    // set vertex attribute pointers
+    configureVertexAttribute(colorIncluded);
+    doDrawArrays(ourShader.ID, vertexArrayObject, GL_TRIANGLES, 0, triangleVerticesSize);
+    return 0;
+}
+
+unsigned int getShaderProgram(const char* vertexShaderSource, const char* fragmentShaderSource) 
 {
     const std::pair<unsigned int, unsigned int> shaders = compileShaders(vertexShaderSource, fragmentShaderSource);
     if (shaders.first == 0 || shaders.second == 0)
-        return -1;
+        return 0;
 
     const unsigned int shaderProgram = linkShaderObjectsShaderProgram(shaders.first, shaders.second);
     if (shaderProgram == 0)
-        return -1;
+        return 0;
+    return shaderProgram;
+}
 
+int drawSquare(const char* vertexShaderSource, const char* fragmentShaderSource)
+{
+    const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
+    if (shaderProgram == 0)
+        return -1;
     const unsigned int VAO = generateBindVAO();
     copyVerticesMemory(constants::SQUARE_VERTICES, constants::SQUARE_VERTICES_SIZE, GL_ARRAY_BUFFER);
     copyVerticesMemory(constants::SQUARE_INDICES, constants::SQUARE_INDICES_SIZE, GL_ELEMENT_ARRAY_BUFFER);
@@ -72,16 +97,12 @@ void doDrawElements(const unsigned int shaderProgram, const unsigned int vertexA
 
 int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded)
 {
-    const unsigned int vertexBufferObject = copyVerticesMemory(triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
-
-    const std::pair<unsigned int, unsigned int> shaders = compileShaders(vertexShaderSource, fragmentShaderSource);
-    if (shaders.first == 0 || shaders.second == 0)
-        return -1;
-
-    const unsigned int shaderProgram = linkShaderObjectsShaderProgram(shaders.first, shaders.second);
+    
+    const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
     if (shaderProgram == 0)
-        return -1;
-
+            return -1;
+            
+    const unsigned int vertexBufferObject = copyVerticesMemory(triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
     const unsigned int vertexArrayObject = generateBindVAO();
     copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
 

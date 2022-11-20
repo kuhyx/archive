@@ -27,6 +27,7 @@
     "**/.vscode/**"
   ],
   "files.associations": {
+    "*.ejs": "html",
     "array": "cpp",
     "atomic": "cpp",
     "bit": "cpp",
@@ -75,7 +76,10 @@
     "typeinfo": "cpp",
     "chrono": "cpp",
     "ctime": "cpp",
-    "ratio": "cpp"
+    "ratio": "cpp",
+    "compare": "cpp",
+    "concepts": "cpp",
+    "numbers": "cpp"
   },
   "C_Cpp.errorSquiggles": "Disabled",
   "cSpell.words": [

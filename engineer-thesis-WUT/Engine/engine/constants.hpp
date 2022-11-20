@@ -53,6 +53,10 @@ namespace constants
     "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
     "}\0" } ;
 
+    inline const std::string VERTEX_SHADER_SOURCE_FILENAME {
+        "Engine/engine/Shaders/vertexShaderSource.vert"
+    };
+
     inline const char *VERTEX_SHADER_VERTICE_COLOR { "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n" // position has attribute position 0
     "layout (location = 1) in vec3 aColor;\n" // color has attribute position 1
@@ -95,6 +99,12 @@ namespace constants
             "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);\n"
         "}\0"
     };
+
+    inline const std::string FRAGMENT_SHADER_SOURCE_FILENAME {
+        "Engine/engine/Shaders/fragmentShaderSource.frag"
+    };
+
+
 
     inline const char *FRAGMENT_SHADER_SOURCE_YELLOW {
         "#version 330 core\n"
@@ -174,20 +184,20 @@ namespace constants
     inline constexpr float SQUARE_VERTICES[] {
         0.5f,  0.5f, 0.0f,  // top right
         0.5f, -0.5f, 0.0f,  // bottom right
-        -0.5f, -0.5f, 0.0f,  // bottom left
-        -0.5f,  0.5f, 0.0f   // top left 
+        -0.25f, -0.5f, 0.0f,  // bottom left
+        -0.25f,  0.5f, 0.0f   // top left 
     };
 
     inline constexpr unsigned int SQUARE_INDICES[] {
         0, 1, 3,   // first triangle
-        1, 2, 3    // second triangle
+        1, 2, 3,    // second triangle
     };
 
     inline constexpr size_t SQUARE_INDICES_SIZE = { sizeof(SQUARE_INDICES) };
 
     inline constexpr size_t SQUARE_VERTICES_SIZE = { sizeof(SQUARE_VERTICES) };
 
-    inline constexpr int MAX_DRAW_CALL = { 7 };
+    inline constexpr int MAX_DRAW_CALL = { 8 };
 
 }
 
