@@ -9,7 +9,7 @@
 #include "shaders.hpp"
 #include "constants.hpp"
 #include "misc.hpp"
-#include "shader.h"
+#include "shader.hpp"
 
 int drawFigure(const int whatToDraw)
 {
