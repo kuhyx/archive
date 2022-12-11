@@ -37,7 +37,7 @@ GLFWwindow *createWindowObject()
     // First two arguments are width and height
     // Third is the name of the window
     // We ignore last two
-    GLFWwindow *window = glfwCreateWindow(constants::MAIN_WINDOW_WIDTH, constants::MAIN_WINDOW_HEIGHT, constants::MAIN_WINDOW_NAME, NULL, NULL);
+    GLFWwindow *window = glfwCreateWindow(constants::MAIN_WINDOW_WIDTH, constants::MAIN_WINDOW_HEIGHT, constants::MAIN_WINDOW_NAME, nullptr, nullptr);
     return window;
 }
 
@@ -78,7 +78,7 @@ GLFWwindow *prepareForRender()
     GLFWwindow *window = createWindowObject();
     // function returns GLFWWindow object
 
-    if (window == NULL)
+    if (window == nullptr)
     {
         print("Failed to create GLFW window");
         glfwTerminate();
@@ -88,7 +88,7 @@ GLFWwindow *prepareForRender()
     glfwMakeContextCurrent(window);
 
     if (initializeGLAD() == -1)
-        return NULL;
+        return nullptr;
     viewPort(window);
     return window;
 }

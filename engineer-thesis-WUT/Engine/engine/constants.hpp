@@ -52,9 +52,9 @@ namespace constants
     "{\n"
     "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
     "}\0" } ;
-
-    inline const std::string VERTEX_SHADER_SOURCE_FILENAME {
-        "Engine/engine/Shaders/vertexShaderSource.vert"
+    
+    inline const char* VERTEX_SHADER_SOURCE_FILENAME {
+        "./Shaders/vertexShaderSource.vs"
     };
 
     inline const char *VERTEX_SHADER_VERTICE_COLOR { "#version 330 core\n"
@@ -100,8 +100,8 @@ namespace constants
         "}\0"
     };
 
-    inline const std::string FRAGMENT_SHADER_SOURCE_FILENAME {
-        "Engine/engine/Shaders/fragmentShaderSource.frag"
+    inline const char*  FRAGMENT_SHADER_SOURCE_FILENAME {
+        "./Shaders/fragmentShaderSource.fs"
     };
 
 

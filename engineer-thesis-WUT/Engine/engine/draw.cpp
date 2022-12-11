@@ -9,14 +9,14 @@
 #include "shaders.hpp"
 #include "constants.hpp"
 #include "misc.hpp"
-#include "shader.hpp"
+#include "shader.h"
 
 int drawFigure(const int whatToDraw)
 {
     switch (whatToDraw)
     {
     case 0:
-        return drawTriangle(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE, false);
+        return drawTriangleClass(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_SOURCE_FILENAME, constants::FRAGMENT_SHADER_SOURCE_FILENAME, false);
     case 1:
         return drawSquare(constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE);
     case 2:
@@ -45,7 +45,19 @@ int drawFigure(const int whatToDraw)
     }
 }
 
-int drawTriangleClass(const float triangleVertices[], const size_t triangleVerticesSize, const std::string vertexPath, const std::string fragmentPath, const bool colorIncluded) 
+unsigned int getShaderProgram(const char* vertexShaderSource, const char* fragmentShaderSource) 
+{
+    const std::pair<unsigned int, unsigned int> shaders = compileShaders(vertexShaderSource, fragmentShaderSource);
+    if (shaders.first == 0 || shaders.second == 0)
+        return 0;
+
+    const unsigned int shaderProgram = linkShaderObjectsShaderProgram(shaders.first, shaders.second);
+    if (shaderProgram == 0)
+        return 0;
+    return shaderProgram;
+}
+
+int drawTriangleClass(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexPath, const char* fragmentPath, const bool colorIncluded) 
 {
     Shader ourShader(vertexPath, fragmentPath);
     ourShader.use();
@@ -59,16 +71,21 @@ int drawTriangleClass(const float triangleVertices[], const size_t triangleVerti
     return 0;
 }
 
-unsigned int getShaderProgram(const char* vertexShaderSource, const char* fragmentShaderSource) 
+int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded)
 {
-    const std::pair<unsigned int, unsigned int> shaders = compileShaders(vertexShaderSource, fragmentShaderSource);
-    if (shaders.first == 0 || shaders.second == 0)
-        return 0;
-
-    const unsigned int shaderProgram = linkShaderObjectsShaderProgram(shaders.first, shaders.second);
+    
+    const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
     if (shaderProgram == 0)
-        return 0;
-    return shaderProgram;
+            return -1;
+            
+    const unsigned int vertexBufferObject = copyVerticesMemory(triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
+    const unsigned int vertexArrayObject = generateBindVAO();
+    copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
+
+    // set vertex attribute pointers
+    configureVertexAttribute(colorIncluded);
+    doDrawArrays(shaderProgram, vertexArrayObject, GL_TRIANGLES, 0, triangleVerticesSize);
+    return 0;
 }
 
 int drawSquare(const char* vertexShaderSource, const char* fragmentShaderSource)
@@ -95,22 +112,7 @@ void doDrawElements(const unsigned int shaderProgram, const unsigned int vertexA
     glBindVertexArray(0);
 }
 
-int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded)
-{
-    
-    const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
-    if (shaderProgram == 0)
-            return -1;
-            
-    const unsigned int vertexBufferObject = copyVerticesMemory(triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
-    const unsigned int vertexArrayObject = generateBindVAO();
-    copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
 
-    // set vertex attribute pointers
-    configureVertexAttribute(colorIncluded);
-    doDrawArrays(shaderProgram, vertexArrayObject, GL_TRIANGLES, 0, triangleVerticesSize);
-    return 0;
-}
 
 void updateUniformColor(const unsigned int shaderProgram, const GLchar* uniformName)
 {

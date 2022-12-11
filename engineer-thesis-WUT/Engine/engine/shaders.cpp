@@ -40,8 +40,8 @@ unsigned int compileShader(const GLenum shaderType, const char *shaderSource)
     const unsigned int shaderID = glCreateShader(shaderType);
 
     // attach shader source code to shader object
-    // from left: shader object to compile, how many strings as source code, actual source code (we leave the 4th as NULL)
-    glShaderSource(shaderID, 1, &shaderSource, NULL);
+    // from left: shader object to compile, how many strings as source code, actual source code (we leave the 4th as nullptr)
+    glShaderSource(shaderID, 1, &shaderSource, nullptr);
     // compile shader
     glCompileShader(shaderID);
     if (!shaderSuccessful(shaderID, true))
@@ -71,8 +71,8 @@ void shaderFailedMessage(const unsigned int shader, const bool compilation)
 {
     char infoLog[512];
     const size_t sizeOfInfoLog = sizeof(infoLog) / sizeof(infoLog[0]);
-    compilation ? glGetShaderInfoLog(shader, sizeOfInfoLog, NULL, infoLog)
-                : glGetProgramInfoLog(shader, sizeOfInfoLog, NULL, infoLog);
+    compilation ? glGetShaderInfoLog(shader, sizeOfInfoLog, nullptr, infoLog)
+                : glGetProgramInfoLog(shader, sizeOfInfoLog, nullptr, infoLog);
     std::cout << "ERROR vertex shader compilation failed \n"
               << infoLog << std::endl;
 }

@@ -17,7 +17,7 @@ int main()
 {
     // changed in glfwWindowShouldClose
     GLFWwindow *window = prepareForRender();
-    if (window == NULL)
+    if (window == nullptr)
         return -1;
     renderLoop(window);
 
