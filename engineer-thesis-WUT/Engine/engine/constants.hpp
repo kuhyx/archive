@@ -42,6 +42,12 @@ namespace constants
     "   gl_Position = vec4(aPos, 1.0);\n" // we directly give xyz of aPos as an argument
     "   vertexColor = vec3(0.5, 0.0, 0.0);\n" // dark red color
     "}\0" } ;
+
+    inline const char*  VERTEX_SHADER_COLOR_FILENAME {
+        "./Shaders/vertexShaderColor.vs"
+    };
+
+    
     
     // we write vertex shader 
     // version of glsl (since ogl 3.3 same as ogl so we pick 330)
@@ -67,6 +73,10 @@ namespace constants
     "   vertexColor = aColor;\n"
     "}\0" } ;
 
+    inline const char*  VERTEX_SHADER_VERTICE_COLOR_FILENAME {
+        "./Shaders/vertexShaderVerticeColor.vs"
+    };
+
         // ... to fragment shader (vertexColor)
     inline const char *FRAGMENT_SHADER_COLOR_FROM_VERTEX {
         "#version 330 core\n"
@@ -78,6 +88,10 @@ namespace constants
         "}\0"
     };
 
+    inline const char*  FRAGMENT_SHADER_COLOR_FROM_VERTEX_FILENAME {
+        "./Shaders/fragmentShaderColorFromVertex.fs"
+    };
+
     // uniforms
     inline const char *FRAGMENT_SHADER_UNIFORMS {
         "#version 330 core\n"
@@ -87,6 +101,10 @@ namespace constants
         "{\n"
             "FragColor = ourColor;\n"
         "}\0"
+    };
+
+    inline const char*  FRAGMENT_SHADER_UNIFORMS_FILENAME {
+        "./Shaders/fragmentShaderUniforms.fs"
     };
 
     // write fragment shader
@@ -113,6 +131,10 @@ namespace constants
         "{\n"
             "FragColor = vec4(1.0f, 1.0f, 0.0f, 1.0f);\n"
         "}\0"
+    };
+
+    inline const char*  FRAGMENT_SHADER_SOURCE_YELLOW_FILENAME {
+        "./Shaders/fragmentShaderSourceYellow.fs"
     };
 
     // we specify three vertices
