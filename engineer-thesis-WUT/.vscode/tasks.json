@@ -15,10 +15,7 @@
                 "${workspaceFolder}/Engine/engine/glad.c",
                 "-o",
                 "${workspaceFolder}/Engine/engine/match", "-lglut", "-lglfw", "-lGLU", "-lGL", "-lm",
-                "-ldl",
-                
-                 
-
+                "-ldl"
             ],
             "options": {
                 "cwd": "${fileDirname}"

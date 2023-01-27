@@ -31,5 +31,6 @@ private:
     // utility function for checking shader compilation/linking errors.
     // ------------------------------------------------------------------------
     void checkCompileErrors(unsigned int shader, std::string type);
+    void compileErrorsMessage(const unsigned int shader, const bool compilation, const std::string type, const std::string errorMessage);
 };
 #endif

@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string_view>
 
+
 namespace constants 
 {
     inline constexpr int GLFW_MAJOR_VERSION { 3 };
@@ -47,7 +48,13 @@ namespace constants
         "./Shaders/vertexShaderColor.vs"
     };
 
-    
+    inline const char* VERTEX_SHADER_UPSIDE_DOWN_FILENAME {
+        "./Shaders/vertexShaderUpsideDown.vs"
+    };
+
+        inline const char* VERTEX_SHADER_OFFSET_FILENAME {
+        "./Shaders/vertexShaderOffset.vs"
+    };
     
     // we write vertex shader 
     // version of glsl (since ogl 3.3 same as ogl so we pick 330)
@@ -75,6 +82,14 @@ namespace constants
 
     inline const char*  VERTEX_SHADER_VERTICE_COLOR_FILENAME {
         "./Shaders/vertexShaderVerticeColor.vs"
+    };
+
+    inline const char* VERTEX_SHADER_TASK_THREE_FILENAME {
+        "./Shaders/vertexShaderTaskThree.vs"
+    };
+
+    inline const char* FRAGMENT_SHADER_TASK_THREE_FILENAME {
+        "./Shaders/fragmentShaderTaskThree.fs"
     };
 
         // ... to fragment shader (vertexColor)
@@ -219,7 +234,7 @@ namespace constants
 
     inline constexpr size_t SQUARE_VERTICES_SIZE = { sizeof(SQUARE_VERTICES) };
 
-    inline constexpr int MAX_DRAW_CALL = { 8 };
+    inline constexpr int MAX_DRAW_CALL = { 10 };
 
 }
 
