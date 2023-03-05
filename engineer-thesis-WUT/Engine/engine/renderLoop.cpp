@@ -78,7 +78,7 @@ unsigned int copyVerticesMemory(const unsigned int vertices[], const size_t size
     return vertexBufferObject;
 }
 
-void configureVertexAttribute(const bool colorIncluded)
+void configureVertexAttribute(const bool colorIncluded, const bool textureIncluded)
 {
     /* specify how OGL interprets vertex data
     From left:
@@ -97,16 +97,38 @@ void configureVertexAttribute(const bool colorIncluded)
         return;
     }
 
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)0);
-    // enable vertex attribute
-    glEnableVertexAttribArray(0);
+
 
     /* we change attribute location, color values have size of 3 floats
     we do not normalize values, in order to get the next attribute value in data array we need to move 6 floats, (3 for position and 3 for color), we also need to specify an offset, first we have position then after 3 floats we have color
     https://learnopengl.com/img/getting-started/vertex_attribute_pointer_interleaved.png */
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)(3* sizeof(float)));
-    // enable vertex attribute
-    glEnableVertexAttribArray(1);
+    
+    if(colorIncluded && !textureIncluded) {
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)0);
+        // enable vertex attribute
+        glEnableVertexAttribArray(0);
+
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)(3* sizeof(float)));
+        // enable vertex attribute
+        glEnableVertexAttribArray(1);
+        return;
+    }
+
+    // Since we've added an extra vertex attribute we again have to notify OpenGL of the new vertex format
+    // this time for textures we add just 2 more attributes and not 3 as with color
+    if(textureIncluded) {
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)0);
+        // enable vertex attribute
+        glEnableVertexAttribArray(0);
+
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void *)(3* sizeof(float)));
+        // enable vertex attribute
+        glEnableVertexAttribArray(1);
+
+        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
+        glEnableVertexAttribArray(2); 
+        return; 
+    }
 }
 
 unsigned int generateBindVAO()

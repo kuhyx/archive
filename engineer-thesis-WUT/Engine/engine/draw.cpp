@@ -10,6 +10,7 @@
 #include "constants.hpp"
 #include "misc.hpp"
 #include "shader.hpp"
+#include "textures.hpp"
 
 int drawFigure(const int whatToDraw)
 {
@@ -45,10 +46,12 @@ int drawFigure(const int whatToDraw)
         // offset triangle
         offsetsStruct offsets = offsetsStruct();
         offsets.xOffset = 0.5f;
-        return drawTriangleClass(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_OFFSET_FILENAME, constants::FRAGMENT_SHADER_SOURCE_FILENAME, false, offsets);
+        return drawTriangleClass(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_OFFSET_FILENAME, constants::FRAGMENT_SHADER_SOURCE_FILENAME, false, false, offsets);
     }
-    case constants::MAX_DRAW_CALL:
+    case 10:
         return drawTriangleClass(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_TASK_THREE_FILENAME, constants::FRAGMENT_SHADER_TASK_THREE_FILENAME);
+    case constants::MAX_DRAW_CALL: 
+        return drawTriangleClass(constants::POSITION_COLOR_TEXTURE, constants::POSITION_COLOR_TEXTURE_SIZE, constants::VERTEX_SHADER_TEXTURE_FILENAME, constants::FRAGMENT_SHADER_TEXTURE_FILENAME, true, true);
     default:
         throw "No function for this draw call";
     }
@@ -72,7 +75,7 @@ void setOffsets(Shader shader, const offsetsStruct offsets) {
     shader.setFloat("zOffset", offsets.zOffset);
 }
 
-int drawTriangleClass(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexPath, const char* fragmentPath, const bool colorIncluded, const offsetsStruct offsets) 
+int drawTriangleClass(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexPath, const char* fragmentPath, const bool colorIncluded, const bool textureIncluded, const offsetsStruct offsets) 
 {
     // In your CPP file:
     // ======================
@@ -87,12 +90,12 @@ int drawTriangleClass(const float triangleVertices[], const size_t triangleVerti
     copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
 
     // set vertex attribute pointers
-    configureVertexAttribute(colorIncluded);
+    configureVertexAttribute(colorIncluded, textureIncluded);
     doDrawArrays(ourShader.ID, vertexArrayObject, GL_TRIANGLES, 0, triangleVerticesSize);
     return 0;
 }
 
-int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded)
+int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded, const bool textureIncluded)
 {
     
     const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
@@ -104,7 +107,7 @@ int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSi
     copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
 
     // set vertex attribute pointers
-    configureVertexAttribute(colorIncluded);
+    configureVertexAttribute(colorIncluded, textureIncluded);
     doDrawArrays(shaderProgram, vertexArrayObject, GL_TRIANGLES, 0, triangleVerticesSize);
     return 0;
 }
@@ -119,7 +122,7 @@ int drawSquare(const char* vertexShaderSource, const char* fragmentShaderSource)
     copyVerticesMemory(constants::SQUARE_INDICES, constants::SQUARE_INDICES_SIZE, GL_ELEMENT_ARRAY_BUFFER);
 
     // set vertex attribute pointers
-    configureVertexAttribute(false);
+    configureVertexAttribute(false, false);
 
     doDrawElements(shaderProgram, VAO, GL_TRIANGLES, GL_UNSIGNED_INT, std::size(constants::SQUARE_INDICES));
     return 0;
@@ -134,7 +137,7 @@ int drawSquareClass(const char* vertexPath, const char* fragmentPath)
     copyVerticesArray(vertexBufferObject, constants::SQUARE_VERTICES, constants::SQUARE_VERTICES_SIZE, GL_ARRAY_BUFFER);
 
     // set vertex attribute pointers
-    configureVertexAttribute(false);
+    configureVertexAttribute(false, false);
     doDrawArrays(ourShader.ID, vertexArrayObject, GL_TRIANGLES, 0, constants::SQUARE_VERTICES_SIZE);
     return 0;
 }
@@ -172,12 +175,21 @@ void doDrawArrays(const unsigned int shaderProgram, const unsigned int vertexArr
     // use shader program to render an object
     glUseProgram(shaderProgram);
     updateUniformColor(shaderProgram, "ourColor");
+    const unsigned int texture = generateTexture("./assets/Preview.png", 500, 500, 3);
+    glBindTexture(GL_TEXTURE_2D, texture);
     glBindVertexArray(vertexArrayObject);
     // From left:
     // primitive type we want to draw
     // starting index of vertex array
     // how many vertices we want to draw
     glDrawArrays(drawArrayMode, firstIndex, numberOfIndicesToBeRendered);
+}
+
+int drawTexture() {
+    // we added new vertex attribute and need to inform opengl that we done so
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
+    glEnableVertexAttribArray(2);
+    return -1;
 }
 
 #endif
