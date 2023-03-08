@@ -1,0 +1,19 @@
+{
+    "recommendations": [
+        "aaron-bond.better-comments",
+        "ms-vscode.cpptools",
+        "jbenden.c-cpp-flylint",
+        "ms-vscode.cpptools-themes",
+        "twxs.cmake",
+        "ms-vscode.cmake-tools",
+        "stackbreak.comment-divider",
+        "donjayamanne.githistory",
+        "james-yu.latex-workshop",
+        "ms-vscode.makefile-tools",
+        "pkief.material-icon-theme",
+        "ms-vscode-remote.vscode-remote-extensionpack",
+        "slevesque.shader",
+        "henriiik.vscode-sort",
+        "hbenl.test-adapter-converter"
+    ]
+}
