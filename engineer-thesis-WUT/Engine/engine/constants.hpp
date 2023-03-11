@@ -106,7 +106,7 @@ namespace constants
     };
 
     inline const char* FRAGMENT_SHADER_TEXTURE_FILENAME {
-        ".Shaders/fragmentShaderTexture.fs"
+        "./Shaders/fragmentShaderTexture.fs"
     };
 
     // we specify three vertices
