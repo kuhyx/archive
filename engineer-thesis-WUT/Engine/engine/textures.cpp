@@ -81,37 +81,65 @@ unsigned char *loadTexture(const char* texturePath, int textureWidth, int textur
     return data;
 }
 
-unsigned int generateTexture(const char* texturePath, const int textureWidth, const int textureHeight, const int colorChannels) {
+unsigned int generateAndBindTexture(const GLenum textureTarget, const GLsizei numberOfTextures ) {
     unsigned int texture;
     // first argument is how many textures we want to generate
     // second is an array of unsigned int in which we will store id of those textures  
-    glGenTextures(1, &texture);
+    glGenTextures(numberOfTextures, &texture);
     // then we bind texture
-    glBindTexture(GL_TEXTURE_2D, texture);  
+    glBindTexture(textureTarget, texture); 
+    return texture;
+}
+
+unsigned int loadAndBindTextureFile(unsigned int texture, const char* texturePath, const int textureWidth, const int textureHeight, const int colorChannels) {
 
     unsigned char *data = loadTexture(texturePath, textureWidth, textureHeight, colorChannels);
     if(data) {
-    // generate texture
-    /*
-        first argument is texture target, setting it to GL_TEXTURE_2D will only affect 2D targets and not 1D or 3D
-        2nd is mipmap level for which to create texture, base level is 0
-        3rd is in what format we want to store texture (our image has only rgb values so rgb)
-        4th and 5th are the width and height of texture 
-        6th argument is always 0 (legacy, its called border parameter)
-        7th and 8th are the format and datatype of source image, we store the image data as chars (bytes) so we pass that 
-        9th last argument is actual data of the texture
-    */
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, textureWidth, textureHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-    glGenerateMipmap(GL_TEXTURE_2D);
-    // after generating texture, lets free the memory from image 
-    stbi_image_free(data);
-    return texture;
+        // generate texture
+        /*
+            first argument is texture target, setting it to GL_TEXTURE_2D will only affect 2D targets and not 1D or 3D
+            2nd is mipmap level for which to create texture, base level is 0
+            3rd is in what format we want to store texture (our image has only rgb values so rgb)
+            4th and 5th are the width and height of texture 
+            6th argument is always 0 (legacy, its called border parameter)
+            7th and 8th are the format and datatype of source image, we store the image data as chars (bytes) so we pass that 
+            9th last argument is actual data of the texture
+        */
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, textureWidth, textureHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glGenerateMipmap(GL_TEXTURE_2D);
+        // after generating texture, lets free the memory from image 
+        stbi_image_free(data);
+        return texture;
     }
     else 
     {
         std::cout << "Failed to load texture! " << std::endl;
         return -1;
     }
+}
+
+unsigned int generateTexture(const char* texturePath, const int textureWidth, const int textureHeight, const int colorChannels) {
+    unsigned int texture = generateAndBindTexture(GL_TEXTURE_2D, 1);
+    texture = loadAndBindTextureFile(texture, texturePath, textureWidth, textureHeight, colorChannels);
+}
+
+// const char* texturePath, int textureWidth, int textureHeight, int colorChannels, const GLenum textureTarget, const GLint sCoordinateOption, const GLint tCoordinateOption, const GLint rCoordinateOption, const float* borderColor
+unsigned int loadAndCreateTexture() {
+    // load and create a texture 
+    // -------------------------
+    unsigned int texture = generateAndBindTexture(GL_TEXTURE_2D, 1);
+    setTextureParametersINT(GL_TEXTURE_2D, GL_REPEAT, GL_REPEAT);
+
+    // set texture filtering parameters
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    // load image, create texture and generate mipmaps
+    int width = 430, height = 288, nrChannels;
+
+    texture = loadAndBindTextureFile(texture, "assets/Preview.png", width, height, nrChannels);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texture);
 }
 
 #endif // TEXTURES_CPP

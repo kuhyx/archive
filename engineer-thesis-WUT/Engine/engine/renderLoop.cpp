@@ -160,8 +160,8 @@ int renderLoopInside(GLFWwindow *window, int whatToDraw)
     glClear(GL_COLOR_BUFFER_BIT);
 
 
-
-    if (drawFigure(whatToDraw) == -1)
+    drawFigureReturn successAndVao = drawFigure(whatToDraw);
+    if (successAndVao.success == -1)
     {
         print("error with drawing!");
         glfwSetWindowShouldClose(window, true);
@@ -174,6 +174,12 @@ int renderLoopInside(GLFWwindow *window, int whatToDraw)
 
     // glfwPollEvents checks if any event (like mouse/keyboard input was triggered), updates window state and calls functions (which we register via callback methods)
     glfwPollEvents();
+
+    // std::cout << "successAndVao.VAO" << successAndVao.VAO << "successAndVao.VBO" << successAndVao.VBO << "successAndVao.EBO" << successAndVao.EBO << std::endl; 
+    glDeleteVertexArrays(1, &successAndVao.VAO);
+    glDeleteBuffers(1, &successAndVao.VBO);
+    glDeleteBuffers(1, &successAndVao.EBO);
+
 
     return whatToDraw;
 }
