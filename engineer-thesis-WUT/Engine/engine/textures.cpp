@@ -91,9 +91,9 @@ unsigned int generateAndBindTexture(const GLenum textureTarget, const GLsizei nu
     return texture;
 }
 
-unsigned int loadAndBindTextureFile(unsigned int texture, const char* texturePath, const int textureWidth, const int textureHeight, const int colorChannels) {
-
-    unsigned char *data = loadTexture(texturePath, textureWidth, textureHeight, colorChannels);
+unsigned int loadAndBindTextureFile(unsigned int texture, const char* texturePath) {
+    int textureWidth, textureHeight, colorChannels;
+    unsigned char *data = stbi_load("assets/container.jpg", &textureWidth, &textureHeight, &colorChannels, 0); 
     if(data) {
         // generate texture
         /*
@@ -118,9 +118,9 @@ unsigned int loadAndBindTextureFile(unsigned int texture, const char* texturePat
     }
 }
 
-unsigned int generateTexture(const char* texturePath, const int textureWidth, const int textureHeight, const int colorChannels) {
+unsigned int generateTexture(const char* texturePath) {
     unsigned int texture = generateAndBindTexture(GL_TEXTURE_2D, 1);
-    texture = loadAndBindTextureFile(texture, texturePath, textureWidth, textureHeight, colorChannels);
+    texture = loadAndBindTextureFile(texture, texturePath);
 }
 
 // const char* texturePath, int textureWidth, int textureHeight, int colorChannels, const GLenum textureTarget, const GLint sCoordinateOption, const GLint tCoordinateOption, const GLint rCoordinateOption, const float* borderColor
@@ -134,9 +134,7 @@ unsigned int loadAndCreateTexture() {
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     // load image, create texture and generate mipmaps
-    int width = 430, height = 288, nrChannels;
-
-    texture = loadAndBindTextureFile(texture, "assets/Preview.png", width, height, nrChannels);
+    texture = loadAndBindTextureFile(texture, "assets/Preview.png");
 
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture);

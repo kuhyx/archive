@@ -185,7 +185,7 @@ drawFigureReturn drawDebilMode(const char* vertexPath, const char* fragmentPath,
     // set it via the texture class
     ourShader.setInt("texture1", 1);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
-    
+
     drawFigureReturn newReturn;
     newReturn.success = 0;
     newReturn.VAO = VAO;
@@ -227,7 +227,7 @@ void doDrawArrays(const unsigned int shaderProgram, const unsigned int vertexArr
     // use shader program to render an object
     glUseProgram(shaderProgram);
     updateUniformColor(shaderProgram, "ourColor");
-    const unsigned int texture = generateTexture("./assets/Preview.png", 430, 288, 3);
+    const unsigned int texture = generateTexture("./assets/Preview.png");
     glBindTexture(GL_TEXTURE_2D, texture);
     glBindVertexArray(vertexArrayObject);
     // From left:
