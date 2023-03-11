@@ -179,11 +179,20 @@ drawFigureReturn drawDebilMode(const char* vertexPath, const char* fragmentPath,
 
     configureVertexAttribute(true, true);
 
-    loadAndCreateTexture();
+    unsigned int texture1 = loadAndCreateTexture("assets/Preview.png", GL_RGBA, true);
+    // unsigned int texture2 = loadAndCreateTexture("assets/awesomeface.png", GL_RGBA, false);
+
+
+    activateAndBindTextures(texture1, GL_TEXTURE0);
+    // activateAndBindTextures(texture2, GL_TEXTURE1);
+
 
     ourShader.use(); // don't forget to activate/use the shader before setting uniforms!
-    // set it via the texture class
-    ourShader.setInt("texture1", 1);
+    // either set it manually like so:
+    glUniform1i(glGetUniformLocation(ourShader.ID, "texture1"), 0);
+    // or set it via the texture class
+    ourShader.setInt("texture2", 1);
+
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
     drawFigureReturn newReturn;
@@ -227,8 +236,6 @@ void doDrawArrays(const unsigned int shaderProgram, const unsigned int vertexArr
     // use shader program to render an object
     glUseProgram(shaderProgram);
     updateUniformColor(shaderProgram, "ourColor");
-    const unsigned int texture = generateTexture("./assets/Preview.png");
-    glBindTexture(GL_TEXTURE_2D, texture);
     glBindVertexArray(vertexArrayObject);
     // From left:
     // primitive type we want to draw
