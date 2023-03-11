@@ -19,7 +19,7 @@ int drawFigure(const int whatToDraw)
     case 0:
         return drawTriangleClass(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_SOURCE_FILENAME, constants::FRAGMENT_SHADER_SOURCE_FILENAME);
     case 1:
-        return drawSquare(constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE);
+        return drawSquare(constants::SQUARE_VERTICES, constants::SQUARE_VERTICES_SIZE, constants::SQUARE_INDICES, constants::SQUARE_INDICES_SIZE, constants::VERTEX_SHADER_SOURCE, constants::FRAGMENT_SHADER_SOURCE);
     case 2:
         // Try to draw 2 triangles next to each other using glDrawArrays by adding more vertices to your data.
         return drawTriangleClass(constants::TRIANGLES_VERTICES, constants::TRIANGLES_VERTICES_SIZE, constants::VERTEX_SHADER_SOURCE_FILENAME, constants::FRAGMENT_SHADER_SOURCE_FILENAME);
@@ -51,7 +51,7 @@ int drawFigure(const int whatToDraw)
     case 10:
         return drawTriangleClass(constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE, constants::VERTEX_SHADER_TASK_THREE_FILENAME, constants::FRAGMENT_SHADER_TASK_THREE_FILENAME);
     case constants::MAX_DRAW_CALL: 
-        return drawTriangleClass(constants::POSITION_COLOR_TEXTURE, constants::POSITION_COLOR_TEXTURE_SIZE, constants::VERTEX_SHADER_TEXTURE_FILENAME, constants::FRAGMENT_SHADER_TEXTURE_FILENAME, true, true);
+        return drawDebilMode();
     default:
         throw "No function for this draw call";
     }
@@ -112,23 +112,23 @@ int drawTriangle(const float triangleVertices[], const size_t triangleVerticesSi
     return 0;
 }
 
-int drawSquare(const char* vertexShaderSource, const char* fragmentShaderSource)
+int drawSquare(const float squareVertices[], const size_t squareVerticesSize, const unsigned int squareIndices[], const size_t squareIndicesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded, const bool textureIncluded, const offsetsStruct offsets)
 {
     const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
     if (shaderProgram == 0)
         return -1;
     const unsigned int VAO = generateBindVAO();
-    copyVerticesMemory(constants::SQUARE_VERTICES, constants::SQUARE_VERTICES_SIZE, GL_ARRAY_BUFFER);
-    copyVerticesMemory(constants::SQUARE_INDICES, constants::SQUARE_INDICES_SIZE, GL_ELEMENT_ARRAY_BUFFER);
+    copyVerticesMemory(squareVertices, squareVerticesSize, GL_ARRAY_BUFFER);
+    copyVerticesMemory(squareIndices, squareIndicesSize, GL_ELEMENT_ARRAY_BUFFER);
 
     // set vertex attribute pointers
-    configureVertexAttribute(false, false);
+    configureVertexAttribute(colorIncluded, textureIncluded);
 
-    doDrawElements(shaderProgram, VAO, GL_TRIANGLES, GL_UNSIGNED_INT, std::size(constants::SQUARE_INDICES));
+    doDrawElements(shaderProgram, VAO, GL_TRIANGLES, GL_UNSIGNED_INT, squareIndicesSize);
     return 0;
 }
 
-int drawSquareClass(const char* vertexPath, const char* fragmentPath) 
+int drawSquareClass(const char* vertexPath, const char* fragmentPath, const bool colorIncluded, const bool textureIncluded, const offsetsStruct offsets) 
 {
     Shader ourShader(vertexPath, fragmentPath);
     ourShader.use();
@@ -139,6 +139,12 @@ int drawSquareClass(const char* vertexPath, const char* fragmentPath)
     // set vertex attribute pointers
     configureVertexAttribute(false, false);
     doDrawArrays(ourShader.ID, vertexArrayObject, GL_TRIANGLES, 0, constants::SQUARE_VERTICES_SIZE);
+    return 0;
+}
+
+int drawDebilMode() {
+    // https://stackoverflow.com/questions/33883609/opengl-linker-error-linking-with-uncompiled-shader
+     Shader ourShader(constants::VERTEX_SHADER_TEXTURE_FILENAME, constants::FRAGMENT_SHADER_TEXTURE_FILENAME);
     return 0;
 }
 
@@ -175,7 +181,7 @@ void doDrawArrays(const unsigned int shaderProgram, const unsigned int vertexArr
     // use shader program to render an object
     glUseProgram(shaderProgram);
     updateUniformColor(shaderProgram, "ourColor");
-    const unsigned int texture = generateTexture("./assets/Preview.png", 500, 500, 3);
+    const unsigned int texture = generateTexture("./assets/Preview.png", 430, 288, 3);
     glBindTexture(GL_TEXTURE_2D, texture);
     glBindVertexArray(vertexArrayObject);
     // From left:
