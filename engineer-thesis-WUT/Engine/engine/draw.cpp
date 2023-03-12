@@ -179,19 +179,18 @@ drawFigureReturn drawDebilMode(const char* vertexPath, const char* fragmentPath,
 
     configureVertexAttribute(true, true);
 
-    unsigned int texture1 = loadAndCreateTexture("assets/Preview.png", GL_RGBA, true);
-    // unsigned int texture2 = loadAndCreateTexture("assets/awesomeface.png", GL_RGBA, false);
-
-
-    activateAndBindTextures(texture1, GL_TEXTURE0);
-    // activateAndBindTextures(texture2, GL_TEXTURE1);
-
+    unsigned int texture1 = loadAndCreateTexture("assets/container.png", GL_RGB, true);
+    unsigned int texture2 = loadAndCreateTexture("assets/awesomeface.png", GL_RGBA, false);
 
     ourShader.use(); // don't forget to activate/use the shader before setting uniforms!
     // either set it manually like so:
-    glUniform1i(glGetUniformLocation(ourShader.ID, "texture1"), 0);
+    ourShader.setInt("texture1", 0);
     // or set it via the texture class
     ourShader.setInt("texture2", 1);
+
+
+    activateAndBindTextures(texture1, GL_TEXTURE0);
+    activateAndBindTextures(texture2, GL_TEXTURE1);
 
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
