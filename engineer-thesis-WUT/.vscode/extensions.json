@@ -1,7 +1,6 @@
 {
     "recommendations": [
         "aaron-bond.better-comments",
-        "ms-vscode.cpptools",
         "jbenden.c-cpp-flylint",
         "ms-vscode.cpptools-themes",
         "twxs.cmake",
@@ -12,8 +11,14 @@
         "ms-vscode.makefile-tools",
         "pkief.material-icon-theme",
         "ms-vscode-remote.vscode-remote-extensionpack",
-        "slevesque.shader",
         "henriiik.vscode-sort",
-        "hbenl.test-adapter-converter"
+        "hbenl.test-adapter-converter",
+        "streetsidesoftware.code-spell-checker",
+        "wmaurer.change-case",
+        "usernamehw.errorlens",
+        "kisstkondoros.vscode-gutter-preview",
+        "davidanson.vscode-markdownlint",
+        "streetsidesoftware.code-spell-checker-polish",
+        "tyriar.sort-lines"
     ]
 }

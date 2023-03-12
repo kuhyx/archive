@@ -8,17 +8,15 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
-#include "shader.hpp"
+#include "./shader.hpp"
 
-const std::string Shader::fileToShader(const std::string shaderPath) 
-{
+const std::string Shader::fileToShader(const std::string shaderPath) {
         // 1. retrieve the vertex/fragment source code from filePath
         std::string shaderCode;
         std::ifstream shaderFile;
         // ensure ifstream objects can throw exceptions:
-        shaderFile.exceptions (std::ifstream::failbit | std::ifstream::badbit);
-        try 
-        {
+        shaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
+        try {
             // open files
             shaderFile.open(shaderPath);
             std::stringstream shaderStream;
@@ -29,17 +27,20 @@ const std::string Shader::fileToShader(const std::string shaderPath)
             // convert stream into string
             shaderCode = shaderStream.str();
         }
-        catch (std::ifstream::failure& e)
-        {
-            std::cout << "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ: " << e.what() << std::endl;
+        catch (std::ifstream::failure& e) {
+            std::cout <<
+            "ERROR::SHADER::FILE_NOT_SUCCESSFULLY_READ: "
+            << e.what() << std::endl;
         }
         return shaderCode;
 }
 
-Shader::Shader(const std::string vertexPath, const std::string fragmentPath)
-{   
+Shader::Shader(const std::string vertexPath, const std::string fragmentPath) { 
         const std::string vshaderCodeString = this -> fileToShader(vertexPath);
-        const std::string fShaderCodeString = this -> fileToShader(fragmentPath);
+        
+        const std::string fShaderCodeString =
+            this -> fileToShader(fragmentPath);
+
         const char* vShaderCode = vshaderCodeString.c_str();
         const char * fShaderCode = fShaderCodeString.c_str();
         // 2. compile shaders
@@ -60,53 +61,54 @@ Shader::Shader(const std::string vertexPath, const std::string fragmentPath)
         glAttachShader(ID, fragment);
         glLinkProgram(ID);
         checkCompileErrors(ID, "PROGRAM");
-        // delete the shaders as they're linked into our program now and no longer necessary
+        // delete the shaders as they're linked
+        // into our program now and no longer necessary
         glDeleteShader(vertex);
         glDeleteShader(fragment);
 }
 
-void Shader::use()
-{
-    glUseProgram(ID); 
+void Shader::use() {
+    glUseProgram(ID);
 }
 
-void Shader::setBool(const std::string &name, bool value) const
-{         
-    glUniform1i(glGetUniformLocation(ID, name.c_str()), (int)value); 
+void Shader::setBool(const std::string &name, bool value) const {
+    glUniform1i(
+        glGetUniformLocation(ID, name.c_str()),
+        reinterpret_cast<int>(value));
 }
 
-void Shader::setInt(const std::string &name, int value) const
-{ 
-    glUniform1i(glGetUniformLocation(ID, name.c_str()), value); 
+void Shader::setInt(const std::string &name, int value) const {
+    glUniform1i(glGetUniformLocation(ID, name.c_str()), value);
 }
 
-void Shader::setFloat(const std::string &name, float value) const
-{ 
-    glUniform1f(glGetUniformLocation(ID, name.c_str()), value); 
+void Shader::setFloat(const std::string &name, float value) const {
+    glUniform1f(glGetUniformLocation(ID, name.c_str()), value);
 }
 
-void Shader::checkCompileErrors(unsigned int shader, std::string type)
-{
+void Shader::checkCompileErrors(unsigned int shader, std::string type) {
     int success;
     char infoLog[1024];
-    if (type != "PROGRAM")
-    {
+    if (type != "PROGRAM") {
         glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-        if (!success)
-        {
+        if (!success) {
             glGetShaderInfoLog(shader, 1024, NULL, infoLog);
-            std::cout << "ERROR::SHADER_COMPILATION_ERROR of type: " << type << "\n" << infoLog << "\n -- --------------------------------------------------- -- " << std::endl;
+            std::cout <<
+            "ERROR::SHADER_COMPILATION_ERROR of type: "
+            << type << "\n" << infoLog <<
+            "\n -- --------------------------------------------------- -- "
+            << std::endl;
         }
-    }
-    else
-    {
+    } else {
         glGetProgramiv(shader, GL_LINK_STATUS, &success);
-        if (!success)
-        {
+        if (!success) {
             glGetProgramInfoLog(shader, 1024, NULL, infoLog);
-            std::cout << "ERROR::PROGRAM_LINKING_ERROR of type: " << type << "\n" << infoLog << "\n -- --------------------------------------------------- -- " << std::endl;
+            std::cout <<
+            "ERROR::PROGRAM_LINKING_ERROR of type: "
+            << type << "\n" << infoLog <<
+            "\n -- --------------------------------------------------- -- "
+            << std::endl;
         }
     }
 }
 
-#endif // SHADER_CPP
+#endif  // SHADER_CPP

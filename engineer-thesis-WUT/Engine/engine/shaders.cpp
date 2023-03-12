@@ -3,12 +3,13 @@
 #define SHADERS_CPP
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-#include "shaders.hpp"
-#include "constants.hpp"
-#include "misc.hpp"
+#include "./shaders.hpp"
+#include "./constants.hpp"
+#include "./misc.hpp"
 
-unsigned int linkShaderObjectsShaderProgram(const unsigned int vertexShaders, const unsigned int fragmentShader)
-{
+unsigned int linkShaderObjectsShaderProgram(
+    const unsigned int vertexShaders,
+    const unsigned int fragmentShader) {
     // link shader objects into shader program
     // will store shader program id
     // creates program
@@ -27,7 +28,8 @@ unsigned int linkShaderObjectsShaderProgram(const unsigned int vertexShaders, co
     // after that every shader and rendering call will use this program object
     glUseProgram(shaderProgram);
 
-    // delete shaders (they are linked into shaderProgram and we do not need them anymore)
+    // delete shaders
+    // (they are linked into shaderProgram and we do not need them anymore)
     glDeleteShader(vertexShaders);
     glDeleteShader(fragmentShader);
     if (shaderProgram == 0)
@@ -35,13 +37,16 @@ unsigned int linkShaderObjectsShaderProgram(const unsigned int vertexShaders, co
     return shaderProgram;
 }
 
-unsigned int compileShader(const GLenum shaderType, const char *shaderSource)
-{
+unsigned int compileShader(
+    const GLenum shaderType,
+    const char *shaderSource) {
     // we create vertex shader and assign its id to shader variable
     const unsigned int shaderID = glCreateShader(shaderType);
 
     // attach shader source code to shader object
-    // from left: shader object to compile, how many strings as source code, actual source code (we leave the 4th as nullptr)
+    // from left: shader object to compile,
+    // how many strings as source code, actual source code
+    // (we leave the 4th as nullptr)
     glShaderSource(shaderID, 1, &shaderSource, nullptr);
     // compile shader
     glCompileShader(shaderID);
@@ -50,26 +55,28 @@ unsigned int compileShader(const GLenum shaderType, const char *shaderSource)
     return shaderID;
 }
 
-std::pair<unsigned int, unsigned int> compileShaders(const char* vertexShaderSource, const char* fragmentShaderSource)
-{
-    const unsigned int vertexShader = compileShader(GL_VERTEX_SHADER, vertexShaderSource);
-    if (vertexShader == 0)
-    {
+std::pair<unsigned int, unsigned int> compileShaders(
+    const char* vertexShaderSource,
+    const char* fragmentShaderSource) {
+    const unsigned int vertexShader =
+        compileShader(GL_VERTEX_SHADER, vertexShaderSource);
+
+    if (vertexShader == 0) {
         print("Vertex Shader Compilation Failed");
         return std::make_pair(0, 0);
     }
 
-    const unsigned int fragmentShader = compileShader(GL_FRAGMENT_SHADER, fragmentShaderSource);
-    if (fragmentShader == 0)
-    {
+    const unsigned int fragmentShader =
+        compileShader(GL_FRAGMENT_SHADER, fragmentShaderSource);
+
+    if (fragmentShader == 0) {
         print("Fragment Shader Compilation Failed");
         return std::make_pair(0, 0);
     }
     return std::make_pair(vertexShader, fragmentShader);
 }
 
-void shaderFailedMessage(const unsigned int shader, const bool compilation)
-{
+void shaderFailedMessage(const unsigned int shader, const bool compilation) {
     char infoLog[512];
     const size_t sizeOfInfoLog = sizeof(infoLog) / sizeof(infoLog[0]);
     compilation ? glGetShaderInfoLog(shader, sizeOfInfoLog, nullptr, infoLog)
@@ -78,8 +85,7 @@ void shaderFailedMessage(const unsigned int shader, const bool compilation)
               << infoLog << std::endl;
 }
 
-int shaderSuccessful(const unsigned int shader, const bool compilation)
-{
+int shaderSuccessful(const unsigned int shader, const bool compilation) {
     // check if compilation was successful
     // int because glGetShaderiv requires int
     int success;
@@ -88,8 +94,7 @@ int shaderSuccessful(const unsigned int shader, const bool compilation)
     compilation ? glGetShaderiv(shader, GL_COMPILE_STATUS, &success)
                 : glGetProgramiv(shader, GL_LINK_STATUS, &success);
     // if not display compilation log
-    if (!success)
-    {
+    if (!success) {
         shaderFailedMessage(shader, compilation);
     }
     return success;

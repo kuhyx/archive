@@ -1,34 +1,34 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
-#ifndef CONSTANTS_HPP
-#define CONSTANTS_HPP
+#ifndef ENGINE_ENGINE_CONSTANTS_HPP_
+#define ENGINE_ENGINE_CONSTANTS_HPP_
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include <string_view>
 
 
-namespace constants 
-{
+namespace constants {
     inline constexpr int GLFW_MAJOR_VERSION { 3 };
     inline constexpr int GLFW_MINOR_VERSION { 3 };
-    // best practice is to use inline constexpr std::string_view but glfwCreateWindow takes only char* as input
-    inline const char* MAIN_WINDOW_NAME { "Match" }; 
+    // best practice is to use inline constexpr
+    // std::string_view but glfwCreateWindow takes only char* as input
+    inline const char* MAIN_WINDOW_NAME { "Match" };
     inline constexpr int MAIN_WINDOW_WIDTH { 800 };
     inline constexpr int MAIN_WINDOW_HEIGHT { 600 };
-    inline constexpr struct  { 
+    inline constexpr struct  {
         GLfloat red = 1.0f;
         GLfloat green = 0.0f;
         GLfloat blue = 0.0f;
         GLfloat alpha = 1.0f;
     } RED;
 
-        inline constexpr struct  { 
+    inline constexpr struct  {
         GLfloat red = 1.0f;
         GLfloat green = 1.0f;
         GLfloat blue = 1.0f;
         GLfloat alpha = 1.0f;
     } WHITE;
 
-    inline constexpr struct  { 
+    inline constexpr struct  {
         GLfloat red = 0.2f;
         GLfloat green = 0.3f;
         GLfloat blue = 0.3f;
@@ -46,8 +46,7 @@ namespace constants
         inline const char* VERTEX_SHADER_OFFSET_FILENAME {
         "./Shaders/vertexShaderOffset.vs"
     };
-    
-    // we write vertex shader 
+    // we write vertex shader
     // version of glsl (since ogl 3.3 same as ogl so we pick 330)
     // in this shader we just forward input data to shader output
     // DO NOT REMOVE UNTIL CAN DRAW SQUARE USING CLASS
@@ -56,8 +55,7 @@ namespace constants
     "void main()\n"
     "{\n"
     "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
-    "}\0" } ;
-    
+    "}\0" };
     inline const char* VERTEX_SHADER_SOURCE_FILENAME {
         "./Shaders/vertexShaderSource.vs"
     };
@@ -101,7 +99,6 @@ namespace constants
     inline const char*  FRAGMENT_SHADER_SOURCE_FILENAME {
         "./Shaders/fragmentShaderSource.fs"
     };
-    
     inline const char*  FRAGMENT_SHADER_SOURCE_YELLOW_FILENAME {
         "./Shaders/fragmentShaderSourceYellow.fs"
     };
@@ -119,26 +116,29 @@ namespace constants
         0.0f,  0.5f, 0.0f
     };
 
-    inline constexpr size_t TRIANGLE_VERTICES_SIZE = { sizeof(TRIANGLE_VERTICES) };
+    inline constexpr size_t TRIANGLE_VERTICES_SIZE = {
+        sizeof(TRIANGLE_VERTICES)
+        };
 
     inline constexpr float TRIANGLES_VERTICES[] {
         // first triangle
-        -0.9f, -0.5f, 0.0f,  // left 
+        -0.9f, -0.5f, 0.0f,  // left
         -0.0f, -0.5f, 0.0f,  // right
-        -0.45f, 0.5f, 0.0f,  // top 
+        -0.45f, 0.5f, 0.0f,  // top
         // second triangle
          0.0f, -0.5f, 0.0f,  // left
          0.9f, -0.5f, 0.0f,  // right
-         0.45f, 0.5f, 0.0f   // top 
+         0.45f, 0.5f, 0.0f   // top
     };
 
-    inline constexpr size_t TRIANGLES_VERTICES_SIZE = { sizeof(TRIANGLES_VERTICES) };
+    inline constexpr size_t TRIANGLES_VERTICES_SIZE = {
+        sizeof(TRIANGLES_VERTICES) };
 
     inline constexpr float TRIANGLE_ONE[] {
         // first triangle
-        -0.9f, -0.5f, 0.0f,  // left 
+        -0.9f, -0.5f, 0.0f,  // left
         -0.0f, -0.5f, 0.0f,  // right
-        -0.45f, 0.5f, 0.0f,  // top 
+        -0.45f, 0.5f, 0.0f,  // top
     };
 
     inline constexpr size_t TRIANGLE_ONE_SIZE = { sizeof(TRIANGLE_ONE) };
@@ -147,7 +147,7 @@ namespace constants
         // second triangle
          0.0f, -0.5f, 0.0f,  // left
          0.9f, -0.5f, 0.0f,  // right
-         0.45f, 0.5f, 0.0f   // top 
+         0.45f, 0.5f, 0.0f   // top
     };
 
     inline constexpr size_t TRIANGLE_TWO_SIZE = { sizeof(TRIANGLE_TWO) };
@@ -156,7 +156,7 @@ namespace constants
         // positions         // colors
         0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // bottom right
         -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // bottom left
-        0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
+        0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top
     };
 
     inline constexpr size_t TRIANGLE_COLORS_SIZE = { sizeof(TRIANGLE_COLORS) };
@@ -179,7 +179,7 @@ namespace constants
         0.5f,  0.5f, 0.0f,  // top right
         0.5f, -0.5f, 0.0f,  // bottom right
         -0.25f, -0.5f, 0.0f,  // bottom left
-        -0.25f,  0.5f, 0.0f   // top left 
+        -0.25f,  0.5f, 0.0f   // top left
     };
 
     inline constexpr unsigned int SQUARE_INDICES[] {
@@ -196,23 +196,23 @@ namespace constants
     // https://learnopengl.com/img/getting-started/tex_coords.png
     inline constexpr float TEXTURE_VERTICES[] {
         // positions          // colors           // texture coords
-         0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f, // top right
-         0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f, // bottom right
-        -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f, // bottom left
-        -0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f  // top left 
+         0.5f,  0.5f, 0.0f,   1.0f, 0.0f, 0.0f,   1.0f, 1.0f,  // top right
+         0.5f, -0.5f, 0.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,  // bottom right
+        -0.5f, -0.5f, 0.0f,   0.0f, 0.0f, 1.0f,   0.0f, 0.0f,  // bottom left
+        -0.5f,  0.5f, 0.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f   // top left
     };
 
-    inline constexpr size_t TEXTURE_VERTICES_SIZE = { sizeof(TEXTURE_VERTICES) };
+    inline constexpr size_t TEXTURE_VERTICES_SIZE = {
+        sizeof(TEXTURE_VERTICES)
+        };
 
 
     inline constexpr unsigned int TEXTURE_INDICES[] {
-        0, 1, 3, // first triangle
-        1, 2, 3  // second triangle
+        0, 1, 3,  // first triangle
+        1, 2, 3   // second triangle
     };
 
     inline constexpr size_t TEXTURE_INDICES_SIZE = { sizeof(TEXTURE_INDICES) };
+}  // namespace constants
 
-
-}
-
-#endif
+#endif  // ENGINE_ENGINE_CONSTANTS_HPP_

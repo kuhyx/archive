@@ -1,6 +1,6 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
-#ifndef SHADER_HPP
-#define SHADER_HPP
+#ifndef ENGINE_ENGINE_SHADER_HPP_
+#define ENGINE_ENGINE_SHADER_HPP_
 
 #include <glad/glad.h>
 
@@ -9,9 +9,8 @@
 #include <sstream>
 #include <iostream>
 
-class Shader
-{
-public:
+class Shader {
+ public:
     unsigned int ID;
     // constructor generates the shader on the fly
     // ------------------------------------------------------------------------
@@ -28,10 +27,15 @@ public:
     // ------------------------------------------------------------------------
     void setFloat(const std::string &name, float value) const;
 
-private:
+ private:
     // utility function for checking shader compilation/linking errors.
     // ------------------------------------------------------------------------
     void checkCompileErrors(unsigned int shader, std::string type);
-    void compileErrorsMessage(const unsigned int shader, const bool compilation, const std::string type, const std::string errorMessage);
+
+    void compileErrorsMessage(
+        const unsigned int shader,
+        const bool compilation,
+        const std::string type,
+        const std::string errorMessage);
 };
-#endif
+#endif  // ENGINE_ENGINE_SHADER_HPP_

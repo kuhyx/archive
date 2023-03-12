@@ -1,11 +1,11 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef BEFORE_RENDER_CPP
 #define BEFORE_RENDER_CPP
-#include "Engine/engine/beforeRender.hpp"
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 #include <iostream>
+#include "./beforeRender.hpp"
 #include "./constants.hpp"
 #include "./misc.hpp"
 
