@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef SHADERS_CPP
 #define SHADERS_CPP
 #include <glad/glad.h>

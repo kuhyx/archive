@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef RENDER_LOOP_HPP
 #define RENDER_LOOP_HPP
 #include <GLFW/glfw3.h>

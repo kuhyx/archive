@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef MAIN_CPP
 #define MAIN_CPP
 #include <glad/glad.h>

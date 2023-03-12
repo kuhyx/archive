@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef MISC_CPP
 #define MISC_CPP
 #include <iostream>

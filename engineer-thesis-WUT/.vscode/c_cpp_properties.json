@@ -4,7 +4,8 @@
             "name": "linux-gcc-x64",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/dependencies/include"
+                "${workspaceFolder}/dependencies/include",
+                "${workspaceFolder}/dependencies/include/glad/**"
             ],
             "compilerPath": "/usr/bin/gcc",
             "cStandard": "${default}",

@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef TEXTURES_CPP
 #define TEXTURES_CPP
 #include <glad/glad.h>
@@ -72,14 +73,6 @@ void setTextureFilteringAndMipMap(const GLenum textureTarget, const GLenum filte
     glTexParameteri(textureTarget, filterType, textureFilteringMethod);
 }
 
-unsigned char *loadTexture(const char* texturePath, int textureWidth, int textureHeight, int colorChannels)
-{
-    // first argument is the location of an image 
-    // second and third is its width and height 
-    // fourth is number of color channels
-    unsigned char *data = stbi_load(texturePath, &textureWidth, &textureHeight, &colorChannels, 0); 
-    return data;
-}
 
 unsigned int generateAndBindTexture(const GLenum textureTarget, const GLsizei numberOfTextures ) {
     unsigned int texture;
@@ -91,10 +84,10 @@ unsigned int generateAndBindTexture(const GLenum textureTarget, const GLsizei nu
     return texture;
 }
 
-unsigned int  loadAndBindTextureFile(unsigned int texture, const char* texturePath, GLenum rgbFormat, bool flipImage) {
+unsigned int  loadAndBindTextureFile(unsigned int texture, const char* texturePath, bool flipImage) {
     int textureWidth, textureHeight, colorChannels;
     stbi_set_flip_vertically_on_load(flipImage);
-    unsigned char *data = stbi_load(texturePath, &textureWidth, &textureHeight, &colorChannels, 0); 
+    unsigned char *data = stbi_load(texturePath, &textureWidth, &textureHeight, &colorChannels, STBI_rgb_alpha); 
     if(data) {
         std::cout << "textureWidth " << textureWidth << " textureHeight " << textureHeight << " colorChannels " << colorChannels << std::endl;
         // generate texture
@@ -107,7 +100,8 @@ unsigned int  loadAndBindTextureFile(unsigned int texture, const char* texturePa
             7th and 8th are the format and datatype of source image, we store the image data as chars (bytes) so we pass that 
             9th last argument is actual data of the texture
         */
-        glTexImage2D(GL_TEXTURE_2D, 0, rgbFormat, textureWidth, textureHeight, 0, rgbFormat, GL_UNSIGNED_BYTE, data);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureWidth, textureHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
         glGenerateMipmap(GL_TEXTURE_2D);
         // after generating texture, lets free the memory from image 
         stbi_image_free(data);
@@ -121,7 +115,7 @@ unsigned int  loadAndBindTextureFile(unsigned int texture, const char* texturePa
 }
 
 // const char* texturePath, int textureWidth, int textureHeight, int colorChannels, const GLenum textureTarget, const GLint sCoordinateOption, const GLint tCoordinateOption, const GLint rCoordinateOption, const float* borderColor
-unsigned int loadAndCreateTexture(const char* texturePath, GLenum RGBFormat, bool flipImage) {
+unsigned int loadAndCreateTexture(const char* texturePath, bool flipImage) {
     // load and create a texture 
     // -------------------------
     unsigned int texture = generateAndBindTexture(GL_TEXTURE_2D, 1);
@@ -131,7 +125,7 @@ unsigned int loadAndCreateTexture(const char* texturePath, GLenum RGBFormat, boo
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     // load image, create texture and generate mipmaps
-    texture = loadAndBindTextureFile(texture, texturePath, RGBFormat, flipImage);
+    texture = loadAndBindTextureFile(texture, texturePath, flipImage);
     return texture;
 }
 

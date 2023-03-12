@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef DRAW_CPP
 #define DRAW_CPP
 #include <glad/glad.h>
@@ -103,34 +104,10 @@ drawFigureReturn drawTriangleClass(const float triangleVertices[], const size_t 
     return newReturn;
 }
 
-drawFigureReturn drawTriangle(const float triangleVertices[], const size_t triangleVerticesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded, const bool textureIncluded)
-{
-    
-    const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
-    drawFigureReturn newReturn;
-    if (shaderProgram == 0) {
-        newReturn.success = -1;
-        return newReturn;
-    }
-            
-    const unsigned int vertexBufferObject = copyVerticesMemory(triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
-    const unsigned int vertexArrayObject = generateBindVAO();
-    copyVerticesArray(vertexBufferObject, triangleVertices, triangleVerticesSize, GL_ARRAY_BUFFER);
-
-    // set vertex attribute pointers
-    configureVertexAttribute(colorIncluded, textureIncluded);
-    doDrawArrays(shaderProgram, vertexArrayObject, GL_TRIANGLES, 0, triangleVerticesSize);
-    newReturn.success = 0;
-    newReturn.VAO = vertexArrayObject;
-    newReturn.VBO = vertexBufferObject;
-    newReturn.EBO = 0;
-    return newReturn;
-}
-
 drawFigureReturn drawSquare(const float squareVertices[], const size_t squareVerticesSize, const unsigned int squareIndices[], const size_t squareIndicesSize, const char* vertexShaderSource, const char* fragmentShaderSource, const bool colorIncluded, const bool textureIncluded, const offsetsStruct offsets)
 {
     const unsigned int shaderProgram = getShaderProgram(vertexShaderSource, fragmentShaderSource);
-    drawFigureReturn newReturn;
+    drawFigureReturn newReturn = drawFigureReturn();
     if (shaderProgram == 0) {
         newReturn.success = -1;
         return newReturn;
@@ -145,27 +122,6 @@ drawFigureReturn drawSquare(const float squareVertices[], const size_t squareVer
     doDrawElements(shaderProgram, VAO, GL_TRIANGLES, GL_UNSIGNED_INT, squareIndicesSize);
     newReturn.success = 0;
     newReturn.VAO = VAO;
-    newReturn.VBO = 0;
-    newReturn.EBO = 0;
-    return newReturn;
-}
-
-drawFigureReturn drawSquareClass(const char* vertexPath, const char* fragmentPath, const bool colorIncluded, const bool textureIncluded, const offsetsStruct offsets) 
-{
-    Shader ourShader(vertexPath, fragmentPath);
-    ourShader.use();
-    const unsigned int vertexBufferObject = copyVerticesMemory(constants::SQUARE_VERTICES, constants::SQUARE_VERTICES_SIZE, GL_ARRAY_BUFFER);
-    const unsigned int vertexArrayObject = generateBindVAO();
-    copyVerticesArray(vertexBufferObject, constants::SQUARE_VERTICES, constants::SQUARE_VERTICES_SIZE, GL_ARRAY_BUFFER);
-
-    // set vertex attribute pointers
-    configureVertexAttribute(false, false);
-    doDrawArrays(ourShader.ID, vertexArrayObject, GL_TRIANGLES, 0, constants::SQUARE_VERTICES_SIZE);
-    drawFigureReturn newReturn;
-    newReturn.success = 0;
-    newReturn.VAO = vertexArrayObject;
-    newReturn.VBO = vertexBufferObject;
-    newReturn.EBO = 0;
     return newReturn;
 }
 
@@ -179,8 +135,8 @@ drawFigureReturn drawDebilMode(const char* vertexPath, const char* fragmentPath,
 
     configureVertexAttribute(true, true);
 
-    unsigned int texture1 = loadAndCreateTexture("assets/container.png", GL_RGB, true);
-    unsigned int texture2 = loadAndCreateTexture("assets/awesomeface.png", GL_RGBA, false);
+    unsigned int texture1 = loadAndCreateTexture("assets/container.png", true);
+    unsigned int texture2 = loadAndCreateTexture("assets/awesomeface.png", false);
 
     ourShader.use(); // don't forget to activate/use the shader before setting uniforms!
     // either set it manually like so:
@@ -241,13 +197,6 @@ void doDrawArrays(const unsigned int shaderProgram, const unsigned int vertexArr
     // starting index of vertex array
     // how many vertices we want to draw
     glDrawArrays(drawArrayMode, firstIndex, numberOfIndicesToBeRendered);
-}
-
-int drawTexture() {
-    // we added new vertex attribute and need to inform opengl that we done so
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
-    glEnableVertexAttribArray(2);
-    return -1;
 }
 
 #endif

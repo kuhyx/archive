@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef RENDER_LOOP_CPP
 #define RENDER_LOOP_CPP
 #include <glad/glad.h>

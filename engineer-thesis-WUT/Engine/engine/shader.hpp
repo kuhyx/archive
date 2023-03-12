@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef SHADER_HPP
 #define SHADER_HPP
 

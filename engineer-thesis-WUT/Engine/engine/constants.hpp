@@ -1,3 +1,4 @@
+// "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef CONSTANTS_HPP
 #define CONSTANTS_HPP
 #include <GLFW/glfw3.h>
