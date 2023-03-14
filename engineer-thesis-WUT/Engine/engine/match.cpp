@@ -1,8 +1,8 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef MAIN_CPP
 #define MAIN_CPP
-#include <GLFW/glfw3.h>
 #include <glad/glad.h>
+#include <GLFW/glfw3.h>
 
 #include <iostream>
 #include <random>

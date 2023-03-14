@@ -3,8 +3,8 @@
 #define DRAW_CPP
 #include "./draw.hpp"
 
-#include <GLFW/glfw3.h>
 #include <glad/glad.h>
+#include <GLFW/glfw3.h>
 
 #include <cmath>
 #include <filesystem>

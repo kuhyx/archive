@@ -3,8 +3,8 @@
 #define TEXTURES_CPP
 #include "textures.hpp"
 
-#include <GLFW/glfw3.h>
 #include <glad/glad.h>
+#include <GLFW/glfw3.h>
 
 #include "stb_image.h"
 

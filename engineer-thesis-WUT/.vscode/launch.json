@@ -2,6 +2,9 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "defines": [
+        "GLFW_INCLUDE_NONE"
+      ],
       "name": "C/C++ Runner: Debug Session",
       "type": "cppdbg",
       "request": "launch",

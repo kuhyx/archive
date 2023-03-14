@@ -1,6 +1,7 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef ENGINE_ENGINE_CONSTANTS_HPP_
 #define ENGINE_ENGINE_CONSTANTS_HPP_
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 #include <iostream>

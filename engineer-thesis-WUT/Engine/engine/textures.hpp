@@ -1,8 +1,8 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef TEXTURES_HPP
 #define TEXTURES_HPP
-#include <GLFW/glfw3.h>
 #include <glad/glad.h>
+#include <GLFW/glfw3.h>
 
 #include <iostream>
 

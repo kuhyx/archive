@@ -3,8 +3,8 @@
 #define RENDER_LOOP_CPP
 #include "./renderLoop.hpp"
 
-#include <GLFW/glfw3.h>
 #include <glad/glad.h>
+#include <GLFW/glfw3.h>
 
 #include <iostream>
 
