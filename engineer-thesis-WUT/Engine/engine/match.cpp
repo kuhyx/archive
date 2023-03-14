@@ -1,8 +1,8 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef MAIN_CPP
 #define MAIN_CPP
-#include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <glad/glad.h>
 
 #include <iostream>
 #include <random>
@@ -11,21 +11,20 @@
 // https://arvid.io/2018/06/30/on-cxx-random-number-generator-quality/
 // whenever, if ever I feel like it
 
-#include "./constants.hpp"
 #include "./beforeRender.hpp"
+#include "./constants.hpp"
 #include "./misc.hpp"
 #include "./renderLoop.hpp"
 
 int main() {
-    // changed in glfwWindowShouldClose
-    GLFWwindow *window = prepareForRender();
-    if (window == nullptr)
-        return -1;
-    renderLoop(window);
+  // changed in glfwWindowShouldClose
+  GLFWwindow *window = prepareForRender();
+  if (window == nullptr) return -1;
+  renderLoop(window);
 
-    // clean GLFW resources
-    glfwTerminate();
-    return 0;
+  // clean GLFW resources
+  glfwTerminate();
+  return 0;
 }
 
 #endif  // #ifndef MAIN_CPP
