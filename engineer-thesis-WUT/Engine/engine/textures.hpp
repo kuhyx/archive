@@ -26,6 +26,11 @@ namespace texture_constants {
     textureArgument(constants::CONTAINER_TEXTURE, true, GL_CLAMP_TO_EDGE);
   inline const textureArgument AWESOME_FACE_ARGUMENT = 
     textureArgument(constants::AWESOME_FACE_TEXTURE, false, GL_REPEAT);
+  inline const textureArgument TEXTURE_TASK_THREE_CONTAINER_ARGUMENT =
+    textureArgument(constants::CONTAINER_TEXTURE, true, GL_NEAREST);
+  inline const textureArgument TEXTURE_TASK_THREE_FACE_ARGUMENT =
+    textureArgument(constants::AWESOME_FACE_TEXTURE, false, GL_NEAREST);
+
 }
 
 void setTextureParametersINT(const GLenum textureTarget = GL_TEXTURE_2D,

@@ -111,6 +111,9 @@ namespace constants {
     inline const char* FRAGMENT_SHADER_TEXTURE_TASK_ONE_FILENAME{
         "./Shaders/fragmentShaderTextureTaskOne.fs"};
 
+    inline const char* FRAGMENT_SHADER_TEXTURE_UNIFORM_FILENAME{
+        "./Shaders/fragmentShaderTextureUniform.fs"};
+
     // we specify three vertices
     // each of them with position in 3d space
     // x y z
@@ -205,7 +208,7 @@ namespace constants {
 
     inline constexpr size_t SQUARE_VERTICES_SIZE = {sizeof(SQUARE_VERTICES)};
 
-    inline constexpr int MAX_DRAW_CALL = {13};
+    inline constexpr int MAX_DRAW_CALL = {15};
 
     // https://learnopengl.com/img/getting-started/tex_coords.png
     inline constexpr float TEXTURE_VERTICES[]{
@@ -228,6 +231,17 @@ namespace constants {
 
     inline constexpr size_t TEXTURE_VERTICES_2F_SIZE = {
         sizeof(TEXTURE_VERTICES_2F)};
+
+    inline constexpr float TEXTURE_VERTICES_TASK_THREE[]{
+        // positions            // colors           // texture coords
+        0.5f,  0.5f,  0.0f,     1.0f, 0.0f, 0.0f,   0.55f, 0.55f,  // top right
+        0.5f,  -0.5f, 0.0f,     0.0f, 1.0f, 0.0f,   0.55f, 0.45f,  // bottom right
+        -0.5f, -0.5f, 0.0f,     0.0f, 0.0f, 1.0f,   0.45f, 0.45f,  // bottom left
+        -0.5f, 0.5f,  0.0f,     1.0f, 1.0f, 0.0f,   0.45f, 0.55f   // top left
+    };
+
+    inline constexpr size_t TEXTURE_VERTICES_TASK_THREE_SIZE = {
+        sizeof(TEXTURE_VERTICES_TASK_THREE)};
 
     inline constexpr unsigned int TEXTURE_INDICES[]{
         0, 1, 3,  // first triangle

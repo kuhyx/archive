@@ -28,12 +28,7 @@ struct drawFigureReturn {
 drawFigureReturn drawFigure(const int whatToDraw);
 
 void updateUniformColor(const unsigned int shaderProgram,
-                        const GLchar* uniformName);
-
-void doDrawArrays(const unsigned int shaderProgram,
-                  const unsigned int vertexArrayObject,
-                  const GLenum drawArrayMode, const int firstIndex,
-                  const unsigned int numberOfIndicesToBeRendered);
+                        const std::string uniformName);
 
 drawFigureReturn draw(
     const char* vertexPath = constants::VERTEX_SHADER_SOURCE_FILENAME,
@@ -45,7 +40,8 @@ drawFigureReturn draw(
     const bool colorIncluded = false,
     const bool textureIncluded = false,
     std::vector<textureArgument> textureInfo = {},
-    const offsetsStruct offsets = offsetsStruct()
+    const offsetsStruct offsets = offsetsStruct(),
+    const std::vector<std::string> uniformName = {}
     );
 
 #endif  // ENGINE_ENGINE_DRAW_HPP_
