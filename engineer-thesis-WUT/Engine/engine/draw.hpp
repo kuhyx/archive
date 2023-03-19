@@ -23,27 +23,6 @@ struct drawFigureReturn {
 
 drawFigureReturn drawFigure(const int whatToDraw);
 
-drawFigureReturn drawSquare(
-    const float squareVertices[] = constants::SQUARE_VERTICES,
-    const size_t squareVerticesSize = constants::SQUARE_VERTICES_SIZE,
-    const unsigned int squareIndices[] = constants::SQUARE_INDICES,
-    const size_t squareIndicesSize = constants::SQUARE_INDICES_SIZE,
-    const char* vertexShaderSource = constants::VERTEX_SHADER_SOURCE,
-    const char* fragmentShaderSource = constants::FRAGMENT_SHADER_SOURCE,
-    const bool colorIncluded = false, const bool textureIncluded = false,
-    const offsetsStruct offsets = offsetsStruct());
-
-void doDrawElements(const unsigned int shaderProgram,
-                    const unsigned int vertexArrayObject,
-                    const GLenum drawArrayMode, const GLenum drawType,
-                    const int numberOfElementsToDraw);
-
-drawFigureReturn drawTriangleClass(
-    const char* vertexPath, const char* fragmentPath,
-    const float triangleVertices[], const size_t triangleVerticesSize,
-    const bool colorIncluded = false, const bool textureIncluded = false,
-    const offsetsStruct offsets = offsetsStruct());
-
 void updateUniformColor(const unsigned int shaderProgram,
                         const GLchar* uniformName);
 
@@ -52,12 +31,15 @@ void doDrawArrays(const unsigned int shaderProgram,
                   const GLenum drawArrayMode, const int firstIndex,
                   const unsigned int numberOfIndicesToBeRendered);
 
-drawFigureReturn drawDebilMode(
+drawFigureReturn draw(
     const char* vertexPath = constants::VERTEX_SHADER_SOURCE_FILENAME,
     const char* fragmentPath = constants::FRAGMENT_SHADER_SOURCE_FILENAME,
     const float vertices[] = constants::TRIANGLE_VERTICES,
     const size_t verticesSize = constants::TRIANGLE_VERTICES_SIZE,
-    const unsigned int indices[] = constants::TEXTURE_INDICES,
-    const size_t indicesSize = constants::TEXTURE_INDICES_SIZE);
+    const unsigned int indices[] = constants::TRIANGLE_INDICES,
+    const size_t indicesSize = constants::TRIANGLE_INDICES_SIZE,
+    const bool colorIncluded = false,
+    const bool textureIncluded = false,
+    const offsetsStruct offsets = offsetsStruct());
 
 #endif  // ENGINE_ENGINE_DRAW_HPP_

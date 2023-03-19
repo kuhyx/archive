@@ -98,10 +98,19 @@ inline const char* FRAGMENT_SHADER_TEXTURE_FILENAME{
 // we specify three vertices
 // each of them with position in 3d space
 // x y z
-inline constexpr float TRIANGLE_VERTICES[]{-0.5f, -0.5f, 0.0f, 0.5f, -0.5f,
-                                           0.0f,  0.0f,  0.5f, 0.0f};
+inline constexpr float TRIANGLE_VERTICES[]{
+    -0.5f, -0.5f, 0.0f,
+    0.5f, -0.5f, 0.0f,
+    0.0f,  0.5f, 0.0f
+    };
 
 inline constexpr size_t TRIANGLE_VERTICES_SIZE = {sizeof(TRIANGLE_VERTICES)};
+
+inline constexpr unsigned int TRIANGLE_INDICES[]{
+    0, 1, 2,  // first triangle
+};
+
+inline constexpr size_t TRIANGLE_INDICES_SIZE = {sizeof(TRIANGLE_INDICES)};
 
 inline constexpr float TRIANGLES_VERTICES[]{
     // first triangle
@@ -115,6 +124,13 @@ inline constexpr float TRIANGLES_VERTICES[]{
 };
 
 inline constexpr size_t TRIANGLES_VERTICES_SIZE = {sizeof(TRIANGLES_VERTICES)};
+
+inline constexpr unsigned int TRIANGLES_INDICES[]{
+    0, 1, 2,  // first triangle
+    0, 1, 2   // second triangle
+};
+
+inline constexpr size_t TRIANGLES_INDICES_SIZE = {sizeof(TRIANGLES_INDICES)};
 
 inline constexpr float TRIANGLE_ONE[]{
     // first triangle
