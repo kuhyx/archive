@@ -10,6 +10,7 @@
 #include <filesystem>
 #include <iostream>
 #include <utility>
+#include <vector>
 
 #include "./constants.hpp"
 #include "./misc.hpp"
@@ -23,9 +24,9 @@ drawFigureReturn drawFigure(const int whatToDraw) {
   switch (whatToDraw) {
     case 0:
       return draw(constants::VERTEX_SHADER_SOURCE_FILENAME,
-                               constants::FRAGMENT_SHADER_SOURCE_FILENAME,
-                               constants::TRIANGLE_VERTICES,
-                               constants::TRIANGLE_VERTICES_SIZE);
+                  constants::FRAGMENT_SHADER_SOURCE_FILENAME,
+                  constants::TRIANGLE_VERTICES,
+                  constants::TRIANGLE_VERTICES_SIZE);
     case 1:
       return draw(
         constants::VERTEX_SHADER_SOURCE_FILENAME,
@@ -73,7 +74,6 @@ drawFigureReturn drawFigure(const int whatToDraw) {
           constants::TRIANGLE_VERTICES, constants::TRIANGLE_VERTICES_SIZE);
     case 6:
       // set color from opengl code to uniform value in fragment shader
-      // toDo: fix
       return draw(constants::VERTEX_SHADER_COLOR_FILENAME,
                                constants::FRAGMENT_SHADER_UNIFORMS_FILENAME,
                                constants::TRIANGLE_VERTICES,
@@ -102,21 +102,51 @@ drawFigureReturn drawFigure(const int whatToDraw) {
                                constants::TRIANGLE_VERTICES_SIZE,
                                constants::TRIANGLE_INDICES,
                                constants::TRIANGLE_INDICES_SIZE,
-                               false, false, offsets);
+                               false, false, {}, offsets);
     }
     case 10:
       return draw(constants::VERTEX_SHADER_TASK_THREE_FILENAME,
                                constants::FRAGMENT_SHADER_TASK_THREE_FILENAME,
                                constants::TRIANGLE_VERTICES,
                                constants::TRIANGLE_VERTICES_SIZE);
-    case constants::MAX_DRAW_CALL: {
+    case 11: {
+        std::vector<textureArgument> textureInfoArray = {
+          texture_constants::CONTAINER_ARGUMENT,
+          texture_constants::AWESOME_FACE_ARGUMENT
+        };
       return draw(
           constants::VERTEX_SHADER_TEXTURE_FILENAME,
           constants::FRAGMENT_SHADER_TEXTURE_FILENAME,
           constants::TEXTURE_VERTICES, constants::TEXTURE_VERTICES_SIZE,
           constants::TEXTURE_INDICES,
           constants::TEXTURE_INDICES_SIZE,
-          true, true);
+          true, true, textureInfoArray);
+    }
+    case 12: {
+        std::vector<textureArgument> textureInfoArray = {
+          texture_constants::CONTAINER_ARGUMENT,
+          texture_constants::AWESOME_FACE_ARGUMENT
+        };
+        return draw(
+        constants::VERTEX_SHADER_TEXTURE_FILENAME,
+        constants::FRAGMENT_SHADER_TEXTURE_TASK_ONE_FILENAME,
+        constants::TEXTURE_VERTICES, constants::TEXTURE_VERTICES_SIZE,
+        constants::TEXTURE_INDICES,
+        constants::TEXTURE_INDICES_SIZE,
+        true, true, textureInfoArray);
+    }
+    case constants::MAX_DRAW_CALL: {
+        std::vector<textureArgument> textureInfoArray = {
+          texture_constants::CONTAINER_ARGUMENT,
+          texture_constants::AWESOME_FACE_ARGUMENT
+        };
+        return draw(
+        constants::VERTEX_SHADER_TEXTURE_FILENAME,
+        constants::FRAGMENT_SHADER_TEXTURE_FILENAME,
+        constants::TEXTURE_VERTICES_2F, constants::TEXTURE_VERTICES_2F_SIZE,
+        constants::TEXTURE_INDICES,
+        constants::TEXTURE_INDICES_SIZE,
+        true, true, textureInfoArray);
     }
     default:
       throw "No function for this draw call";
@@ -149,13 +179,12 @@ drawFigureReturn draw(const char* vertexPath, const char* fragmentPath,
                                const size_t indicesSize,
                                const bool colorIncluded,
                                const bool textureIncluded,
+                               std::vector<textureArgument> textureInfo,
                                const offsetsStruct offsets) {
   // https://stackoverflow.com/questions/33883609/opengl-linker-error-linking-with-uncompiled-shader
   Shader ourShader(vertexPath,
                    fragmentPath);
-  ourShader.use();  // don't forget to activate/use
-  // the shader before setting uniforms!
-  // set it via the texture class
+  ourShader.use();
   setOffsets(ourShader, offsets);
 
   unsigned int VBO =
@@ -170,17 +199,27 @@ drawFigureReturn draw(const char* vertexPath, const char* fragmentPath,
   doDrawArrays(ourShader.ID, VAO, GL_TRIANGLES, 0,
                verticesSize);
 
-  unsigned int texture1 = loadAndCreateTexture("assets/container.png", true);
-  unsigned int texture2 = loadAndCreateTexture("assets/awesomeface.png", false);
+  drawTextureArray(textureInfo, ourShader);
+  // unsigned int texture1 = loadAndCreateTexture(
+  // textureInfo.texturePath,
+  // textureInfo.flipImage,
+  // textureInfo.wrappingMethod);
+  // unsigned int texture2 = loadAndCreateTexture(
+  // "assets/awesomeface.png", false, GL_REPEAT);
 
-  ourShader.setInt("texture1", 0);
-  ourShader.setInt("texture2", 1);
+  // ourShader.setInt("texture1", 0);
+  // ourShader.setInt("texture2", 1);
 
-  activateAndBindTextures(texture1, GL_TEXTURE0);
-  activateAndBindTextures(texture2, GL_TEXTURE1);
+  // don't forget to activate/use
+  // the shader before setting uniforms!
+  // set it via the texture class
+  // (texture1, GL_TEXTURE0);
+  // activateAndBindTextures(texture2, GL_TEXTURE1);
 
   glDrawElements(GL_TRIANGLES, indicesSize, GL_UNSIGNED_INT, 0);
-
+  glDeleteVertexArrays(1, &VAO);
+  glDeleteBuffers(1, &VBO);
+  glDeleteBuffers(1, &EBO);
   drawFigureReturn newReturn;
   newReturn.success = 0;
   newReturn.VAO = VAO;

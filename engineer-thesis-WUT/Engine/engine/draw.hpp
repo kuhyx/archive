@@ -5,8 +5,10 @@
 #include <GLFW/glfw3.h>
 
 #include <string>
+#include <vector>
 
 #include "./constants.hpp"
+#include "./textures.hpp"
 
 struct offsetsStruct {
   offsetsStruct() : xOffset(0), yOffset(0), zOffset(0) {}
@@ -20,6 +22,8 @@ struct drawFigureReturn {
   unsigned int VBO;
   unsigned int EBO;
 };
+
+
 
 drawFigureReturn drawFigure(const int whatToDraw);
 
@@ -40,6 +44,8 @@ drawFigureReturn draw(
     const size_t indicesSize = constants::TRIANGLE_INDICES_SIZE,
     const bool colorIncluded = false,
     const bool textureIncluded = false,
-    const offsetsStruct offsets = offsetsStruct());
+    std::vector<textureArgument> textureInfo = {},
+    const offsetsStruct offsets = offsetsStruct()
+    );
 
 #endif  // ENGINE_ENGINE_DRAW_HPP_

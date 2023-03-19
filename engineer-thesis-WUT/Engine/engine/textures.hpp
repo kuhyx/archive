@@ -1,10 +1,32 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
-#ifndef TEXTURES_HPP
-#define TEXTURES_HPP
+#ifndef ENGINE_ENGINE_TEXTURES_HPP_
+#define ENGINE_ENGINE_TEXTURES_HPP_
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-
+#include "./constants.hpp"
+#include "./shader.hpp"
 #include <iostream>
+#include <vector>
+
+  struct textureArgument {
+    textureArgument() :
+      texturePath(constants::NO_TEXTURE_TEXTURE),
+      flipImage(false), wrappingMethod(GL_REPEAT) {}
+    textureArgument(const char* tP, const bool fI, const GLint wM) :
+      texturePath(tP),
+      flipImage(fI),
+      wrappingMethod(wM) {}
+    const char* texturePath;
+    bool flipImage;
+    GLint wrappingMethod;
+  };
+
+namespace texture_constants {
+  inline const textureArgument CONTAINER_ARGUMENT = 
+    textureArgument(constants::CONTAINER_TEXTURE, true, GL_CLAMP_TO_EDGE);
+  inline const textureArgument AWESOME_FACE_ARGUMENT = 
+    textureArgument(constants::AWESOME_FACE_TEXTURE, false, GL_REPEAT);
+}
 
 void setTextureParametersINT(const GLenum textureTarget = GL_TEXTURE_2D,
                              const GLint sCoordinateOption = GL_REPEAT,
@@ -31,9 +53,10 @@ unsigned int generateAndBindTexture(const GLenum textureTarget);
 // colorChannels, const GLenum textureTarget, const GLint sCoordinateOption,
 // const GLint tCoordinateOption, const GLint rCoordinateOption, const float*
 // borderColor
-unsigned int loadAndCreateTexture(const char* texturePath, bool flipImage);
+unsigned int loadAndCreateTexture(const char* texturePath, bool flipImage, GLint wrappingMethod);
 void activateAndBindTextures(unsigned int texture, GLenum textureNumber);
 unsigned int loadAndBindTextureFile(unsigned int texture,
                                     const char* texturePath, bool flipImage);
+void drawTextureArray(const std::vector<textureArgument> texturesInfo, Shader ourShader);
 
-#endif  // TEXTURES_HPP
+#endif  // ENGINE_ENGINE_TEXTURES_HPP_

@@ -197,10 +197,6 @@ int renderLoopInside(GLFWwindow *window, int whatToDraw) {
   // (which we register via callback methods)
   glfwPollEvents();
 
-  glDeleteVertexArrays(1, &successAndVao.VAO);
-  glDeleteBuffers(1, &successAndVao.VBO);
-  glDeleteBuffers(1, &successAndVao.EBO);
-
   return whatToDraw;
 }
 

@@ -20,7 +20,9 @@
                 "-lGLU",
                 "-lGL",
                 "-lm",
-                "-ldl"
+                "-ldl",
+                "-pipe",
+                "-O0"
             ],
             "options": {
                 "cwd": "${fileDirname}"

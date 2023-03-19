@@ -1,12 +1,15 @@
 // "Copyright [2023] <Krzysztof Rudnicki>"
 #ifndef TEXTURES_CPP
 #define TEXTURES_CPP
-#include "textures.hpp"
-
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-
-#include "stb_image.h"
+#include <algorithm>
+#include <vector>
+#include <iostream>    
+#include <array> 
+#include "./textures.hpp"
+#include "./stb_image.h"
+#include "./shader.hpp"
 
 void setTextureSCoordinate(const GLenum textureTarget,
                            const GLint sCoordinateOption,
@@ -105,9 +108,6 @@ unsigned int loadAndBindTextureFile(unsigned int texture,
   unsigned char* data = stbi_load(texturePath, &textureWidth, &textureHeight,
                                   &colorChannels, STBI_rgb_alpha);
   if (data) {
-    std::cout << "textureWidth " << textureWidth << " textureHeight "
-              << textureHeight << " colorChannels " << colorChannels
-              << std::endl;
     // generate texture
     /*
         first argument is texture target, setting it to GL_TEXTURE_2D will only
@@ -132,15 +132,40 @@ unsigned int loadAndBindTextureFile(unsigned int texture,
   }
 }
 
+void drawTextureArray(const std::vector<textureArgument> texturesInfo, Shader ourShader) {
+  std::vector<unsigned int> texture;
+  uint64_t arrayLength = texturesInfo.size();
+  for (uint64_t i = 0; i <  arrayLength; i++) {
+    const unsigned int tempTexture = loadAndCreateTexture(
+    texturesInfo.at(i).texturePath,
+    texturesInfo.at(i).flipImage,
+    texturesInfo.at(i).wrappingMethod);
+    texture.push_back(tempTexture);
+
+    // don't forget to activate/use
+    // the shader before setting uniforms!
+    // set it via the texture class
+  }
+  for (uint64_t i = 1; i <= texture.size(); i++) {
+    const std::string textureString = "texture" + std::to_string(i);
+    ourShader.setInt(textureString, i - 1);
+  }
+
+  for (uint64_t i = 0; i <  texture.size(); i++) {
+    activateAndBindTextures(texture.at(i), GL_TEXTURE0 + i);
+  }
+}
+
 // const char* texturePath, int textureWidth, int textureHeight, int
 // colorChannels, const GLenum textureTarget, const GLint sCoordinateOption,
 // const GLint tCoordinateOption, const GLint rCoordinateOption, const float*
 // borderColor
-unsigned int loadAndCreateTexture(const char* texturePath, bool flipImage) {
+unsigned int loadAndCreateTexture(
+  const char* texturePath, bool flipImage, GLint wrappingMethod) {
   // load and create a texture
   // -------------------------
   unsigned int texture = generateAndBindTexture(GL_TEXTURE_2D, 1);
-  setTextureParametersINT(GL_TEXTURE_2D, GL_REPEAT, GL_REPEAT);
+  setTextureParametersINT(GL_TEXTURE_2D, wrappingMethod, wrappingMethod);
 
   // set texture filtering parameters
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
