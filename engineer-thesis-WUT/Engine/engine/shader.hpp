@@ -27,6 +27,8 @@ class Shader {
   // ------------------------------------------------------------------------
   void setFloat(const std::string &name, float value) const;
 
+  void set4Float(const std::string &name, const float floatOne, const float floatTwo, const float floatThree, const float floatFour) const;
+
  private:
   // utility function for checking shader compilation/linking errors.
   // ------------------------------------------------------------------------

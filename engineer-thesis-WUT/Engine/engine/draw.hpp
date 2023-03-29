@@ -27,7 +27,7 @@ struct drawFigureReturn {
 
 drawFigureReturn drawFigure(const int whatToDraw);
 
-void updateUniformColor(const unsigned int shaderProgram,
+void updateUniformColor(const Shader shaderProgram,
                         const std::string uniformName);
 
 drawFigureReturn draw(
