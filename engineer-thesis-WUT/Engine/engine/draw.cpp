@@ -24,8 +24,8 @@
 #include "./stb_image.h"
 #include "./textures.hpp"
 
-drawFigureReturn drawFigure(const int whatToDraw) {
-  switch (whatToDraw) {
+drawFigureReturn drawFigure(const drawInput drawData) {
+  switch (drawData.whatToDraw) {
     case 0:
       return draw(constants::VERTEX_SHADER_SOURCE_FILENAME,
                   constants::FRAGMENT_SHADER_SOURCE_FILENAME,
@@ -188,7 +188,7 @@ drawFigureReturn drawFigure(const int whatToDraw) {
         constants::TEXTURE_INDICES,
         constants::TEXTURE_INDICES_SIZE,
         true, true, textureInfoArray,
-        offsets, uniformInfo);
+        offsets, uniformInfo, drawData);
     }
     default:
       throw "No function for this draw call";
@@ -223,7 +223,8 @@ drawFigureReturn draw(const char* vertexPath, const char* fragmentPath,
                       const bool textureIncluded,
                       std::vector<textureArgument> textureInfo,
                       const offsetsStruct offsets,
-                      const std::vector<std::string> uniformName) {
+                      const std::vector<std::string> uniformName,
+                      const drawInput drawData) {
   // https://stackoverflow.com/questions/33883609/opengl-linker-error-linking-with-uncompiled-shader
   Shader ourShader(vertexPath,
                    fragmentPath);
@@ -245,8 +246,9 @@ drawFigureReturn draw(const char* vertexPath, const char* fragmentPath,
     }
     if(uniformName.at(0) == "mixProportions") {
       srand (time(NULL));
-      const float randomNumber = static_cast <float> (rand()) / static_cast <float> (RAND_MAX);
-      ourShader.setFloat(uniformName.at(0), randomNumber);
+      // const float randomNumber = static_cast <float> (rand()) / static_cast <float> (RAND_MAX);
+      std::cout << drawData.whatToDraw << std::endl;
+      ourShader.setFloat(uniformName.at(0), drawData.textureOpacity);
     }
   }
 

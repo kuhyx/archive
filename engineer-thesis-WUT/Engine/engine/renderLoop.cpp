@@ -13,13 +13,20 @@
 #include "./misc.hpp"
 #include "./shaders.hpp"
 
-int processInput(GLFWwindow *window, const int whatToDraw) {
-  static bool lockedLeft = false;
+drawInput processInput(GLFWwindow *window, drawInput drawData) {
+  static bool lockedLeft = false; // czemu są static ?
   static bool lockedRight = false;
+  static bool lockedUp = false; 
+  static bool lockedDown = false;
   const bool PRESSED_CHANGE_LEFT =
       (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS);
   const bool PRESSED_CHANGE_RIGHT =
       (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS);
+
+  const bool PRESSED_CHANGE_UP =
+      (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS);
+  const bool PRESSED_CHANGE_DOWN =
+      (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS);
 
   // glfwGetKey takes window and key as
   // an input and checks is currently being pressed
@@ -28,17 +35,35 @@ int processInput(GLFWwindow *window, const int whatToDraw) {
     glfwSetWindowShouldClose(window, true);
   if (glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS)
     glfwSetWindowShouldClose(window, true);
+    
   if (!PRESSED_CHANGE_LEFT) lockedLeft = 0;
   if (!PRESSED_CHANGE_RIGHT) lockedRight = 0;
+  if (!PRESSED_CHANGE_UP) lockedUp = 0;
+  if (!PRESSED_CHANGE_DOWN) lockedDown = 0;
+
+
   if (PRESSED_CHANGE_RIGHT && lockedRight == 0) {
     lockedRight = 1;
-    return (whatToDraw == constants::MAX_DRAW_CALL ? 0 : whatToDraw + 1);
+    drawData.whatToDraw = (drawData.whatToDraw == constants::MAX_DRAW_CALL ? 0 : drawData.whatToDraw + 1);
+    return drawData;
   }
   if (PRESSED_CHANGE_LEFT && lockedLeft == 0) {
     lockedLeft = 1;
-    return (whatToDraw == 0 ? constants::MAX_DRAW_CALL : whatToDraw - 1);
+    drawData.whatToDraw = (drawData.whatToDraw == 0 ? constants::MAX_DRAW_CALL : drawData.whatToDraw - 1);
+    return drawData;
   }
-  return whatToDraw;
+  if (PRESSED_CHANGE_UP && lockedUp == 0) {
+    lockedUp = 1;
+    drawData.textureOpacity = drawData.textureOpacity + 0.1;
+    std::cout << drawData.textureOpacity << std::endl;
+    return drawData;
+  }
+  if (PRESSED_CHANGE_DOWN && lockedDown == 0) {
+    lockedDown = 1;
+    drawData.textureOpacity = drawData.textureOpacity - 0.1;
+    return drawData;
+  }
+  return drawData;
 }
 
 // https://stackoverflow.com/a/25680092
@@ -165,9 +190,9 @@ void copyVerticesArray(const unsigned int vertexBufferObject,
   glBufferData(boundBufferTarget, sizeOfVertices, vertices, GL_STATIC_DRAW);
 }
 
-int renderLoopInside(GLFWwindow *window, int whatToDraw) {
+drawInput renderLoopInside(GLFWwindow *window, drawInput drawData) {
   // input
-  whatToDraw = processInput(window, whatToDraw);
+  drawData = processInput(window, drawData);
   // We specify the color to clear the screen with
   // RGB and alpha value
   glClearColor(constants::LEARN_OPEN_GL_COLOR.red,
@@ -178,7 +203,7 @@ int renderLoopInside(GLFWwindow *window, int whatToDraw) {
   // GL_COLOR_BUFFER_BIT, GL_DEPTH_BUFFER_BIT and GL_STENCIL_BUFFER_BIT
   glClear(GL_COLOR_BUFFER_BIT);
 
-  drawFigureReturn successAndVao = drawFigure(whatToDraw);
+  drawFigureReturn successAndVao = drawFigure(drawData);
   if (successAndVao.success == -1) {
     print("error with drawing!");
     glfwSetWindowShouldClose(window, true);
@@ -197,14 +222,14 @@ int renderLoopInside(GLFWwindow *window, int whatToDraw) {
   // (which we register via callback methods)
   glfwPollEvents();
 
-  return whatToDraw;
+  return drawData;
 }
 
 void renderLoop(GLFWwindow *window) {
-  int whatToDraw = 0;
+  drawInput drawData = drawInput();
   // glfwWindowShouldClose checks if GLFW was instructed to close
   while (!glfwWindowShouldClose(window)) {
-    whatToDraw = renderLoopInside(window, whatToDraw);
+    drawData = renderLoopInside(window, drawData);
   }
 }
 

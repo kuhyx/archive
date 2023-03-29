@@ -9,6 +9,7 @@
 
 #include "./constants.hpp"
 #include "./textures.hpp"
+#include "./renderLoop.hpp"
 
 struct offsetsStruct {
   offsetsStruct() : xOffset(0), yOffset(0), zOffset(0) {}
@@ -25,7 +26,7 @@ struct drawFigureReturn {
 
 
 
-drawFigureReturn drawFigure(const int whatToDraw);
+drawFigureReturn drawFigure(const drawInput drawData);
 
 void updateUniformColor(const Shader shaderProgram,
                         const std::string uniformName);
@@ -41,7 +42,8 @@ drawFigureReturn draw(
     const bool textureIncluded = false,
     std::vector<textureArgument> textureInfo = {},
     const offsetsStruct offsets = offsetsStruct(),
-    const std::vector<std::string> uniformName = {}
+    const std::vector<std::string> uniformName = {},
+    const drawInput drawData = drawInput()
     );
 
 #endif  // ENGINE_ENGINE_DRAW_HPP_

@@ -6,8 +6,14 @@
 
 #include <iostream>
 
+struct drawInput {
+    drawInput() : whatToDraw(0), textureOpacity(0) {}
+    int whatToDraw;
+    float textureOpacity;
+};
+
 void renderLoop(GLFWwindow *window);
-int renderLoopInside(GLFWwindow *window, int whatToDraw);
+drawInput renderLoopInside(GLFWwindow *window, drawInput drawData);
 
 void copyVerticesArray(unsigned int vertexBufferObject, const float vertices[],
                        const size_t sizeOfVertices,
@@ -18,7 +24,7 @@ unsigned int generateBindVAO();
 void configureVertexAttribute(const bool colorIncluded,
                               const bool textureIncluded);
 
-int processInput(GLFWwindow *window, int whatToDraw);
+drawInput processInput(GLFWwindow *window, drawInput drawData);
 
 unsigned int copyVerticesMemory(const float vertices[],
                                 const size_t sizeOfVertices,
