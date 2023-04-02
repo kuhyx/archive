@@ -2,6 +2,8 @@
 #define BREAKOUT_RESOURCE_MANAGER_HPP_
 
 #include "resourceManager.hpp"
+#include "./shader.hpp"
+#include "./texture.hpp"
 
 #include <iostream>
 #include <sstream>
