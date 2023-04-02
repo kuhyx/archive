@@ -6,8 +6,8 @@
 #include <string>
 
 #include "../dependencies/include/glad/glad.h"
-#include <glm/glm.hpp>
-#include <glm/gtc/type_ptr.hpp>
+#include "../dependencies/include/glm/glm/glm.hpp"
+#include "../dependencies/include/glm/glm/gtc/type_ptr.hpp"
 
 
 // General purpose shader object. Compiles from file, generates
