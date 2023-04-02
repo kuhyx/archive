@@ -1,8 +1,6 @@
 {
     "recommendations": [
         "aaron-bond.better-comments",
-        "ms-vscode.cpptools",
-        "ms-vscode.cpptools-themes",
         "wmaurer.change-case",
         "xaver.clang-format",
         "streetsidesoftware.code-spell-checker",
@@ -15,6 +13,7 @@
         "davidanson.vscode-markdownlint",
         "pkief.material-icon-theme",
         "streetsidesoftware.code-spell-checker-polish",
-        "slevesque.shader"
+        "slevesque.shader",
+        "ms-vscode.cpptools-themes"
     ]
 }

@@ -5,7 +5,33 @@
       "defines": [
         "GLFW_INCLUDE_NONE"
       ],
-      "name": "C/C++ Runner: Debug Session",
+      "name": "C/C++ Runner: BREAKOUT",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [
+        ""
+      ],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/Engine/breakout",
+      "environment": [],
+      "program": "${workspaceFolder}/Engine/breakout/build/Debug/outDebug",
+      "internalConsoleOptions": "openOnSessionStart",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "externalConsole": false,
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    },
+    {
+      "defines": [
+        "GLFW_INCLUDE_NONE"
+      ],
+      "name": "C/C++ Runner: learn opgl",
       "type": "cppdbg",
       "request": "launch",
       "args": [
@@ -19,6 +45,25 @@
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "externalConsole": false,
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "cwd": "/home/kuchy/inzynierka/engineer-thesis-WUT/breakout",
+      "program": "/home/kuchy/inzynierka/engineer-thesis-WUT/breakout/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
       "setupCommands": [
         {
           "description": "Enable pretty-printing for gdb",
