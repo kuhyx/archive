@@ -8,7 +8,6 @@
 ** Creative Commons, either version 4 of the License, or (at your
 ** option) any later version.
 ******************************************************************/
-#ifndef BREAKOUT_RESOURCE_MANAGER_HPP_
 #define BREAKOUT_RESOURCE_MANAGER_HPP_
 
 #include <map>
@@ -49,5 +48,3 @@ private:
     // loads a single texture from file
     static Texture2D loadTextureFromFile(const char *file, bool alpha);
 };
-
-#endif //  BREAKOUT_RESOURCE_MANAGER_HPP_

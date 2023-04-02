@@ -8,8 +8,7 @@
 #include <iostream>
 #include <sstream>
 #include <fstream>
-
-#include "../dependencies/include/stb_image.h"
+#include "./stb_image.h"
 
 // Instantiate static variables
 std::map<std::string, Texture2D>    ResourceManager::Textures;
@@ -79,7 +78,7 @@ Shader ResourceManager::loadShaderFromFile(const char *vShaderFile, const char *
             geometryCode = gShaderStream.str();
         }
     }
-    catch (std::exception e)
+    catch (std::exception const&)
     {
         std::cout << "ERROR::SHADER: Failed to read shader files" << std::endl;
     }
