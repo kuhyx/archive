@@ -19,7 +19,7 @@ def given_not_closed_then_error():
     When: N/A
     Then: Error message
     """
-    assert begin_document(r"\begin{document") == "Error!"
+    assert begin_document(r"\\begin{document") == "Error!"
 
 
 def given_no_opening_then_error():
