@@ -14,6 +14,8 @@
         "pkief.material-icon-theme",
         "streetsidesoftware.code-spell-checker-polish",
         "slevesque.shader",
-        "ms-vscode.cpptools-themes"
+        "ms-vscode.cpptools-themes",
+        "twxs.cmake",
+        "ms-vscode.cmake-tools"
     ]
 }
