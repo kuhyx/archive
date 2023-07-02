@@ -1,3 +1,4 @@
+// Copyright [2023] Krzysztof Rudnicki
 #ifndef BREAKOUT_TEXTURE_CPP_
 #define BREAKOUT_TEXTURE_CPP_
 

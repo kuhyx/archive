@@ -1,5 +1,4 @@
-
-
+// Copyright [2023] Krzysztof Rudnicki
 #ifndef BREAKOUT_SHADER_HPP_
 #define BREAKOUT_SHADER_HPP_
 

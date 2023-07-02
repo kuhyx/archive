@@ -1,3 +1,4 @@
+// Copyright [2023] Krzysztof Rudnicki
 #ifndef BREAKOUT_SHADER_CPP
 #define BREAKOUT_SHADER_CPP
 #include "./shader.hpp"

@@ -16,6 +16,7 @@
         "slevesque.shader",
         "ms-vscode.cpptools-themes",
         "twxs.cmake",
-        "ms-vscode.cmake-tools"
+        "ms-vscode.cmake-tools",
+        "mine.cpplint"
     ]
 }

@@ -1,3 +1,4 @@
+// Copyright [2023] Krzysztof Rudnicki
 #ifndef GAME_CPP
 #define GAME_CPP
 #include "./game.hpp"

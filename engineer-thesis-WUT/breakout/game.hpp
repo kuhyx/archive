@@ -1,3 +1,4 @@
+// Copyright [2023] Krzysztof Rudnicki
 #ifndef BREAKOUT_GAME_HPP_
 #define BREAKOUT_GAME_HPP_
 
