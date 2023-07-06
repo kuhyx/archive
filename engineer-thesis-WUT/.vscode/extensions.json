@@ -17,6 +17,7 @@
         "ms-vscode.cpptools-themes",
         "twxs.cmake",
         "ms-vscode.cmake-tools",
-        "mine.cpplint"
+        "mine.cpplint",
+        "ms-vscode.cpptools"
     ]
 }

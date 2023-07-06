@@ -1,6 +1,6 @@
 // Copyright [2023] Krzysztof Rudnicki
-#ifndef BREAKOUT_TEXTURE_HPP_
-#define BREAKOUT_TEXTURE_HPP_
+#ifndef HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_TEXTURE_HPP
+#define HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_TEXTURE_HPP
 
 #include "../dependencies/include/glad/glad.h"
 
@@ -10,7 +10,7 @@ class Texture2D {
 public:
   // holds the ID of the texture object,
   // used for all texture operations to reference to this particular texture
-  unsigned int ID;
+  unsigned int ID{};
   // texture image dimensions
   unsigned int Width, Height;
   // width and height of loaded image in pixels
@@ -36,4 +36,4 @@ public:
   void Bind() const;
 };
 
-#endif // BREAKOUT_TEXTURE_HPP_
+#endif // HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_TEXTURE_HPP

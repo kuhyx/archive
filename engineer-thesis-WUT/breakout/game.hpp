@@ -1,6 +1,6 @@
 // Copyright [2023] Krzysztof Rudnicki
-#ifndef BREAKOUT_GAME_HPP_
-#define BREAKOUT_GAME_HPP_
+#ifndef HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP
+#define HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP
 
 #include <GLFW/glfw3.h>
 
@@ -26,4 +26,4 @@ public:
   void Render();
 };
 
-#endif // BREAKOUT_GAME_HPP_
+#endif // HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP

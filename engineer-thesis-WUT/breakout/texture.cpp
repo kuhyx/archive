@@ -1,8 +1,7 @@
 // Copyright [2023] Krzysztof Rudnicki
-#ifndef BREAKOUT_TEXTURE_CPP_
-#define BREAKOUT_TEXTURE_CPP_
+#ifndef HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_TEXTURE_CPP
+#define HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_TEXTURE_CPP
 
-#include <iostream>
 
 
 #include "../breakout/texture.hpp"
@@ -44,4 +43,4 @@ void Texture2D::Bind() const {
     glBindTexture(GL_TEXTURE_2D, this->ID);
 }
 
-#endif  // BREAKOUT_TEXTURE_CPP
+#endif // HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_TEXTURE_CPP
