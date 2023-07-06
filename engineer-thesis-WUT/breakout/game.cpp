@@ -6,13 +6,11 @@
 Game::Game(unsigned int width, unsigned int height)
     : State(GAME_ACTIVE), Keys(), Width(width), Height(height) {}
 
-Game::~Game() = default;
-
 void Game::Init() {}
 
-void Game::Update(float dt) {}
+void Game::Update(double dt) {}
 
-void Game::ProcessInput(float dt) {}
+void Game::ProcessInput(double dt) {}
 
 void Game::Render() {}
 

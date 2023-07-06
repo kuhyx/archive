@@ -25,8 +25,8 @@
 class ResourceManager {
  public:
         // resource storage
-        static std::max<std::string, Shader>    Shaders;
-        static std::max<std::string, Texture2D> Textures;
+        template<> static std::max<std::string, Shader>;    Shaders;
+        template<> static std::max<std::string, Texture2D>; Textures;
         // loads (and generates) a shader program from file loading vertex,
         // fragment (and geometry) shader's source code.
         // If gShaderFile is not nullptr, it also loads a geometry shader

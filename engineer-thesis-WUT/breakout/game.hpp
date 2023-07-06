@@ -1,6 +1,7 @@
 // Copyright [2023] Krzysztof Rudnicki
 #ifndef HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP
 #define HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP
+#include <array>
 
 #include <GLFW/glfw3.h>
 
@@ -13,16 +14,16 @@ class Game {
 public:
   // game state
   GameState State;
-  bool Keys[1024];
+  std::array<bool, 1024> Keys;
   unsigned int Width, Height;
   // constructor/destructor
   Game(unsigned int width, unsigned int height);
-  ~Game();
+  ~Game() = default;
   // initialize game state (load all shaders/textures/levels)
   void Init();
   // game loop
-  void ProcessInput(float dt);
-  void Update(float dt);
+  void ProcessInput(double dt);
+  void Update(double dt);
   void Render();
 };
 
