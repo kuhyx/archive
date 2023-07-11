@@ -1,30 +1,44 @@
 // Copyright [2023] Krzysztof Rudnicki
-#ifndef HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP
-#define HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP
-#include <array>
+#ifndef BREAKOUT_GAME_HPP_
+#define BREAKOUT_GAME_HPP_
 
 #include <GLFW/glfw3.h>
 
+#include <array>
+
 #include "../dependencies/include/glad/glad.h"
+#include "./constants.hpp"
+
+struct GameWindowSize {
+  unsigned int width;
+  unsigned int height;
+} __attribute__((aligned(constants::GAME_WINDOW_SIZE_ALLIGNMENT)));
 
 // Represents the current state of the game
 enum GameState { GAME_ACTIVE, GAME_MENU, GAME_WIN };
 
 class Game {
-public:
+ private:
   // game state
   GameState State;
-  std::array<bool, 1024> Keys;
+  std::array<bool, constants::MAX_KEYS_TRACKED> Keys;
   unsigned int Width, Height;
+ public:
   // constructor/destructor
-  Game(unsigned int width, unsigned int height);
+  explicit Game(GameWindowSize size);
   ~Game() = default;
+
+  // rule of five
+  Game(const Game& other) = delete;
+  Game& operator=(const Game& other) = delete;
+  Game(Game&& other) noexcept = delete;
+  Game& operator=(Game&& other) noexcept = delete;
   // initialize game state (load all shaders/textures/levels)
   void Init();
   // game loop
-  void ProcessInput(double dt);
-  void Update(double dt);
+  void ProcessInput(double deltaTime);
+  void Update(double deltaTime);
   void Render();
 };
 
-#endif // HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_HPP
+#endif  // BREAKOUT_GAME_HPP_

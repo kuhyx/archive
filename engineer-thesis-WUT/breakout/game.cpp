@@ -3,14 +3,17 @@
 #define HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_CPP
 #include "../breakout/game.hpp"
 
-Game::Game(unsigned int width, unsigned int height)
-    : State(GAME_ACTIVE), Keys(), Width(width), Height(height) {}
+
+
+Game::Game(GameWindowSize size)
+    : State(GAME_ACTIVE), Keys(), Width(size.width), Height(size.height) {
+}
 
 void Game::Init() {}
 
-void Game::Update(double dt) {}
+void Game::Update(double deltaTime) {}
 
-void Game::ProcessInput(double dt) {}
+void Game::ProcessInput(double deltaTime) {}
 
 void Game::Render() {}
 

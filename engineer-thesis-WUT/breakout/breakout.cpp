@@ -9,6 +9,7 @@
 #include "../dependencies/include/glad/glad.h"
 #include "./game.hpp"
 #include "./resourceManager.hpp"
+#include "./constants.hpp"
 
 // GLFW function declarations
 void framebuffer_size_callback(GLFWwindow *window, int width, int height);
@@ -150,7 +151,7 @@ void key_callback_sad(int key) {
 void key_callback(GLFWwindow *window, int key, int /*scancode*/, int action,
                   int /*mode*/) {
   // Define the array type for keys
-  const int MAX_KEYS_TRACKED = 1024;
+  const int MAX_KEYS_TRACKED = constants::MAX_KEYS_TRACKED;
   using KeyArray = std::array<bool, MAX_KEYS_TRACKED>;
   exit_window(window, key, action);
   if (key >= 0 && key < MAX_KEYS_TRACKED) {
