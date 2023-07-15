@@ -11,6 +11,7 @@
                 "-L${workspaceFolder}/dependencies/library",
                 "-Wall",
                 "${workspaceFolder}/breakout/*.hpp",
+                "${workspaceFolder}/breakout/*.h",
                 "${workspaceFolder}/breakout/*.cpp",
                 "${workspaceFolder}/breakout/glad.c",
                 "-o",

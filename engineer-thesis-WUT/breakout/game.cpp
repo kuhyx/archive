@@ -1,21 +1,43 @@
-// Copyright [2023] Krzysztof Rudnicki
-#ifndef HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_CPP
-#define HOME_KUCHY_ENGINEER_THESIS_WUT_BREAKOUT_GAME_CPP
-#include "../breakout/game.hpp"
 
 
+/*******************************************************************
+** This code is part of Breakout.
+**
+** Breakout is free software: you can redistribute it and/or modify
+** it under the terms of the CC BY 4.0 license as published by
+** Creative Commons, either version 4 of the License, or (at your
+** option) any later version.
+******************************************************************/
+#include "game.hpp"
 
-Game::Game(GameWindowSize size)
-    : State(GAME_ACTIVE), Keys(), Width(size.width), Height(size.height) {
+Game::Game(unsigned int width, unsigned int height) 
+    : State(GAME_ACTIVE), Keys(), Width(width), Height(height)
+{ 
+
 }
 
-void Game::Init() {}
+Game::~Game()
+{
+    
+}
 
-void Game::Update(double deltaTime) {}
+void Game::Init()
+{
+   
+}
 
-void Game::ProcessInput(double deltaTime) {}
+void Game::Update(float dt)
+{
+    
+}
 
-void Game::Render() {}
+void Game::ProcessInput(float dt)
+{
+   
+}
 
-#endif
-// GAME_CPP
+void Game::Render()
+{
+    
+}
+
