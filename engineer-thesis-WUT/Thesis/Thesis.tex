@@ -433,53 +433,53 @@ While each game engine has its unique strengths and weaknesses, some common limi
 In summation, while existing game engines offer a plethora of tools and capabilities, there exists a niche for specialized engines tailored for specific genres. Recognizing the limitations of mainstream engines sets the stage for the development of our multiplatform Match Three game engine, which aims to address these gaps while providing a streamlined, optimized development experience.
 \chapter{Basics of Game Engine Design}
 \section{Core Compoonents of Game Engines}
-3.1 Core Components of Game Engines
+\section{Core Components of Game Engines}
 
 Game engines serve as the backbone for game development, providing an array of tools and features that streamline the process of creating a game from scratch. But at the heart of every game engine lie its core components, which dictate its capabilities, flexibility, and performance. This section delves deep into these foundational elements, shedding light on their roles and significance in the vast ecosystem of game development.
 
-3.1.1 Rendering Engine
+\subsection{Rendering Engine}
 
 The rendering engine is responsible for all visual aspects within a game. It takes the game's data – including models, textures, and shaders – and converts them into pixels on the screen.
 
     Role: Ensures all visual elements, from static backgrounds to dynamic character animations, are displayed with clarity, smoothness, and consistency.
     Key Features: Supports various rendering techniques such as ray tracing, rasterization, and shadow mapping to enhance visual fidelity.
 
-3.1.2 Physics Engine
+\subsection{Physics Engine}
 
 A game's realism often hinges on its ability to mimic the real world's physical interactions. Here, the physics engine plays a pivotal role.
 
     Role: Handles the simulation of physical systems. It determines how entities move, interact, and react to forces and collisions.
     Key Features: Simulates gravity, collisions, rigid and soft body dynamics, and other physical phenomena.
 
-3.1.3 Sound Engine
+\subsection{Sound Engine}
 
 An immersive gaming experience is not just visual; it's auditory. The sound engine is the component responsible for this auditory dimension.
 
     Role: Manages the playback of sound effects, background music, and voice-overs, adjusting them based on game events and player actions.
     Key Features: Supports 3D sound positioning, sound attenuation, and pitch shifting, among other audio effects.
 
-3.1.4 Input Handling
+\subsection{Input Handling}
 
 Games are interactive by nature, and this interaction is mediated by the engine's input handling system.
 
     Role: Processes user inputs from various sources, be it a keyboard, mouse, gamepad, or touch screen. Translates these inputs into in-game actions or commands.
     Key Features: Detects multiple simultaneous key presses, supports touch gestures, and allows for input remapping.
 
-3.1.5 AI Module
+\subsection{AI Module}
 
 While not all games leverage AI, those that do rely on the AI module to simulate intelligent behaviors in non-player characters (NPCs) or to optimize gameplay.
 
     Role: Drives the behavior of NPCs, ensuring they react realistically and dynamically to in-game situations.
     Key Features: Pathfinding algorithms, decision trees, and neural networks to simulate diverse and adaptive NPC behaviors.
 
-3.1.6 Networking
+\subsection{Networking}
 
 In the age of online gaming and multiplayer experiences, the networking component of game engines has gained paramount importance.
 
     Role: Manages all online interactions, from player-to-player communication to updating game states across different devices.
     Key Features: Supports real-time data transmission, handles lag compensation, and manages player matchmaking.
 
-3.1.7 Scripting System
+\subsection{Scripting System}
 
 The scripting system allows developers to define game logic, character behaviors, and event responses without delving deep into engine code.
 
@@ -490,41 +490,41 @@ In essence, the core components of a game engine are akin to the various systems
 \section{The Role of OpenGL in Game Development}
 In the vast domain of game development, there's a symbiotic relationship between game engines and graphics libraries, with the latter providing the necessary tools to bring visual elements to life. Among these libraries, OpenGL (Open Graphics Library) has carved out a distinct niche for itself, emerging as a pivotal force in shaping how games are developed and presented. This section delves into the role of OpenGL in game development, highlighting its significance, functionalities, and contribution to the evolution of gaming.
 
-3.2.1 Introduction to OpenGL
+\subsection{Introduction to OpenGL}
 
 OpenGL is a cross-language, cross-platform application programming interface (API) designed for rendering vector graphics. Initially developed by Silicon Graphics in the 1990s, it's now managed by the non-profit technology consortium, the Khronos Group.
 
     Distinguishing Feature: Its platform-agnostic nature ensures that developers can create visually consistent experiences across diverse platforms.
 
-3.2.2 Rendering Mechanism
+\subsection{Rendering Mechanism}
 
 At its core, OpenGL is about rendering. It provides developers with the tools needed to draw complex 3D and 2D graphics.
 
     Role: OpenGL interfaces directly with a system's GPU (Graphics Processing Unit), translating the game's data into visual elements displayed on screen.
     Key Features: Supports various rendering techniques such as texture mapping, anti-aliasing, and shader programming, thus allowing for versatile visual representations.
 
-3.2.3 Shader Programming
+\subsection{Shader Programming}
 
 In modern game development, shaders hold immense significance, and OpenGL provides extensive support for shader programming.
 
     Role: Shaders allow developers to program the GPU directly, granting them unprecedented control over how individual pixels or vertices are processed.
     Key Features: OpenGL's GLSL (OpenGL Shading Language) lets developers craft custom shaders, enabling dynamic lighting, shadows, and other advanced visual effects.
 
-3.2.4 Extensibility
+\subsection{Extensibility}
 
 One of OpenGL's strengths lies in its extensible design, accommodating advancements in hardware and software.
 
     Role: As graphics hardware evolves, new extensions can be added to OpenGL without overhauling the entire API. This ensures OpenGL remains relevant, regardless of technological shifts.
     Key Features: Developers can tap into these extensions to leverage the latest graphics hardware capabilities, ensuring games look and perform their best.
 
-3.2.5 Cross-Platform Development
+\subsection{Cross-Platform Development}
 
 In an age where gamers are spread across Windows, Mac, GNU/Linux, and beyond, OpenGL's platform-independent nature shines.
 
     Role: OpenGL ensures that games look and feel consistent across platforms, reducing the challenges associated with multiplatform game development.
     Key Features: It abstracts away the underlying platform-specific nuances, allowing developers to focus on crafting their game without getting bogged down by platform-specific constraints.
 
-3.2.6 Integration with Other Libraries and Tools
+\subsection{Integration with Other Libraries and Tools}
 
 OpenGL's popularity has led to its seamless integration with numerous libraries and development tools, further enriching its ecosystem.
 
@@ -535,42 +535,42 @@ In summary, OpenGL stands as a testament to the synergy between software and har
 \section{Multiplatform Considerations}
 In an increasingly interconnected digital landscape, the aspiration for most game developers is to reach as wide an audience as possible. Developing a game for multiple platforms – be it Windows, Mac, or GNU/Linux – is one way to achieve this ambition. However, the transition from a single platform to multiple platforms is riddled with challenges and considerations. This section delves into the intricacies of multiplatform game development, shedding light on the nuances that developers must be cognizant of when targeting multiple operating systems.
 
-3.3.1 Platform-Specific Hardware and Software
+\subsection{Platform-Specific Hardware and Software}
 
 Every platform has its unique hardware and software configurations, which can influence a game's performance and appearance.
 
     Role: Ensuring the game runs smoothly across different hardware setups, from varied GPU architectures to memory configurations.
     Key Features: Developers need tools that can abstract away these hardware-software differences, allowing the game engine to adapt dynamically based on the platform.
 
-3.3.2 User Input Variations
+\subsection{User Input Variations}
 
 Different platforms often come with their distinct input methods, from touchscreens to gamepads to traditional keyboard-mouse setups.
 
     Role: Ensuring the game responds accurately to various input methods, offering an intuitive gaming experience irrespective of the platform.
     Key Features: A flexible input handling system that can detect and adapt to different input devices seamlessly.
 
-3.3.3 Graphical Rendering Nuances
+\subsection{Graphical Rendering Nuances}
 
 While the core rendering logic might remain consistent, there are platform-specific nuances in how graphics are presented.
 
     Role: Catering to different display resolutions, aspect ratios, and screen sizes.
     Key Features: Dynamic resolution scaling and adaptable UI layouts to ensure the game visuals remain consistent across platforms.
 
-3.3.4 File System and Data Management
+\subsection{File System and Data Management}
 
 File systems can vary between Windows, Mac, and GNU/Linux, influencing how game data is stored, retrieved, and updated.
 
     Role: Managing game saves, configurations, and other data efficiently across platforms.
     Key Features: An adaptable data management system that respects platform-specific directory structures and access permissions.
 
-3.3.5 Performance Optimization and Testing
+\subsection{Performance Optimization and Testing}
 
 With diverse hardware-software combinations, performance optimization becomes a multi-faceted challenge.
 
     Role: Ensuring the game runs smoothly, with consistent frame rates and minimal latency, irrespective of the platform.
     Key Features: Profiling tools to identify bottlenecks and optimize code for each specific platform, coupled with rigorous cross-platform testing protocols.
 
-3.3.6 Platform-Specific APIs and Integrations
+\subsection{Platform-Specific APIs and Integrations}
 
 Certain functionalities might require integration with platform-specific APIs, be it for online features, achievements, or in-app purchases.
 
@@ -582,13 +582,13 @@ Navigating the intricacies of multiplatform development requires a delicate bala
 \section{Introduction to GLFW}
 In the arena of game development, while the larger architecture and core components play undeniable roles, the significance of foundational libraries, especially those related to window management and input handling, cannot be downplayed. GLFW stands as a beacon in this context, offering a streamlined interface for developers to craft interactive applications with ease. This section offers an introduction to GLFW, delving into its origins, functionalities, and relevance in contemporary game development.
 
-4.1.1 Historical Context
+\subsection{Historical Context}
 
 GLFW, which stands for Graphics Library Framework, was conceived as a response to the growing need for a lightweight, open-source library that simplifies the intricacies of window management and input handling, especially for OpenGL applications.
 
     Origin: Initially developed to provide a more straightforward alternative to existing solutions, GLFW has grown in popularity due to its simplicity, efficiency, and cross-platform capabilities.
 
-4.1.2 GLFW's Core Competencies
+\subsection{GLFW's Core Competencies}
 
 At its essence, GLFW serves as a bridge between the game's logic and the underlying operating system, handling specific tasks that are pivotal for interactive applications.
 
@@ -598,7 +598,7 @@ At its essence, GLFW serves as a bridge between the game's logic and the underly
 
     Context Management: Especially relevant for OpenGL applications, GLFW aids in creating contexts, managing profiles, and handling extensions, providing a smoother development experience.
 
-4.1.3 Integration with OpenGL
+\subsection{Integration with OpenGL}
 
 While GLFW is platform-agnostic and can support multiple rendering systems, its synergy with OpenGL is particularly noteworthy.
 
@@ -606,7 +606,7 @@ While GLFW is platform-agnostic and can support multiple rendering systems, its 
 
     Key Features: Seamless context creation for OpenGL, ensuring that developers can harness the full potential of OpenGL without getting bogged down by system-specific intricacies.
 
-4.1.4 Cross-Platform Capabilities
+\subsection{Cross-Platform Capabilities}
 
 In a multiplatform world, GLFW's ability to work across Windows, Mac, and GNU/Linux is of paramount importance.
 
@@ -614,7 +614,7 @@ In a multiplatform world, GLFW's ability to work across Windows, Mac, and GNU/Li
 
     Key Features: An architecture that respects platform-specific norms while offering a consistent API for developers, thus minimizing platform-induced friction in game development.
 
-4.1.5 Community and Support
+\subsection{Community and Support}
 
 Being open-source, GLFW benefits immensely from a vibrant community that continually refines, optimizes, and extends the library.
 
@@ -626,13 +626,13 @@ In summation, GLFW emerges as a cornerstone for many game developers, especially
 \section{Role of GLAD in OpenGL Loading}
 In the intricate weave of game development, the seamless interaction between different libraries and tools is crucial to produce an efficient and smooth gaming experience. When discussing OpenGL, its expansive capabilities need dynamic extension handling, and that's where GLAD steps into the picture. This section focuses on GLAD, its purpose, and the pivotal role it plays in OpenGL loading.
 
-4.2.1 Understanding GLAD
+\subsection{Understanding GLAD}
 
 GLAD is a robust and flexible loader-generator designed for OpenGL. It facilitates the dynamic loading of OpenGL functions based on the specific version and extensions a developer chooses.
 
     Origin: Recognizing the challenges associated with manually handling OpenGL extensions, GLAD was developed to automate and streamline this process.
 
-4.2.2 The Need for Loading OpenGL Extensions
+\subsection{The Need for Loading OpenGL Extensions}
 
 OpenGL's strength lies in its extensibility. As graphics hardware evolves, new functionalities are introduced through extensions without disrupting the core API. However, this dynamism poses challenges.
 
@@ -640,7 +640,7 @@ OpenGL's strength lies in its extensibility. As graphics hardware evolves, new f
 
     Key Features: Handling these extensions requires dynamic loading at runtime, ensuring that the game can access and utilize these advanced functionalities.
 
-4.2.3 GLAD's Functionality in Extension Loading
+\subsection{GLAD's Functionality in Extension Loading}
 
 GLAD simplifies the complexity of working with OpenGL extensions through its automated approach.
 
@@ -648,7 +648,7 @@ GLAD simplifies the complexity of working with OpenGL extensions through its aut
 
     Key Features: GLAD supports multiple languages and specifications, making it versatile. It is also up-to-date with the latest OpenGL specifications, ensuring compatibility with contemporary graphics capabilities.
 
-4.2.4 Integration with GLFW and OpenGL
+\subsection{Integration with GLFW and OpenGL}
 
 GLAD seamlessly intertwines with both OpenGL and GLFW, creating a harmonious development environment.
 
@@ -656,7 +656,7 @@ GLAD seamlessly intertwines with both OpenGL and GLFW, creating a harmonious dev
 
     Key Features: With GLAD handling OpenGL loading, developers are free to harness the full potential of OpenGL without getting encumbered by extension management.
 
-4.2.5 The Evolution and Community of GLAD
+\subsection{The Evolution and Community of GLAD}
 
 Being an open-source tool, GLAD benefits from an active community of developers and enthusiasts who are keen on optimizing and expanding its capabilities.
 
@@ -668,13 +668,13 @@ In essence, GLAD acts as a bridge, allowing developers to tap into the vast pote
 \section{Graphics Rendering with FreeType and stb\_image}
 Graphics rendering in game development is a multifaceted domain, stretching beyond mere geometric shapes to encompass text rendering, image handling, and more. While the likes of OpenGL provide a foundation, specialized libraries such as FreeType and stb\_image bring nuanced capabilities to the fore. In this section, we shine a spotlight on these two libraries, delving into their functionalities and their contributions to the graphics rendering process.
 
-4.3.1 Introduction to FreeType
+\subsection{Introduction to FreeType}
 
 FreeType stands out as one of the most renowned software fonts engines in the industry, particularly for its ability to render text onto bitmaps and offer font-related functionalities.
 
     Origin: Spawned as an open-source project, FreeType has grown exponentially, serving as the go-to solution for high-quality font rendering in countless applications.
 
-4.3.2 Key Capabilities of FreeType
+\subsection{Key Capabilities of FreeType}
 
 FreeType is more than just a font renderer; its versatility spans multiple font-related domains.
 
@@ -684,13 +684,13 @@ FreeType is more than just a font renderer; its versatility spans multiple font-
 
     Font Metrics and Kerning: Rendering text isn't just about individual glyphs. The spacing between them (kerning) and their metrics are vital for readability and aesthetics, and FreeType delivers these capabilities seamlessly.
 
-4.3.3 Introduction to stb\_image
+\subsection{Introduction to stb\_image}
 
 While FreeType takes charge of fonts, stb\_image emerges as a lightweight solution for image loading and decoding, especially popular for its simplicity and compactness.
 
     Origin: Part of the stb collection of single-file libraries, stb\_image is a testament to the philosophy of offering functional capabilities without the bloat of large libraries.
 
-4.3.4 Key Capabilities of stb\_image
+\subsection{Key Capabilities of stb\_image}
 
 stb\_image brings to the table a streamlined approach to image handling, focusing on ease-of-use without compromising on functionality.
 
@@ -700,7 +700,7 @@ stb\_image brings to the table a streamlined approach to image handling, focusin
 
     Simplicity and Efficiency: stb\_image stands out for its minimalistic design. With just a single header file, developers can harness its capabilities without navigating complex dependencies or configurations.
 
-4.3.5 Synergizing FreeType and stb\_image in Graphics Rendering
+\subsection{Synergizing FreeType and stb\_image in Graphics Rendering}
 
 Together, FreeType and stb\_image form a potent duo, covering the spectrum of text and image rendering.
 
@@ -714,13 +714,13 @@ In conclusion, while foundational graphics libraries like OpenGL set the stage, 
 \section{Introduction to ft2build and Text Rendering}
 The world of games, beyond its mesmerizing visuals and compelling mechanics, is also a realm of storytelling and interaction. Text, whether it's in the form of dialogues, instructions, or interface labels, plays a pivotal role in this narrative. In this context, the role of font rendering libraries like ft2build becomes invaluable. In this section, we will dissect ft2build, its integration in the font rendering process, and its significance in game development.
 
-4.4.1 Understanding ft2build
+\subsection{Understanding ft2build}
 
 ft2build is often seen as the gateway to the FreeType 2 library. While not a rendering library per se, it serves as an essential interface, facilitating the inclusion and deployment of FreeType headers in development projects.
 
     Origin: As part of the broader FreeType project, ft2build was devised to streamline the integration process of FreeType 2, ensuring developers can harness its capabilities without diving deep into its intricate structure.
 
-4.4.2 Why Text Rendering Matters
+\subsection{Why Text Rendering Matters}
 
 Before delving deeper into ft2build, it's essential to understand the significance of text rendering in games.
 
@@ -730,7 +730,7 @@ Before delving deeper into ft2build, it's essential to understand the significan
 
     Localization: Games, as global products, often need to be localized in different languages. Efficient text rendering ensures that diverse scripts and languages are presented accurately and legibly.
 
-4.4.3 Role of ft2build in the FreeType Ecosystem
+\subsection{Role of ft2build in the FreeType Ecosystem}
 
 While FreeType offers comprehensive font rendering capabilities, ft2build acts as the linchpin ensuring seamless integration.
 
@@ -738,7 +738,7 @@ While FreeType offers comprehensive font rendering capabilities, ft2build acts a
 
     Compatibility Assurance: As FreeType evolves, ensuring backward compatibility becomes essential. ft2build plays a role here, making sure that developers can harness newer FreeType functionalities without disrupting existing implementations.
 
-4.4.4 Integration with OpenGL and Other Libraries
+\subsection{Integration with OpenGL and Other Libraries}
 
 The ultimate aim of ft2build and, by extension, FreeType is to render text in applications like games. The synergy with rendering libraries is, therefore, paramount.
 
@@ -746,7 +746,7 @@ The ultimate aim of ft2build and, by extension, FreeType is to render text in ap
 
     Collaboration with Image Libraries: When combined with image processing libraries like stb\_image, developers can create visually rich interfaces, blending text and graphics seamlessly.
 
-4.4.5 Looking Ahead: Text Rendering in Modern Games
+\subsection{Looking Ahead: Text Rendering in Modern Games}
 
 As game development pushes boundaries, the role of tools like ft2build becomes even more pronounced.
 
@@ -759,7 +759,7 @@ To conclude, while the visuals, mechanics, and audio often steal the limelight i
 \section{Game Loop and State Management}
 In the heart of every video game lies its central nervous system: the game loop. This repetitive cycle dictates the game's pacing, ensuring that events, updates, and rendering processes occur in a seamless and coordinated fashion. Accompanying the game loop is the equally vital concept of state management, which ensures the game behaves coherently and consistently in response to various player actions and internal events. This section will explore the intricacies of both the game loop and state management and their paramount importance in the development of our multiplatform Match Three game engine.
 
-5.1.1 The Anatomy of a Game Loop
+\subsection{The Anatomy of a Game Loop}
 
 The game loop is a repetitive process that continues for the lifespan of the game session. At its core, it seeks to:
 
@@ -771,7 +771,7 @@ The game loop is a repetitive process that continues for the lifespan of the gam
 
     Sleep (Optional): Introduce a short delay, if necessary, to control the loop's frequency and match the target framerate.
 
-5.1.2 Importance of State Management
+\subsection{Importance of State Management}
 
 In tandem with the game loop is state management. As games grow complex, they may possess numerous states, including:
 
@@ -785,7 +785,7 @@ In tandem with the game loop is state management. As games grow complex, they ma
 
 State management ensures the game recognizes and responds appropriately to these states, offering a coherent gaming experience.
 
-5.1.3 Interlinking Game Loop and State Management
+\subsection{Interlinking Game Loop and State Management}
 
 These two concepts, while distinct, are deeply intertwined:
 
@@ -793,7 +793,7 @@ These two concepts, while distinct, are deeply intertwined:
 
     State Transitions: Player inputs or internal events can trigger state changes. The game loop continually checks for such triggers and initiates the necessary transitions.
 
-5.1.4 Challenges and Considerations
+\subsection{Challenges and Considerations}
 
 Managing a game loop and states is not without challenges:
 
@@ -803,7 +803,7 @@ Managing a game loop and states is not without challenges:
 
     Synchronization: Ensuring that state transitions and game loop iterations are in sync is essential to avoid glitches or unexpected behaviors.
 
-5.1.5 Role in the Multiplatform Match Three Game Engine
+\subsection{Role in the Multiplatform Match Three Game Engine}
 
 For our game engine, the game loop and state management serve foundational roles:
 
@@ -815,7 +815,7 @@ In summary, the game loop and state management form the beating heart and the co
 \section{Asset Management and Rendering}
 Game development is a symphony of art and logic, where visual and audio assets dance to the tune of code. Ensuring these assets are well-organized, efficiently loaded, and beautifully rendered is vital for a seamless gaming experience. This section dives into the pivotal realm of asset management and rendering, elucidating their significance in the multiplatform Match Three game engine.
 
-5.2.1 What are Game Assets?
+\subsection{What are Game Assets?}
 
 In the context of game development, assets refer to:
 
@@ -825,7 +825,7 @@ In the context of game development, assets refer to:
 
     Data: Configurations, level designs, scripts, and other data structures that define gameplay mechanics.
 
-5.2.2 Asset Management: The Unsung Hero
+\subsection{Asset Management: The Unsung Hero}
 
 Asset management, often operating behind the scenes, is responsible for:
 
@@ -835,7 +835,7 @@ Asset management, often operating behind the scenes, is responsible for:
 
     Version Control: Especially in larger teams, managing versions of assets, tracking changes, and merging updates are vital.
 
-5.2.3 Rendering: Bringing Assets to Life
+\subsection{Rendering: Bringing Assets to Life}
 
 Once assets are organized and loaded, rendering breathes life into them:
 
@@ -845,7 +845,7 @@ Once assets are organized and loaded, rendering breathes life into them:
 
     Shaders \& Effects: Advanced graphical effects, such as lighting, shadows, and particle effects, are layered on to enrich visuals.
 
-5.2.4 Cross-Platform Considerations in Asset Management
+\subsection{Cross-Platform Considerations in Asset Management}
 
 Given our engine's multiplatform nature, certain unique challenges and considerations arise:
 
@@ -853,7 +853,7 @@ Given our engine's multiplatform nature, certain unique challenges and considera
 
     Optimization: Different platforms may have varying memory capacities and processing power. Assets might need to be optimized, resized, or compressed to cater to platform-specific limitations.
 
-5.2.5 Role in the Multiplatform Match Three Game Engine
+\subsection{Role in the Multiplatform Match Three Game Engine}
 
 Our game engine’s multiplatform nature intensifies the need for adept asset management and rendering:
 
@@ -865,7 +865,7 @@ Conclusively, asset management and rendering form the aesthetic backbone of any 
 \section{Event Handling and User Input}
 A video game's essence is interactivity, a digital dialogue between the player and the game world. This conversation is made possible by the game's ability to capture, interpret, and respond to user input, be it the click of a mouse, the press of a keyboard key, or the swipe on a touchscreen. The art and science of managing these interactions fall under the domain of event handling. This section delves into the intricacies of event handling and user input, exploring their foundational role in our multiplatform Match Three game engine.
 
-5.3.1 Understanding User Input and Events
+\subsection{Understanding User Input and Events}
 
 Every action by the user, be it deliberate or inadvertent, generates an event. This event carries with it specific data, such as:
 
@@ -875,7 +875,7 @@ Every action by the user, be it deliberate or inadvertent, generates an event. T
 
     Duration: The length of time an input is maintained, like a long press.
 
-5.3.2 Event Polling vs. Event Callbacks
+\subsection{Event Polling vs. Event Callbacks}
 
 There are two primary methodologies to handle these events:
 
@@ -883,7 +883,7 @@ There are two primary methodologies to handle these events:
 
     Event Callbacks: The system is set up to notify (or "call back") the game engine immediately when an event occurs, allowing for more real-time reactions.
 
-5.3.3 Handling Multiple Inputs
+\subsection{Handling Multiple Inputs}
 
 Games today often need to cater to simultaneous inputs, such as:
 
@@ -895,7 +895,7 @@ Games today often need to cater to simultaneous inputs, such as:
 
 Managing these can be complex, requiring systems that can prioritize, queue, or merge inputs as necessary.
 
-5.3.4 Cross-Platform Input Considerations
+\subsection{Cross-Platform Input Considerations}
 
 Given the multiplatform nature of our engine, we face unique challenges:
 
@@ -903,7 +903,7 @@ Given the multiplatform nature of our engine, we face unique challenges:
 
     Consistent Game Feel: Despite these differences, the game should feel intuitive and responsive on every platform.
 
-5.3.5 Role in the Multiplatform Match Three Game Engine
+\subsection{Role in the Multiplatform Match Three Game Engine}
 
 Event handling and user input take center stage in our game engine:
 
@@ -918,7 +918,7 @@ In summation, event handling and user input are the channels through which playe
 \section{Operating System Variabilities}
 In the vast digital landscape of computing, operating systems (OS) serve as the fundamental intermediaries between human interaction and hardware functionality. With Windows, Mac, and GNU/Linux operating as the primary pillars in personal computing, a multiplatform game engine must cater to the distinct intricacies of each. The ensuing section elaborates on the inherent variances these operating systems present, and why understanding them is crucial for the holistic design of our Match Three game engine.
 
-6.1.1 Core Architectural Differences
+\subsection{Core Architectural Differences}
 
 At the heart of every OS lies a unique architecture. Some of the distinctive features are:
 
@@ -928,7 +928,7 @@ At the heart of every OS lies a unique architecture. Some of the distinctive fea
 
     APIs \& System Calls: Each OS provides developers with a set of Application Programming Interfaces (APIs) and system calls, influencing how software communicates with the system.
 
-6.1.2 Graphical User Interface (GUI) Divergence
+\subsection{Graphical User Interface (GUI) Divergence}
 
 The GUI of each OS is not just about aesthetic variance; it embodies usability philosophies:
 
@@ -936,7 +936,7 @@ The GUI of each OS is not just about aesthetic variance; it embodies usability p
 
     Input Methodologies: The way multi-touch gestures are handled in MacOS differs starkly from Windows' touch input philosophy. Linux, depending on its distribution and desktop environment, may have a different approach altogether.
 
-6.1.3 Hardware Integration \& Driver Support
+\subsection{Hardware Integration \& Driver Support}
 
 Hardware compatibility and the approach towards drivers vary considerably:
 
@@ -944,7 +944,7 @@ Hardware compatibility and the approach towards drivers vary considerably:
 
     Hardware Limitations: Certain hardware might be optimized for one OS over the others, or might not be supported entirely.
 
-6.1.4 Middleware \& Third-party Libraries
+\subsection{Middleware \& Third-party Libraries}
 
 The accessibility, performance, and support of middleware and third-party libraries can differ:
 
@@ -952,7 +952,7 @@ The accessibility, performance, and support of middleware and third-party librar
 
     Update Cycles: The frequency and manner in which libraries are updated can vary, impacting game engine compatibility and performance.
 
-6.1.5 Implications for the Multiplatform Match Three Game Engine
+\subsection{Implications for the Multiplatform Match Three Game Engine}
 
 Operating system variances have direct implications on our game engine:
 
@@ -966,7 +966,7 @@ In conclusion, the multifaceted nature of operating systems poses both challenge
 \section{Addressing Hardware and Driver Differences}
 While operating systems lay down the foundational code structure and user interfaces for applications, it's the hardware and its associated drivers that act as the final execution platform for any game engine. Delving into a multiplatform landscape brings forth the challenge of catering to a vast variety of hardware configurations and their respective driver implementations. This section focuses on understanding these differences and the strategies employed in our Match Three game engine to navigate this complexity.
 
-6.2.1 A Landscape of Diverse Hardware
+\subsection{A Landscape of Diverse Hardware}
 
 Across Windows, MacOS, and GNU/Linux platforms, a myriad of hardware components exists:
 
@@ -978,7 +978,7 @@ Across Windows, MacOS, and GNU/Linux platforms, a myriad of hardware components 
 
     Input Devices: Various keyboards, mice, touchpads, touchscreens, and game controllers, each with unique specs and capabilities.
 
-6.2.2 Drivers: The Link to Hardware
+\subsection{Drivers: The Link to Hardware}
 
 Drivers are essential software components that allow an operating system to interact with hardware:
 
@@ -988,7 +988,7 @@ Drivers are essential software components that allow an operating system to inte
 
     Feature Support: New hardware features may be enabled or optimized in successive driver updates.
 
-6.2.3 Challenges Posed to Game Engines
+\subsection{Challenges Posed to Game Engines}
 
 Given the variability in hardware and drivers, game engines encounter:
 
@@ -998,7 +998,7 @@ Given the variability in hardware and drivers, game engines encounter:
 
     Input Latency Variations: Different input devices and their drivers can lead to varied response times, affecting gameplay.
 
-6.2.4 Strategies Employed in Match Three Game Engine
+\subsection{Strategies Employed in Match Three Game Engine}
 
 To address these challenges, our engine adopts several strategies:
 
@@ -1014,7 +1014,7 @@ In the realm of multiplatform game development, addressing the nuances of divers
 \section{Testing and Quality Assurance Across Platforms}
 As the age-old adage goes, "A product is only as good as its quality assurance." In the context of multiplatform game engine development, the task of testing and quality assurance (QA) intensifies due to the spectrum of operating systems, hardware configurations, and driver variants. Ensuring a seamless and bug-free experience across all platforms is paramount. This section delves into the testing methodologies and QA practices adopted for our Match Three game engine across Windows, MacOS, and GNU/Linux platforms.
 
-6.3.1 The Multiplatform Testing Challenge
+\subsection{The Multiplatform Testing Challenge}
 
 Testing a game engine across multiple platforms introduces unique challenges:
 
@@ -1024,7 +1024,7 @@ Testing a game engine across multiple platforms introduces unique challenges:
 
     Driver Interactions: Different driver versions can influence game performance and rendering.
 
-6.3.2 Testing Methodologies Adopted
+\subsection{Testing Methodologies Adopted}
 
 To ensure comprehensive coverage, a combination of testing methodologies is employed:
 
@@ -1034,7 +1034,7 @@ To ensure comprehensive coverage, a combination of testing methodologies is empl
 
     Stress Testing: Pushing the engine to its limits on each platform, understanding at what point it might crash or lag, and ensuring those limits are well beyond typical gameplay requirements.
 
-6.3.3 Tools and Technologies
+\subsection{Tools and Technologies}
 
 Leveraging advanced tools can streamline the QA process:
 
@@ -1044,7 +1044,7 @@ Leveraging advanced tools can streamline the QA process:
 
     Bug Reporting Systems: Tools such as JIRA or Bugzilla allow testers to systematically report and track issues.
 
-6.3.4 Quality Assurance Feedback Loop
+\subsection{Quality Assurance Feedback Loop}
 
 It's essential to foster an environment where feedback is continuously integrated:
 
@@ -1059,7 +1059,7 @@ In essence, while the task of testing and assuring quality across multiple platf
 \section{Core Engine Implementation}
 The heart of any game lies in its engine, orchestrating everything from graphics rendering and user input handling to game logic and audio playback. For our Match Three game engine, we aimed to craft a robust core, capable of ensuring not only seamless gameplay but also a level of flexibility allowing developers to extend or modify the engine's capabilities as needed. This section delineates the technical intricacies behind the core implementation of the Match Three game engine.
 
-7.1.1 Foundational Principles
+\subsection{Foundational Principles}
 
 Several principles guided the design and development of the core engine:
 
@@ -1069,7 +1069,7 @@ Several principles guided the design and development of the core engine:
 
     Performance-Centric: Every design decision and code optimization was taken keeping in mind the need for high-performance rendering and gameplay.
 
-7.1.2 Core Modules
+\subsection{Core Modules}
 
 The engine's architecture is segmented into several pivotal modules:
 
@@ -1083,7 +1083,7 @@ The engine's architecture is segmented into several pivotal modules:
 
     Input Handler: Interprets and routes user input from various devices to corresponding game actions.
 
-7.1.3 Dependency Management
+\subsection{Dependency Management}
 
 With several libraries like OpenGL, GLFW, and stb\_image being integral to the engine's functioning:
 
@@ -1091,7 +1091,7 @@ With several libraries like OpenGL, GLFW, and stb\_image being integral to the e
 
     Dynamic Linking: This approach was chosen for some libraries, ensuring that the latest library features or optimizations can be leveraged without major engine overhauls.
 
-7.1.4 Extensibility and Customization
+\subsection{Extensibility and Customization}
 
 Recognizing that developers might have unique requirements:
 
@@ -1103,7 +1103,7 @@ The core engine's implementation is a testament to meticulous planning, iterativ
 \section{Match Three Logic and Mechanics}
 At its heart, a Match Three game relies on the elegant interplay of logic and mechanics to captivate players, challenging them to align identical items in rows or columns of three or more. While the premise sounds straightforward, achieving a fluid, responsive, and addictive gameplay experience requires a deep understanding of both game design and engineering principles. This section delves into the nuts and bolts of how the Match Three logic and mechanics were implemented within our game engine.
 
-7.2.1 The Fundamental Game Grid
+\subsection{The Fundamental Game Grid}
 
 A Match Three game is underpinned by a grid, often rectangular, where each cell holds an item:
 
@@ -1111,7 +1111,7 @@ A Match Three game is underpinned by a grid, often rectangular, where each cell 
 
     Item Diversity: While classic Match Three games primarily used jewels or candies, our engine supports a variety of items, from animated sprites to 3D models.
 
-7.2.2 Matching Logic
+\subsection{Matching Logic}
 
 The crux of the gameplay:
 
@@ -1121,7 +1121,7 @@ The crux of the gameplay:
 
     Special Items: Some matches can generate special items with unique properties, such as the ability to clear an entire row or explode surrounding tiles.
 
-7.2.3 Player Interactions and Moves
+\subsection{Player Interactions and Moves}
 
 Ensuring a smooth and intuitive player experience:
 
@@ -1131,7 +1131,7 @@ Ensuring a smooth and intuitive player experience:
 
     Move Limitations: Some levels might introduce a maximum move count, adding a strategic layer to gameplay.
 
-7.2.4 Game Progression and Levels
+\subsection{Game Progression and Levels}
 
 Keeping players engaged:
 
@@ -1141,7 +1141,7 @@ Keeping players engaged:
 
     Reward System: Completing levels or achieving special combos can grant players rewards, from in-game currency to new levels or challenges.
 
-7.2.5 Challenges and Obstacles
+\subsection{Challenges and Obstacles}
 
 Introducing variety:
 
@@ -1155,7 +1155,7 @@ The allure of Match Three games lies in their seemingly simple mechanics that hi
 \section{Integration of Libraries and Tools}
 The modern game development landscape often involves weaving together a tapestry of specialized libraries and tools, each honed for specific functionalities. For our Match Three game engine, a harmonious integration of several libraries was critical not only for realizing the intended game mechanics but also for ensuring compatibility across multiple platforms. This section delineates the process, challenges, and benefits of incorporating these tools into the engine's framework.
 
-7.3.1 Rationalizing the Selection
+\subsection{Rationalizing the Selection}
 
 Before diving into the specifics, it's crucial to understand the motivation:
 
@@ -1163,7 +1163,7 @@ Before diving into the specifics, it's crucial to understand the motivation:
 
     Multiplatform Support: A foundational requirement was compatibility across Windows, MacOS, and GNU/Linux. The chosen libraries generally have proven track records in multiplatform support.
 
-7.3.2 OpenGL and the Rendering Backbone
+\subsection{OpenGL and the Rendering Backbone}
 
 As the primary graphics rendering library:
 
@@ -1171,7 +1171,7 @@ As the primary graphics rendering library:
 
     Shader Integration: OpenGL's shader mechanism was harnessed to produce the vibrant and dynamic visuals characteristic of Match Three games.
 
-7.3.3 GLFW and Window Management
+\subsection{GLFW and Window Management}
 
 A seamless player experience starts with hassle-free game launches:
 
@@ -1179,7 +1179,7 @@ A seamless player experience starts with hassle-free game launches:
 
     Input Handling: Beyond windowing, GLFW was integral for detecting and managing player inputs, from mouse clicks to keyboard presses.
 
-7.3.4 GLAD and OpenGL Extension Handling
+\subsection{GLAD and OpenGL Extension Handling}
 
 To maximize OpenGL's potential:
 
@@ -1187,7 +1187,7 @@ To maximize OpenGL's potential:
 
     Extension Management: As OpenGL's ecosystem evolves, GLAD makes it feasible to incorporate newer extensions, keeping the engine at the cutting edge of graphical innovations.
 
-7.3.5 Text and Image Rendering with FreeType, stb\_image, and ft2build
+\subsection{Text and Image Rendering with FreeType, stb\_image, and ft2build}
 
 Games aren't just about shapes and colors; text and varied image formats play pivotal roles:
 
@@ -1195,7 +1195,7 @@ Games aren't just about shapes and colors; text and varied image formats play pi
 
     Image Loading: stb\_image simplifies the task of loading and processing various image formats, from PNGs and JPGs to more complex formats, making asset integration a breeze.
 
-7.3.6 Challenges and Solutions
+\subsection{Challenges and Solutions}
 
 No integration is without its hurdles:
 
@@ -1208,7 +1208,7 @@ The Match Three game engine is a testament to the idea that the whole can be gre
 \section{Performance Metrics and KPIs}
 In the world of game engine development, gauging success is not only about visual appeal or gameplay fluidity. It's about quantifiable metrics that shed light on the engine's efficiency, responsiveness, and overall performance. Establishing key performance indicators (KPIs) and monitoring performance metrics can reveal areas of improvement, ensuring the game runs smoothly across multiple platforms. This section explores the performance metrics employed during the development of our Match Three game engine and the KPIs that shaped our optimization strategies.
 
-8.1.1 Why Performance Metrics Matter
+\subsection{Why Performance Metrics Matter}
 
 Setting the stage:
 
@@ -1218,7 +1218,7 @@ Setting the stage:
 
     Cross-Platform Compatibility: With multiplatform support as a core feature, performance metrics are crucial for ensuring the game runs optimally on Windows, MacOS, and GNU/Linux.
 
-8.1.2 Core Performance Metrics
+\subsection{Core Performance Metrics}
 
 Here are the metrics that played pivotal roles:
 
@@ -1230,7 +1230,7 @@ Here are the metrics that played pivotal roles:
 
     CPU and GPU Utilization: Tracks the computational load on the device's CPU and GPU. Ideally, the engine should utilize these resources without causing them to max out.
 
-8.1.3 Key Performance Indicators (KPIs)
+\subsection{Key Performance Indicators (KPIs)}
 
 KPIs are the benchmarks for success:
 
@@ -1240,7 +1240,7 @@ KPIs are the benchmarks for success:
 
     Engagement Metrics: While not purely performance-related, metrics like session duration and return player rates can hint at performance issues. If players frequently abandon the game, it might be due to performance hitches.
 
-8.1.4 Feedback Loops and Continuous Improvement
+\subsection{Feedback Loops and Continuous Improvement}
 
 Metrics aren't static:
 
@@ -1254,7 +1254,7 @@ Monitoring performance metrics and KPIs is akin to a game engine's health checku
 \section{Optimization Techniques Employed}
 Optimization in game engine development isn't just a process—it's an art form. Crafting a well-optimized game engine necessitates a delicate balance: ensuring the gameplay remains fluid and engaging, without compromising on visual fidelity or overburdening system resources. In developing our Match Three game engine, a slew of optimization techniques were employed to strike this balance. This section provides an in-depth exploration of these methodologies.
 
-8.2.1 Graphics Optimization
+\subsection{Graphics Optimization}
 
 The cornerstone of any game's appeal:
 
@@ -1264,7 +1264,7 @@ The cornerstone of any game's appeal:
 
     Frustum Culling: Objects outside the camera's view are not rendered, ensuring that only visible elements consume resources.
 
-8.2.2 Memory Management
+\subsection{Memory Management}
 
 Efficient memory usage ensures fluid gameplay:
 
@@ -1274,7 +1274,7 @@ Efficient memory usage ensures fluid gameplay:
 
     Memory Pooling: For frequently used objects, like game pieces in our Match Three game, pooling reuses objects rather than continuously creating and destroying them, optimizing memory usage.
 
-8.2.3 Multi-threading and Parallelism
+\subsection{Multi-threading and Parallelism}
 
 Leveraging modern multi-core processors:
 
@@ -1282,7 +1282,7 @@ Leveraging modern multi-core processors:
 
     Render Threading: Separating rendering tasks from game logic ensures that the GPU and CPU work in tandem, each handling its specialized tasks without waiting on the other.
 
-8.2.4 Algorithmic Efficiency
+\subsection{Algorithmic Efficiency}
 
 At the core of the engine lie algorithms:
 
@@ -1290,7 +1290,7 @@ At the core of the engine lie algorithms:
 
     Binary Space Partitioning (BSP): This divides the game space recursively, allowing for quicker rendering and more efficient visibility calculations.
 
-8.2.5 Platform-specific Optimizations
+\subsection{Platform-specific Optimizations}
 
 Considering our multiplatform goal:
 
@@ -1302,7 +1302,7 @@ Each optimization technique brought its own set of challenges and rewards. Some 
 \section{Benchmark Results Across Platforms}
 Performance optimization is meaningful only when backed by solid empirical data. This section presents the benchmark results obtained from testing our Match Three game engine across three primary platforms: Windows, MacOS, and GNU/Linux. Through a combination of synthetic benchmarks and real-world scenarios, we assessed the engine's efficiency, stability, and responsiveness. These tests provided a quantitative validation of our optimization techniques, while also revealing areas for future enhancement.
 
-8.3.1 Testing Methodology
+\subsection{Testing Methodology}
 
 Before diving into results, understanding the testing methods:
 
@@ -1312,7 +1312,7 @@ Before diving into results, understanding the testing methods:
 
     Metrics Captured: Key metrics like FPS, memory usage, load times, and CPU/GPU utilization were logged for analysis.
 
-8.3.2 Results for Windows
+\subsection{Results for Windows}
 
 Windows, being a dominant gaming platform, was critical:
 
@@ -1324,7 +1324,7 @@ Windows, being a dominant gaming platform, was critical:
 
     CPU/GPU Utilization: CPU and GPU usage remained below 80% in most scenarios, indicating efficient resource utilization.
 
-8.3.3 Results for MacOS
+\subsection{Results for MacOS}
 
 Given MacOS's distinct graphics architecture, results were insightful:
 
@@ -1336,7 +1336,7 @@ Given MacOS's distinct graphics architecture, results were insightful:
 
     CPU/GPU Utilization: Utilization hovered around 85%, showcasing the need for further MacOS-specific enhancements.
 
-8.3.4 Results for GNU/Linux
+\subsection{Results for GNU/Linux}
 
 Linux, with its myriad of distributions, posed unique challenges:
 
@@ -1353,7 +1353,7 @@ The benchmark results offer more than just numbers; they paint a narrative of ou
 \section{Game Concept and Design}
 While the technical underpinnings of our game engine are fundamental, they serve a higher purpose: to bring to life a captivating Match Three game that engages players and offers a memorable experience. This section delves into the conceptual phase of the project, exploring the ideation, design, and creative processes that shaped our game's identity.
 
-9.1.1 Initial Ideation
+\subsection{Initial Ideation}
 
 The germination of the game idea:
 
@@ -1363,7 +1363,7 @@ The germination of the game idea:
 
     Prototyping: Simple prototypes were developed to test mechanics and garner feedback, facilitating iterative refinement.
 
-9.1.2 Game Theme and Narrative
+\subsection{Game Theme and Narrative}
 
 The backbone of the player's journey:
 
@@ -1371,7 +1371,7 @@ The backbone of the player's journey:
 
     Narrative Arc: Our game follows the journey of a young mage seeking to restore balance in the forest by solving Match Three puzzles, facing various challenges and adversaries along the way.
 
-9.1.3 Core Mechanics and Gameplay
+\subsection{Core Mechanics and Gameplay}
 
 The heart of the game's engagement:
 
@@ -1381,7 +1381,7 @@ The heart of the game's engagement:
 
     Progression and Levels: As players advance, they encounter harder puzzles, with obstacles, varied board shapes, and time constraints.
 
-9.1.4 Visual and Audio Design
+\subsection{Visual and Audio Design}
 
 Crafting a multisensory experience:
 
@@ -1389,7 +1389,7 @@ Crafting a multisensory experience:
 
     Audio Landscape: The game's soundscape features soothing forest melodies, punctuated by magical chimes and creature sounds, enhancing immersion.
 
-9.1.5 User Interface and User Experience
+\subsection{User Interface and User Experience}
 
 An intuitive and engaging interface:
 
@@ -1403,7 +1403,7 @@ Game design is an intricate dance of creativity and pragmatism. It demands a vis
 \section{Application of the Engine in Real-world Development}
 Building a game engine, while a significant achievement on its own, is only half the battle. The true test of an engine's worth lies in its application in real-world game development. This section elucidates how our multiplatform Match Three game engine was applied to bring our game concept to life, highlighting the challenges encountered, solutions devised, and the nuances of working with an in-house engine.
 
-9.2.1 Seamless Integration with Game Design
+\subsection{Seamless Integration with Game Design}
 
 From concept to realization:
 
@@ -1413,7 +1413,7 @@ From concept to realization:
 
     Feedback Loop: With a cohesive team of engine developers and game designers, feedback was prompt, leading to more refined gameplay experiences.
 
-9.2.2 Challenges in Implementation
+\subsection{Challenges in Implementation}
 
 Every tool has its learning curve:
 
@@ -1423,7 +1423,7 @@ Every tool has its learning curve:
 
     Optimization Overheads: Being a new engine, many optimization paths were uncharted, demanding more effort in ensuring smooth gameplay across platforms.
 
-9.2.3 Advantages of a Custom-built Engine
+\subsection{Advantages of a Custom-built Engine}
 
 Why reinvent the wheel?
 
@@ -1433,7 +1433,7 @@ Why reinvent the wheel?
 
     Unique Features: We were able to implement specific features unique to our game's vision, setting it apart from competitors.
 
-9.2.4 Lessons for Future Projects
+\subsection{Lessons for Future Projects}
 
 Reflecting on the journey:
 
@@ -1447,7 +1447,7 @@ Applying our engine in real-world development offered a treasure trove of insigh
 \section{Feedback and Iterative Improvement}
 Feedback is the lifeblood of any creative endeavor. In game development, particularly with a bespoke engine, gathering feedback and iterating upon it is crucial. This section underscores the feedback mechanisms we employed, the resulting insights, and how iterative improvements shaped both our game and the engine behind it.
 
-9.3.1 Feedback Collection Mechanisms
+\subsection{Feedback Collection Mechanisms}
 
 Harnessing varied channels to garner insights:
 
@@ -1459,7 +1459,7 @@ Harnessing varied channels to garner insights:
 
     Community Engagement: Online forums and beta releases provided a broader scope of feedback from the gaming community.
 
-9.3.2 Key Insights and Feedback Themes
+\subsection{Key Insights and Feedback Themes}
 
 Identifying patterns and areas of focus:
 
@@ -1471,7 +1471,7 @@ Identifying patterns and areas of focus:
 
     Technical Challenges: Developers often pointed out areas where the engine could be more streamlined or offer better tools.
 
-9.3.3 Iterative Improvement Process
+\subsection{Iterative Improvement Process}
 
 Acting on the feedback:
 
@@ -1483,7 +1483,7 @@ Acting on the feedback:
 
     Release and Re-evaluation: Post implementation, updates were released, and the feedback loop restarted.
 
-9.3.4 Lessons and Takeaways
+\subsection{Lessons and Takeaways}
 
 Reflections on the iterative journey:
 
@@ -1498,7 +1498,7 @@ Feedback-driven iterative improvement was not just a methodology; it was our gui
 \section{Potential Extensions to the Engine}
 While our multiplatform Match Three game engine has proven its worth in the real-world application, the world of game development is in constant evolution. Adapting to emerging trends, technologies, and player expectations requires continuous growth and expansion of the engine. This section will delve into the prospective extensions that can amplify the engine's capabilities and ensure its longevity and relevance in the ever-evolving gaming landscape.
 
-10.1.1 Enhanced Graphics and Physics
+\subsection{Enhanced Graphics and Physics}
 
 Elevating the visual and interactive experience:
 
@@ -1508,7 +1508,7 @@ Elevating the visual and interactive experience:
 
     Physics Enhancements: Incorporating more advanced physics simulations can lend a more tactile feel to game interactions, from simple collisions to complex motion dynamics.
 
-10.1.2 Augmented and Virtual Reality Integration
+\subsection{Augmented and Virtual Reality Integration}
 
 Expanding into immersive realities:
 
@@ -1516,7 +1516,7 @@ Expanding into immersive realities:
 
     VR Compatibility: Adapting the engine for VR can lead to immersive gaming experiences, capitalizing on the growing popularity of VR platforms.
 
-10.1.3 Advanced AI and Machine Learning Integration
+\subsection{Advanced AI and Machine Learning Integration}
 
 Creating smarter, adaptive gameplay:
 
@@ -1524,7 +1524,7 @@ Creating smarter, adaptive gameplay:
 
     Adaptive Difficulty: Machine learning can analyze player performance and adjust game difficulty in real-time, ensuring a balanced challenge.
 
-10.1.4 Multiplayer and Networking Capabilities
+\subsection{Multiplayer and Networking Capabilities}
 
 Connecting players globally:
 
@@ -1532,7 +1532,7 @@ Connecting players globally:
 
     Cloud Integration: Cloud-based features, such as cross-platform saves or cooperative play across devices, can enhance the multiplatform experience.
 
-10.1.5 Modular Plugin System
+\subsection{Modular Plugin System}
 
 Fostering a community of developers:
 
@@ -1544,7 +1544,7 @@ The potential extensions discussed here aim to ensure that our engine remains no
 \section{Integrating Newer Technologies and Libraries}
 The digital landscape is dynamic, with new technologies and libraries emerging at a rapid pace. Ensuring the longevity and adaptability of our multiplatform Match Three game engine requires proactive integration of these advances. This section will delve into the methodology and considerations behind incorporating contemporary technologies and libraries to keep our engine at the forefront of game development.
 
-10.2.1 Evaluation of Emerging Technologies
+\subsection{Evaluation of Emerging Technologies}
 
 The first step in the integration process:
 
@@ -1554,7 +1554,7 @@ The first step in the integration process:
 
     Performance Metrics: Any potential technology must be rigorously tested for performance, stability, and compatibility with existing engine components.
 
-10.2.2 Library Integration Process
+\subsection{Library Integration Process}
 
 Ensuring seamless integration without compromising stability:
 
@@ -1564,7 +1564,7 @@ Ensuring seamless integration without compromising stability:
 
     Documentation and Training: Whenever a new library is added, comprehensive documentation is created, and training sessions are conducted for developers to ensure efficient utilization.
 
-10.2.3 Case Study: Recent Library Integration
+\subsection{Case Study: Recent Library Integration}
 
 To demonstrate the process:
 
@@ -1574,7 +1574,7 @@ To demonstrate the process:
 
     Resultant Enhancements: Exploring how the newly integrated library improved the engine's capabilities or performance.
 
-10.2.4 Future-Proofing the Integration Process
+\subsection{Future-Proofing the Integration Process}
 
 Ensuring the engine remains adaptable:
 
@@ -1588,7 +1588,7 @@ Incorporating newer technologies and libraries is not merely about staying curre
 \section{Broader Applicability to Other Game Genres}
 While the primary focus of our research and development was geared towards creating a robust multiplatform Match Three game engine, it's crucial to acknowledge the engine's potential beyond this genre. The fundamental components, tools, and features incorporated have a broader applicability that can catalyze the development of various other game genres. This section aims to explore the expansive horizons and potentials of our engine when applied to a diverse gaming landscape.
 
-10.3.1 The Modular Nature of the Engine
+\subsection{The Modular Nature of the Engine}
 
 Key to diversification:
 
@@ -1596,7 +1596,7 @@ Key to diversification:
 
     Scalability: Whether it's a simple puzzle game or an expansive open-world adventure, the engine's scalable design ensures that it can handle varying degrees of complexity.
 
-10.3.2 Potential Genres and Applications
+\subsection{Potential Genres and Applications}
 
 Envisioning the possibilities:
 
@@ -1608,7 +1608,7 @@ Envisioning the possibilities:
 
     Simulation Games: The precise physics and graphics rendering capabilities of the engine can serve as the foundation for various simulation genres, from life simulations to construction and management simulations.
 
-10.3.3 Customization and Genre-specific Extensions
+\subsection{Customization and Genre-specific Extensions}
 
 Tailoring for precision:
 
@@ -1616,7 +1616,7 @@ Tailoring for precision:
 
     Library Expansions: Integrating genre-specific libraries can offer specialized functionalities, further enhancing the engine's versatility.
 
-10.3.4 Case Studies: Beyond Match Three
+\subsection{Case Studies: Beyond Match Three}
 
 Real-world applications:
 
@@ -1629,31 +1629,31 @@ The broader applicability of our multiplatform game engine underscores its versa
 \section{Summary of Achievements}
 As our exploration into the multiplatform Match Three game engine reaches its conclusion, it is vital to look back and encapsulate the milestones, successes, and breakthroughs achieved throughout this research journey. This section provides a condensed reflection on the significant achievements of this project, thereby offering a comprehensive view of our contributions to the game development industry.
 
-11.1.1 Groundbreaking Multiplatform Support
+\subsection{Groundbreaking Multiplatform Support}
 
     Versatility in OS: Successfully developed a game engine that operates seamlessly across Windows, Mac, and GNU/Linux platforms, addressing the critical demand for cross-platform game development.
 
     Addressed Platform-specific Challenges: Overcame a myriad of technical barriers associated with different operating systems, ensuring a consistent user experience irrespective of the platform.
 
-11.1.2 Advanced Library Integrations
+\subsection{Advanced Library Integrations}
 
     Cutting-edge Tools: Integrated state-of-the-art libraries such as GLFW, glad, freetype, stb\_image, and ft2build, providing a rich toolset for developers to craft visually stunning and performance-optimized games.
 
     Holistic Graphics Rendering: Pioneered methods for advanced graphics rendering, leveraging FreeType, stb\_image, and ft2build, enabling detailed and vibrant game visuals.
 
-11.1.3 Robust Game Mechanics
+\subsection{Robust Game Mechanics}
 
     Match Three Logic: Successfully implemented a dynamic and responsive Match Three logic that offers smooth gameplay mechanics, setting the foundation for captivating and immersive player experiences.
 
     Asset and Event Management: Established a streamlined workflow for asset management and rendering, coupled with an efficient event-handling system, ensuring the game responds intuitively to user inputs.
 
-11.1.4 Broad Applicability
+\subsection{Broad Applicability}
 
     Beyond Match Three: Demonstrated the engine's potential applicability to a range of other game genres, highlighting its versatility and wide-ranging utility.
 
     Innovative Utilizations: Presented real-world cases of developers leveraging the engine for unanticipated genres, affirming its adaptability and robustness.
 
-11.1.5 Performance Excellence
+\subsection{Performance Excellence}
 
     Optimization Techniques: Employed state-of-the-art optimization techniques that ensure games built using the engine run smoothly, even on hardware with limited resources.
 
@@ -1663,31 +1663,31 @@ In conclusion, the journey to develop a multiplatform Match Three game engine, w
 \section{Contributions to the Field of Game Development}
 In the dynamic and rapidly-evolving world of game development, each innovative project can significantly impact methodologies, tools, and industry standards. Reflecting on our work with the multiplatform Match Three game engine, this section illuminates the distinctive contributions made to the broader domain of game development.
 
-11.2.1 Pioneering Cross-Platform Accessibility
+\subsection{Pioneering Cross-Platform Accessibility}
 
     Democratizing Game Access: By delivering a seamless gaming experience across Windows, Mac, and GNU/Linux, we've diminished platform-exclusive barriers, thus broadening game accessibility for users.
 
     Unified Development Approach: Our engine facilitates a unified approach to game development, where one core project can be deployed across multiple platforms. This methodology promotes efficiency and reduces redundancy.
 
-11.2.2 Pushing the Boundaries of Library Integration
+\subsection{Pushing the Boundaries of Library Integration}
 
     Harmonious Collaboration: Demonstrated the harmonious collaboration of multiple libraries (GLFW, glad, freetype, stb\_image, ft2build) in a singular engine, proving the feasibility of such integrations without compromising performance.
 
     Blueprint for Future Developers: Our integrated approach serves as a blueprint for developers contemplating the incorporation of multiple third-party libraries into their engines or game projects.
 
-11.2.3 Advancing Game Mechanics and User Experience
+\subsection{Advancing Game Mechanics and User Experience}
 
     Dynamic Gameplay: The adaptable and dynamic Match Three logic developed can serve as a reference for those aiming to create engaging mechanics in similar genres.
 
     User-Centric Development: Our emphasis on intuitive event handling and user input responsiveness pushes the industry towards a more user-centric game development approach.
 
-11.2.4 Versatility and Broader Applicability
+\subsection{Versatility and Broader Applicability}
 
     A Template for Diverse Genres: By showcasing the engine's applicability beyond Match Three games, we've contributed a versatile tool that can be the foundation for myriad game genres.
 
     Adaptive Engine Architecture: The engine's modular design encourages developers to envision its applicability in various contexts, promoting innovative game concepts and mechanics.
 
-11.2.5 Championing Performance and Optimization
+\subsection{Championing Performance and Optimization}
 
     Benchmarking Excellence: Through rigorous benchmarking and optimization, our engine stands as a testament to what's achievable in terms of performance, setting a high standard for future game engines.
 
@@ -1697,25 +1697,25 @@ In essence, the contributions of our multiplatform Match Three game engine to th
 \section{Reflection on the Development Process}
 The path of innovation, particularly in a complex domain like game engine development, is seldom linear. It is punctuated by both enlightening successes and instructive challenges. Reflecting on our journey of constructing the multiplatform Match Three game engine, this section delves into the highs and lows, the insights gleaned, and the wisdom accrued during the development process.
 
-11.3.1 Embracing the Multiplatform Challenge
+\subsection{Embracing the Multiplatform Challenge}
 
     Initial Hurdles: Venturing into multiplatform development presented a steep learning curve. Early on, reconciling platform-specific idiosyncrasies and nuances required considerable research and adaptation. The process, while daunting at first, underscored the importance of thorough platform understanding.
 
     Triumph of Persistence: Despite the inherent challenges of multiplatform support, our commitment to providing a universal gaming experience reinforced our resolve. It was this unwavering dedication that steered us through the more trying phases of development.
 
-11.3.2 Navigating Library Integrations
+\subsection{Navigating Library Integrations}
 
     Integration Overhead: Integrating multiple libraries, each with its own set of conventions and requirements, initially seemed like threading a needle in the dark. Achieving a symbiotic relationship between them was one of our most time-intensive endeavors.
 
     The Power of Collaboration: Consulting with online developer communities, attending workshops, and diving deep into documentation turned out to be invaluable. These interactions not only expedited our integration process but also fostered a sense of communal collaboration in game development.
 
-11.3.3 Evolving Game Mechanics
+\subsection{Evolving Game Mechanics}
 
     Balancing Simplicity and Engagement: Designing the Match Three logic presented a dichotomy—ensuring simplicity for broad appeal, while also infusing enough depth for sustained engagement. Iterative prototyping and feedback loops were crucial in striking this balance.
 
     User Feedback as a Beacon: Engaging with early testers and embracing their feedback was instrumental in refining our game mechanics. Their insights illuminated areas of improvement that might have otherwise been overlooked.
 
-11.3.4 Lessons in Optimization
+\subsection{Lessons in Optimization}
 
     Performance Trade-offs: Throughout development, we grappled with trade-offs between visual fidelity and performance. Every added effect or intricate visual required careful consideration of its impact on game fluidity.
 
