@@ -191,66 +191,55 @@
 
 \chapter{ Introduction }
 \section{Background and Motivation}
-In the ever-evolving realm of digital entertainment, video games have solidified their position not merely as a pastime, but as a cultural phenomenon. Among various game genres, "Match Three" games, characterized by their intuitive mechanics and satisfying gameplay, have attracted millions of players around the globe. Players are drawn into the experience of aligning three or more similar game pieces, leading to cascading matches and gratifying chain reactions. This universal appeal is evident in the success of titles like "Candy Crush Saga" and "Bejeweled", which have not only dominated mobile gaming charts but also established a significant presence on desktop platforms.
+Among us, computer science students, video games were—and still are—one of the driving forces pushing us into the field of IT. Video games allow people with technical background to express their artistic side and create visually stunning projects. In particulra "Match Three" games, characterized by their intuitive mechanics and satisfying gameplay, have attracted millions of players around the globe. They offer statisfying experience of aligning three or more similar game pieces, often resulting in gratyfying chain reactions. This lead to success of titles like "Candy Crush Saga" and "Bejeweled", staple titles for both mobile and desktop market.
 
-Yet, despite the evident popularity and longevity of the Match Three genre, there remains a challenge in the development realm: the creation of a robust, versatile, and multiplatform game engine. While numerous game engines cater to shooting, adventure, or role-playing genres, there's a notable lack of dedicated Match Three engines that can seamlessly function across multiple operating systems, from Windows to Mac to GNU/Linux. This gap is surprising given the genre's ubiquity and the increasing demand for multiplatform games in today's fragmented digital ecosystem.
+Match three games are from technological point of view relatively easy to make, despite that there is no dedicated open-source game engine designed just for them. This engineering thesis aims to fill this void, to give back to the world of game developers and open-source projects.
 
-The technological landscape of game development is dotted with myriad tools and libraries, each offering unique capabilities. OpenGL, for instance, has stood the test of time, delivering powerful graphics rendering capabilities across platforms. While it serves as a bedrock for various engines, its intricate details and vast scope can be daunting for developers looking to create a niche game engine. Coupled with other essential libraries like GLFW, GLAD, FreeType, stb\_image, and ft2build, the potential to create a sophisticated Match Three game engine becomes palpable. However, harnessing these tools effectively requires a deep understanding and a clear vision.
+Another motivation is a chance to learn one of the most popular graphical API - OpenGL, It is a graphical API which proved useful again and again with video game engines, rendering engines or for desktop applications.
 
-This thesis emerges from a confluence of two primary motivations. Firstly, to fill the apparent void in dedicated, multiplatform Match Three game engines. And secondly, to showcase the integration of OpenGL with a suite of auxiliary libraries, demystifying the process and offering a blueprint for future developers. As games continue to break barriers of language, culture, and geography, there is immense value in fostering tools that simplify their creation, ensuring that the joy of gaming is accessible, regardless of the platform. The subsequent chapters will delve deep into the intricacies of designing such an engine, highlighting challenges, solutions, and innovations that arise in this exciting journey.
-
-\section{Scope of the Research}
-Within the broad spectrum of game development, it is crucial to delineate the boundaries of exploration and analysis to ensure focused research and actionable insights. This section elucidates the extent and limitations of the current research, offering clarity on the domains of study and potential applications of the developed engine.
-
-\subsection{Multiplatform Development}
-
-The heart of this research is anchored in multiplatform game development. While the realm of gaming spans myriad devices from mobile phones to gaming consoles, our attention will predominantly be on three major desktop operating systems: Windows, Mac, and GNU/Linux. The challenges associated with creating a uniform gaming experience across these platforms, considering their architectural, functional, and graphical differences, will be dissected. This research does not venture into the domain of mobile, console, or web-based game engine development.
+\section{Scope of the Thesis}
+Game development is a broad spectrum, This section aims to define to what extent the game engine will be developed
 
 \subsection{Game Engine Focus: Match Three Genre}
 
-While game engines can cater to an array of genres, the essence of this research lies in the Match Three genre. This decision stems from its universal appeal and the nuanced challenges inherent in its mechanics. We will delve deep into the core logic, rendering techniques, and optimizations peculiar to Match Three games. Other genres, although intriguing in their own right, fall outside the purview of this study.
+While game engines can be created for multiple game genres, this thesis focuses on Match Three genre. This decision comes from its ease of implementation, combined with relatively high popularity and applicability on all platforms. We will focus on core logic, rendering techniques, and controls focused on Match Three games.
+
+\subsection{Multiplatform Development}
+
+Another important part of the thesis is multiplatform game development. We will focus on three major desktop operating systems: Windows, Mac, and GNU/Linux. The challenges associated with creating an uniform gaming experience across these platforms, taking into consideration differences in architecture, functionality and graphics.
 
 \subsection{Tool and Library Integration}
 
-This research will meticulously delve into the integration of OpenGL with a selection of libraries: GLFW, GLAD, FreeType, stb\_image, and ft2build. These tools were chosen for their pivotal roles in creating a holistic game engine—handling everything from window management to graphics rendering and text display. The study will detail the interoperability of these tools, their roles, and their synergies in the broader game engine architecture. Libraries and tools not mentioned remain outside the scope.
+This thesis will make biggest use of OpenGL API together with libraries: GLFW, GLAD, FreeType, stb\_image, and ft2build. In order used for platform-independed creation of windows, context and handling inputs, loader for OpenGL, library for rendering text, library for loading images and library for building free type sources. Later in the thesis we will dvelfe deeper into those libraries
 
 \subsection{Theoretical and Practical Exploration}
 
-While a significant portion of this research is rooted in practical implementation, there is also a strong emphasis on theoretical concepts underpinning game engine development. The balance ensures that readers gain not only a hands-on understanding but also a conceptual foundation to innovate and expand upon the discussed methodologies.
+Main portion of this thesis is practical implementation, still we are going to explore theoretical concepts crucial for game engine development.
 
 \subsection{Limitations}
 
-It's essential to acknowledge that, while the engine aims to be comprehensive and robust, it may not encapsulate every possible feature or optimization inherent to commercial-grade game engines. The primary intent is to lay a solid foundation upon which further enhancements can be made, rather than delivering an exhaustive commercial product.
+Since the engine aims to be simple and robust, it will not contain every possible feature or optimization like in commercial-grade game engines. The primary intent is to create a solid structure for which further advancements can be made.
 
-In conclusion, this research endeavors to provide a comprehensive understanding of multiplatform Match Three game engine development. By setting clear boundaries, it aims to dive deep into specific challenges, tools, and solutions, providing valuable insights for budding game developers, researchers, and enthusiasts. The subsequent sections will further crystallize the objectives, methodologies, and findings that underpin this exciting exploration into the world of game development.
+In conclusion, this thesis goal is to provide an understanding of multiplatform Match Three game engine development. By setting managable boundaries, it aims to dive deep into specific challenges, tools, and solutions, providing valuable insights for aspiring engine developers. Next sections will further describe the objectives, methodologies, and findings of this exploration into the world of game development.
+
 \section{Objectives of the Thesis}
-In any research endeavor, clear objectives pave the way for structured investigation, targeted outcomes, and measurable accomplishments. As we journey through the intricate world of multiplatform Match Three game engine development, it's paramount to define the guiding lights – the objectives that underpin this thesis. Herein, we delineate the primary goals and anticipated contributions of this research.
+Clear objectives allow for accomplishments that can be measured. Therefore it is important to define goals that underpin this thesis. In this section, we describe the primary goals of this thesis.
 
 \subsection{Design of a Cross-Platform Core Architecture}
 
-The foremost objective is to design a core engine architecture that's inherently multiplatform. This demands an in-depth understanding of the nuances of different operating systems, from their system calls to their graphics pipelines. The engine should be modular and scalable, ensuring that the core mechanics and logic can be implemented seamlessly across Windows, Mac, and GNU/Linux platforms without redundancy.
+The foremost objective is to design a core multiplatform engine architecture. This demands a good understanding of the operating systems differences, from their system calls to their graphics pipelines. The engine should be modular and scalable, in order to make sure that the core mechanics and logic can be implemented across Windows, Mac, and GNU/Linux platforms.
 
 \subsection{Effective Integration of Libraries}
 
-With a host of libraries at our disposal, a significant goal is to weave them into the engine in a cohesive manner. This requires meticulous exploration of GLFW for window management, GLAD for OpenGL function pointers, FreeType and ft2build for text rendering, and stb\_image for image handling. Beyond mere integration, the objective is to ensure that these libraries operate in harmony, complementing each other to augment the engine's overall performance and capability.
+With numerous libraries at our disposal, an important goal is to combine them into the engine in a cohesive manner. We will make use of GLFW for window management, GLAD for OpenGL function pointers, FreeType and ft2build for text rendering, and stb\_image for image handling. In addition to integrating them into an engine, these libraries must operate in such a way that they complement each other to improve the engine's overall performance and capability.
 
 \subsection{Development of Core Match Three Mechanics}
 
-While the architecture and library integrations form the skeleton, the Match Three mechanics are the heart of the engine. The aim is to devise efficient algorithms and techniques to handle typical Match Three functionalities – from matching detection to gravity-induced piece drops and chain reactions. The challenge lies not just in creating these mechanics, but in optimizing them for smooth gameplay and adaptability to various game designs.
-
-\subsection{Performance Benchmarking and Optimization}
-
-An essential facet of this research is gauging the engine's performance across platforms. The objective here is twofold: to establish benchmarking methodologies that accurately reflect the engine's capabilities and to implement optimization techniques that enhance its efficiency. Performance isn't merely about speed; it also encompasses reliability, consistency, and adaptability to various hardware specifications.
-
-\subsection{Documentation and Usability}
-
-Creating an engine is half the battle; ensuring it's accessible and usable for developers is equally crucial. An objective of this thesis is to produce comprehensive documentation, detailing the engine's architecture, functions, and integration points. This aids developers in understanding, modifying, or expanding upon the engine, ensuring its longevity and adaptability to various Match Three game concepts.
+Architecture and libraries used form the skeleton, the Match Three mechanics are the most important part of the engine. The aim is to create algorithms and techniques to take care of typical Match Three functionalities – from matching detection to gravity-induced piece drops and chain reactions.
 
 \subsection{Providing a Blueprint for Future Development}
 
-While the immediate objective is the engine's development, a broader goal is to inspire and guide. By addressing challenges, sharing solutions, and showcasing the integration of diverse tools, this research hopes to offer a blueprint for budding developers. Whether they wish to enhance this engine, create new game engines, or explore further into the realm of multiplatform development, this thesis serves as a foundational guidepost.
-
-In summation, the objectives of this thesis are ambitious yet grounded. They stem from a blend of technical aspirations and the broader goal of contributing meaningfully to the game development community. As we embark on subsequent chapters, these objectives will shape the narrative, guiding readers through the intricacies of design, development, testing, and application in the captivating world of Match Three games.
+While the first objective is the engine's development, a broader goal is to expand upon created engine. By addressing challenges and sharing solutions, this thesis hopes to offer an example for engine developers. Whether they wish to enhance this engine or create new game engines. This thesis tries to improve their understanding of the topic
 
 \section{ Choice of graphic renderning API }
 There are 3 main APIs for graphical rendering
@@ -324,167 +313,148 @@ I decided to use GLFW library. I wanted something that is
 relatively easy to troubleshoot and has abundance of 
 learning materials online. 
 
-\chapter{Literature Review}
-\section{Evolution of Match Three Games}
-The world of video games is vast and varied, encompassing everything from sprawling multi-universe role-playing games to concise mobile puzzles. Amidst this variety, Match Three games have carved a unique niche for themselves, offering players a blend of strategy, pattern recognition, and instant gratification. To appreciate the significance of our endeavor in creating a multiplatform Match Three game engine, it's essential to trace the genre's journey, understanding its roots, its evolution, and its enduring appeal.
+\section{Match Three Games and Engines}
+The world of video games is vast and varied, Offering anything from massive multiplayer role playing games to small mobile puzzles. Match Three games offer players a blend of strategy, pattern recognition, and instant gratification. To better understand the significance of our task in creating a multiplatform Match Three game engine, it's important to trace how the genre evolved, understanding its roots, its development, and its appeal.
 
 \subsection{Origins and Early Forerunners}
 
-Match Three games owe their lineage to the broader genre of tile-matching video games. The earliest entrants in this space were games like "Tetris" in the 1980s, where players manipulated falling blocks to create complete lines. Although not a Match Three game in the traditional sense, "Tetris" laid the groundwork by emphasizing spatial reasoning and pattern recognition.
+Match Three games owe their existence to the broader genre of tile-matching video games. The earliest entrants in this category were games like "Tetris" in the 1980s, where players manipulated falling blocks to create complete lines. "Tetris" kickstarted games focused on spatial reasoning and pattern recognition.
 
-The late 1980s and 1990s saw games like "Columns" and "Dr. Mario" come to the fore. These games introduced the mechanic of matching three or more identical items, but they were still largely rooted in the falling-block paradigm. The true prototype of modern Match Three mechanics can be credited to "Shariki," a 1994 Russian game where players swapped adjacent pieces to form chains of three or more identical items.
+Expandin on this formula, 1980s and 1990s saw games like "Columns" and "Dr. Mario". These games introduced the mechanic of matching three or more identical items, but they were still using the falling-block paradigm. The true prototype of modern Match Three mechanics can be credited to "Shariki," a 1994 game where players swapped adjacent pieces to form chains of three or more identical items.
 
 \subsection{Mainstream Adoption and Innovations}
 
-The early 2000s marked a turning point for Match Three games, with the release of "Bejeweled." Simplifying and refining the mechanics of "Shariki", "Bejeweled" brought the genre to the limelight. Its intuitive gameplay, combined with visually appealing graphics, set the benchmark for numerous successors.
+In 2001 game titled "Bejeweled" came out. Simplifying and refining the mechanics of "Shariki", "Bejeweled" was the first mainstream success of Match Three genre. It provided intuitive gameplay,  visually appealing graphics and set the benchmark for games that followed.
 
-The success of "Bejeweled" catalyzed a wave of innovation. Developers experimented with various twists on the core mechanics. Games introduced power-ups, barriers, objectives, and narrative elements. "Candy Crush Saga", released in 2012, integrated a level-based progression system, further elevating the genre's complexity and depth.
+The success of "Bejeweled" lead to several innovation. Developers experimented with various twists on the core mechanics. Games introduced power-ups, barriers, objectives, and narrative elements. "Candy Crush Saga", released in 2012, integrated a level-based progression system, increasing the genre's complexity and depth.
 
 \subsection{Technological Influences and Platform Diversification}
 
-The evolution of Match Three games cannot be dissociated from the technological shifts in the gaming industry. Initially tethered to PCs and consoles, the rise of mobile devices opened a new frontier for the genre. The touch interface of smartphones and tablets proved to be an ideal medium for the drag-and-swap mechanics of Match Three games.
+The evolution of Match Three games is interlocked with technological improvements in the gaming industry. Initially developed to PCs and consoles, the rise of mobile devices opened a new opportunities for the genre. The touch interface of smartphones and tablets proved to be an ideal medium for the drag-and-swap mechanics of Match Three games.
 
-Simultaneously, browser-based games, powered by technologies like Flash, allowed players to engage with Match Three puzzles without heavy downloads or installations. As technology progressed, the need for engines that could cater to diverse platforms – mobile, browser, and desktop – became apparent.
+At the same time, browser-based games, using technologies like Flash, allowed players to engage with Match Three puzzles without heavy downloads or installations. As technology progressed, the need for engines that worked on multiple platforms – mobile, browser, consoles and desktop – became apparent.
 
 \subsection{Enduring Appeal and Contemporary Significance}
 
-Despite the plethora of game genres available today, Match Three games remain popular. Their success can be attributed to their 'easy to learn, hard to master' ethos. The games offer immediate rewards – the satisfaction of creating a match, the visual delight of pieces disappearing, and the strategic depth of planning several moves ahead. Additionally, the modular nature of their design allows for easy adaptation, whether it's incorporating a narrative, integrating with popular cultures, or tailoring to specific demographics.
+Despite multiple competing genres, Match Three games remain popular. Their success can be attributed to their 'easy to learn, hard to master' trait. The games offer immediate rewards – the satisfaction of creating a match, beauty of pieces disappearing, and the strategic depth of planning several moves ahead. Additionally, the modular nature of their design allows for easy adaptation, whether it's incorporating a narrative, integrating with popular cultures, or tailoring to specific demographics.
 
-In conclusion, the trajectory of Match Three games is a testament to their adaptability and universal charm. From humble beginnings in the tile-matching universe to reigning as one of the most recognizable genres in mobile and desktop gaming, they continue to captivate audiences. This historical perspective underscores the significance of developing tools and engines tailored to Match Three games, ensuring that the genre thrives and evolves in the ever-changing gaming landscape.
+In conclusion, the history of Match Three games is a proof to their adaptability and universal charm. They established themselves as one of the most recognizable genres in mobile and desktop gaming, they continue to gather players. This perspective marks significance of engines tailored to Match Three games specificaly.
 \section{Overview of Multiplatform Game Development}
-In today's digitally-connected landscape, games are no longer confined to a singular platform. Developers strive to reach wider audiences by ensuring that their creations are accessible across a variety of operating systems. Multiplatform game development has evolved as a solution to bridge the divide between different user bases. This section delves into the intricacies, challenges, and methodologies inherent in multiplatform game development.
+Game developres try to reach wider audiences by ensuring that their creations are accessible across a variety of operating systems. Multiplatform game development aims to deliver the same experience to different user bases. This section describes challenges and methodologies connected with multiplatform game development.
 
 \subsection{The Need for Multiplatform Development}
 
-The proliferation of computing devices, each with its unique operating system, has diversified the audience base. With Windows, Mac, and GNU/Linux ruling the desktop world, the potential to reach a more expansive audience multiplies when a game is made available across these platforms. Moreover, by catering to multiplatform users, developers can harness a more comprehensive feedback loop, potentially driving improvements and innovations.
+There are three main operating systems, Windows, Mac, and GNU/Linux which together are responsible for over 90\% of desktop market share, the potential to reach a bigger audience increases when a game is made available across all of these platforms.
 
 \subsection{Challenges in Multiplatform Development}
 
-While the idea of developing once and deploying everywhere sounds enticing, it comes with its set of challenges:
-
-    Hardware Disparity: Different platforms might have varying hardware specifications, which can influence the game's performance.
-    OS Specific Limitations: Each operating system has its nuances, from system calls to user interface guidelines.
-    Toolchain Variability: Development tools and libraries might have platform-specific versions or may not be available for all platforms.
-    Testing Complexities: Ensuring consistent gameplay experience requires rigorous testing across all target platforms.
+Idea of developing once and deploying everywhere comes with its set of challenges:
+\begin{itemize}
+    \item Hardware Disparity: Different platforms might have varying hardware specifications, which can influence the game's performance.
+        \item OS Specific Limitations: Each operating system operates under its own rules, from system calls to user interface.
+        \item Toolchain Variability: Development tools and libraries might have platform-specific versions or may not be available for all platforms.
+\end{itemize}
 
 \subsection{Tools and Libraries for Cross-Platform Development}
 
-Over the years, developers have leaned on tools and libraries to mitigate multiplatform development challenges. Libraries like OpenGL offer a unified graphics rendering solution, while GLFW facilitates consistent window management and input handling. The inclusion of GLAD, FreeType, stb\_image, and ft2build in our game engine project exemplifies the quest for libraries that offer consistent behavior across platforms.
+In order to face multiplatform development challenges, we use a set of tools and libraries. Libraries like OpenGL offer an unified graphics rendering solution, while GLFW enforces consistent window management and input handling. stb\_image, and ft2build are other libraries that offer consistent behavior across platforms for handling images and font rendering.
 
 \subsection{Strategies for Effective Multiplatform Development}
 
-    Modular Design: By compartmentalizing the game engine into distinct modules, developers can isolate platform-specific code, ensuring that core logic remains untainted by platform dependencies.
-    Middleware Utilization: Middleware solutions can bridge the gap between different platforms, offering a common interface for game development.
-    Continuous Integration and Testing: Automated testing across platforms can identify inconsistencies, ensuring that the game offers a uniform experience.
-    Community Engagement: Leveraging the developer community can unearth platform-specific insights, solutions, and optimizations.
+\begin{itemize}
+    \item Modular Design: By dividing the game engine into distinct modules, developers can isolate platform-specific code, ensuring that core logic remains unchanged by platform dependencies.
+        \item Continuous Integration and Testing: Automated testing across platforms can identify inconsistencies, ensuring that the game offers an uniform experience.
+        \item Community Engagement: Using the community that uses the game engine across multiple platforms offers developers insights into existing bugs and potential optimizations
+    \end{itemize}
 
 \subsection{Future Trajectory of Multiplatform Development}
 
-With the advent of cloud gaming, web-based games, and increasingly powerful mobile devices, multiplatform development's scope is set to expand. Developers will grapple with newer platforms, more varied devices, and increasingly discerning audiences. The essence will remain the same: ensuring that games offer a consistent, engaging, and seamless experience, irrespective of the platform.
+With the cloud gaming on the rise, ressurection of web-based games, and increasingly powerful mobile devices, multiplatform development's scope is constantly expanding. There will be newer platforms and more varied devices to handle. The goal will remain the same: ensuring that games offer a consistent, engaging, and seamless experience, independent of the platform.
 
-Concluding, multiplatform game development stands at the intersection of technological prowess and user-centric design. By understanding its nuances, challenges, and methodologies, developers are better equipped to navigate the diverse landscape of modern gaming. This foundation will prove invaluable as we journey further into the development of our multiplatform Match Three game engine.
+Multiplatform game development requires technological knowledge and good design. By understanding its challenges and methodologies, developers are better equipped to face-on multiple platforms of modern gaming. This foundation will become crucial later into the development of our multiplatform Match Three game engine.
 \section{Existing Game Engines and Their Limitations}
-The gaming industry has seen the rise of various game engines, each offering a unique set of tools and functionalities tailored to different needs. While these engines have facilitated the creation of iconic games, they also come with certain limitations, especially concerning specific genres or platforms. This section will dissect prominent game engines and analyze their shortcomings, providing a backdrop against which our multiplatform Match Three game engine can be juxtaposed.
+The gaming industry has seen rise of various game engines, each offering a unique set of tools and functionalities for different needs. While these engines have facilitated the creation of iconic games, they also come with certain limitations, especially concerning specific genres or platforms. This section will describe prominent game engines and analyze their shortcomings, providing a reference for our multiplatform Match Three game engine.
 
-\subsection{Unity: The All-Rounder with a Price}
+\subsection{Unity Game Engine}
 
-Unity is undoubtedly one of the most popular game engines available today. It's known for its versatility, supporting a wide range of platforms, from PCs to consoles to mobile devices.
+Unity is one of the most popular game engines available today. It's known for its versatility, supporting a wide range of platforms, from PCs to consoles to mobile devices.
 
-    Strengths: Robust community support, a vast asset store, and an intuitive interface make Unity a favorite among both beginners and professionals.
+\begin{itemize}
+   \item Strengths: Plenty of community resources, a vast asset store, and an intuitive interface make Unity a popular choice among both beginners and professional developers.
+     \item  Limitations: Unity's all-purpose nature might introduce unnecessary load for simpler games, like Match Three titles, potentially impacting performance.
+        \end{itemize}
+
+\subsection{Unreal Engine}
+
+Epic Games' Unreal Engine stands out for its impressive graphical capabilities, often employed in AAA game titles.
+
+Strengths:
+\begin{itemize}
+    \item Blueprints: Blueprint visual scripting system allows for easier game development especialy for non-technical users
+    \item Graphics: Unreal Engine offers top-tier rendering capabilities, which makes it ideal for creating visually stunning games.
+\end{itemize}
+
+Limitations:
+\begin{itemize}
+\item Learning Curve: Its advanced features can be overwhelming for beginners.
+\item Simpler Genres: As with Unity, for a simple game like Match Three game, the engine might be too sophisticated, leading to longer load times and increased resource consumption compared to custom solution.
+\end{itemize}
+
+\subsection{Godot}
+
+Godot is the biggest multipurpose game engine that is also free and open-source.
+
+Strengths:
+\begin{itemize}
+\item No licensing: Godot is free to use
+\item Open: Godot source code can be accessed and modified by anyone
+\item Community: As with many open source projects community offers huge support for potential developers
+\end{itemize}
     Limitations:
-        Licensing Costs: For developers who surpass a certain revenue threshold, Unity can become expensive.
-        Overhead: Unity's all-purpose nature might introduce unnecessary bloat for simpler games, like Match Three titles, potentially impacting performance.
+\begin{itemize}
+        \item Limited professional presence: While unity and unreal dominate professional market, Godot is a less popular alternative
+		\item Scalability: Godot game engine is not famous for building big game projects
+\end{itemize}
 
-\subsection{Unreal Engine: The Visual Powerhouse}
+\subsection{RPG Maker and Ren'Py}
 
-Epic Games' Unreal Engine stands out for its cutting-edge graphical capabilities, often employed in AAA game titles.
+RPG Maker and Ren'Py are examples of game engines focusing on one genre of games.
+RPG Maker focues on top-down rpg games, while ren'py aims to ease the process of making visual novel games. Both of those engines were used with commercial and critical success, with creation of games like "To The Moon" and "Doki Doki Literature Club". Their limitations are both their strenght and weaknesses, allowing to speedup development process but blocking the developer for leaving the area of interest for those engines.
 
-    Strengths: With its Blueprint visual scripting system and top-tier rendering capabilities, Unreal Engine is ideal for creating visually stunning games.
-    Limitations:
-        Learning Curve: Its advanced features can be overwhelming for beginners.
-        Overkill for Simpler Genres: For a Match Three game, the engine might be too sophisticated, leading to longer load times and increased resource consumption.
+\subsection{Limitations}
 
-\subsection{Godot: The Open-Source Challenger}
+While each game engine has its unique strengths and weaknesses, some common limitations come apparent when considering the development of a specialized game like a Match Three title, those engines either do not allow for match three development (RPG Maker or Ren'Py) or deliver match three titles with too much technological bloat (Unity/Unreal/Godot)
 
-Godot has gained traction as a free, open-source alternative to mainstream engines.
-
-    Strengths: With no licensing fees and a growing community, Godot offers a range of tools for 2D and 3D game development.
-    Limitations:
-        Limited Documentation: Being relatively newer, Godot lacks the extensive documentation and tutorials that Unity or Unreal possess.
-        Performance Issues: Some developers have reported performance hitches, especially for more complex games.
-
-\subsection{GameMaker Studio: The 2D Specialist}
-
-While GameMaker Studio is often the go-to for 2D game development, its capabilities extend beyond that.
-
-    Strengths: Its drag-and-drop system simplifies game development, making it accessible for novices.
-    Limitations:
-        Licensing Costs: Multiple versions with different price points can confuse and deter potential users.
-        Limited 3D Capabilities: While primarily a 2D engine, its 3D capabilities are rudimentary compared to other engines.
-
-\subsection{Limitations: The Common Thread}
-
-While each game engine has its unique strengths and weaknesses, some common limitations emerge when considering the development of a specialized game like a Match Three title:
-
-    Overhead and Bloat: General-purpose engines can introduce unnecessary complexities for straightforward genres.
-    Costs: Licensing fees can deter indie developers or those on a tight budget.
-    Customizability: While these engines are adaptable, creating a game that deviates from standard templates can be challenging.
-
-In summation, while existing game engines offer a plethora of tools and capabilities, there exists a niche for specialized engines tailored for specific genres. Recognizing the limitations of mainstream engines sets the stage for the development of our multiplatform Match Three game engine, which aims to address these gaps while providing a streamlined, optimized development experience.
+While existing game engines offer a lot of tools and capabilities, there exists a space for specialized engines made for specific genres. Recognizing the limitations of mainstream engines explains development of our multiplatform Match Three game engine, which tries to fix these gaps while providing an easy development.
 \chapter{Basics of Game Engine Design}
-\section{Core Compoonents of Game Engines}
 \section{Core Components of Game Engines}
 
-Game engines serve as the backbone for game development, providing an array of tools and features that streamline the process of creating a game from scratch. But at the heart of every game engine lie its core components, which dictate its capabilities, flexibility, and performance. This section delves deep into these foundational elements, shedding light on their roles and significance in the vast ecosystem of game development.
+Game engines serve as the backbone for game development, providing a selection of tools and features that simplify the process of creating a game from scratch. At the heart of every game engine lie its core components, which define its capabilities, flexibility, and performance. This section explains those foundational elements.
 
 \subsection{Rendering Engine}
 
-The rendering engine is responsible for all visual aspects within a game. It takes the game's data – including models, textures, and shaders – and converts them into pixels on the screen.
+The rendering engine is responsible for all visual aspects within a game. It takes the game's data – including textures and shaders – and converts them into pixels on the screen.
 
-    Role: Ensures all visual elements, from static backgrounds to dynamic character animations, are displayed with clarity, smoothness, and consistency.
-    Key Features: Supports various rendering techniques such as ray tracing, rasterization, and shadow mapping to enhance visual fidelity.
-
-\subsection{Physics Engine}
-
-A game's realism often hinges on its ability to mimic the real world's physical interactions. Here, the physics engine plays a pivotal role.
-
-    Role: Handles the simulation of physical systems. It determines how entities move, interact, and react to forces and collisions.
-    Key Features: Simulates gravity, collisions, rigid and soft body dynamics, and other physical phenomena.
-
-\subsection{Sound Engine}
-
-An immersive gaming experience is not just visual; it's auditory. The sound engine is the component responsible for this auditory dimension.
-
-    Role: Manages the playback of sound effects, background music, and voice-overs, adjusting them based on game events and player actions.
-    Key Features: Supports 3D sound positioning, sound attenuation, and pitch shifting, among other audio effects.
+\begin{itemize}
+    \item Role: Ensures that all visual elements, from static backgrounds to animations, are displayed with clarity, smoothness, and consistency.
+    \item Key Features: Supports various rendering techniques such as ray tracing, rasterization, and shadow mapping to enhance visual quality.
+\end{itemize}
 
 \subsection{Input Handling}
 
-Games are interactive by nature, and this interaction is mediated by the engine's input handling system.
+Games are interactive by nature, and this interaction is delivered by the engine's input handling system.
 
-    Role: Processes user inputs from various sources, be it a keyboard, mouse, gamepad, or touch screen. Translates these inputs into in-game actions or commands.
-    Key Features: Detects multiple simultaneous key presses, supports touch gestures, and allows for input remapping.
+\begin{itemize}
+    \item Role: Processes user inputs from various sources, like a keyboard, mouse, gamepad, or touch screen. Translates these inputs into in-game actions or commands.
+    \item Key Features: Detects multiple simultaneous key presses, supports touch gestures, and allows for input remapping.
+\end{itemize}
 
-\subsection{AI Module}
-
-While not all games leverage AI, those that do rely on the AI module to simulate intelligent behaviors in non-player characters (NPCs) or to optimize gameplay.
-
-    Role: Drives the behavior of NPCs, ensuring they react realistically and dynamically to in-game situations.
-    Key Features: Pathfinding algorithms, decision trees, and neural networks to simulate diverse and adaptive NPC behaviors.
-
-\subsection{Networking}
-
-In the age of online gaming and multiplayer experiences, the networking component of game engines has gained paramount importance.
-
-    Role: Manages all online interactions, from player-to-player communication to updating game states across different devices.
-    Key Features: Supports real-time data transmission, handles lag compensation, and manages player matchmaking.
-
-\subsection{Scripting System}
-
-The scripting system allows developers to define game logic, character behaviors, and event responses without delving deep into engine code.
-
-    Role: Provides an interface for developers to input custom game logic, ensuring flexibility and adaptability in game design.
-    Key Features: Support for popular scripting languages, real-time code modification, and debugging tools.
+\subsection{Transformations}
+In order for object in game to move, game engine must handle its position on screen, this is a job of transformation system
+\begin{itemize}
+	\item Role: Move objects based on user input, delete, add and modify existing coordinates
+	\item Key Features: Matrices and vectors calculation
+\end{itemize}
 
 In essence, the core components of a game engine are akin to the various systems of the human body. Each plays a distinct yet interconnected role, ensuring the game runs seamlessly, offers an immersive experience, and responds aptly to user interactions. Understanding these components is crucial as they form the foundation upon which our multiplatform Match Three game engine will be built, optimized, and refined.
 \section{The Role of OpenGL in Game Development}
