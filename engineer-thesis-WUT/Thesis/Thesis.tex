@@ -14,6 +14,7 @@
 \usepackage{leading}
 \usepackage[nottoc]{tocbibind}
 \usepackage{titleps}
+\usepackage{float}
 % From specification:
 % Tytuł tabeli
 % Umieszczony nad tabelą (manually by setting caption above table)
@@ -23,7 +24,7 @@
 % Źródło rysunku/tabeli -> Pod rysunkiem lub tabelą (manually by setting caption below table)
 % Przypis dolny -> numeracja ciagla w calej pracy, kroj bezszeryfowy analogiczy jak w tekscie, rozmiar 9
 \usepackage[font=footnotesize, justification=raggedright]{caption}
-
+\usepackage{svg}
 % Kroj pisma tytulow glownych rozdzialow
 % pogrubiony bezszeryfowy -> wyzej
 % tytul 1 poziomu 14
@@ -192,11 +193,19 @@
 
 \chapter{ Introduction }
 \section{Background and Motivation}
-Among us, computer science students, video games were—and still are—one of the driving forces pushing us into the field of IT. Video games allow people with technical background to express their artistic side and create visually stunning projects. In particulra "Match Three" games, characterized by their intuitive mechanics and satisfying gameplay, have attracted millions of players around the globe. They offer statisfying experience of aligning three or more similar game pieces, often resulting in gratyfying chain reactions. This lead to success of titles like "Candy Crush Saga" and "Bejeweled", staple titles for both mobile and desktop market.
+Among us, computer science students, video games were—and still are—one of the driving forces pushing us into the field of IT. Video games allow people with technical background to express their artistic side and create visually stunning projects. In particular "Match Three" games, characterized by their intuitive mechanics and satisfying gameplay, have attracted millions of players around the globe. They offer statisfying experience of aligning three or more similar game pieces, often resulting in gratyfying chain reactions. This lead to success of titles like "Candy Crush Saga" and "Bejeweled", staple titles for both mobile and desktop market.
+
+\begin{figure}[h]
+
+\includegraphics[scale=0.5]{allgates}
+\caption{Minecraft redstone offers introduciton to logical gates \cite{raspberrypi2023}}
+\end{figure}
 
 Match three games are from technological point of view relatively easy to make, despite that there is no dedicated open-source game engine designed just for them. This engineering thesis aims to fill this void, to give back to the world of game developers and open-source projects.
 
 Another motivation is a chance to learn one of the most popular graphical API - OpenGL, It is a graphical API which proved useful again and again with video game engines, rendering engines or for desktop applications.
+
+
 
 \section{Scope of the Thesis}
 Game development is a broad spectrum, This section aims to define to what extent the game engine will be developed
@@ -209,9 +218,23 @@ While game engines can be created for multiple game genres, this thesis focuses 
 
 Another important part of the thesis is multiplatform game development. We will focus on three major desktop operating systems: Windows, Mac, and GNU/Linux. The challenges associated with creating an uniform gaming experience across these platforms, taking into consideration differences in architecture, functionality and graphics.
 
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=0.50]{platforms.png}
+\caption{Logos of platforms we will be focusing on, from left: Windows, Mac and Linux \cite{platforms}}
+\label{}
+\end{figure}
+
 \subsection{Tool and Library Integration}
 
 This thesis will make biggest use of OpenGL API together with libraries: GLFW, GLAD, FreeType, stb\_image, and ft2build. In order used for platform-independed creation of windows, context and handling inputs, loader for OpenGL, library for rendering text, library for loading images and library for building free type sources. Later in the thesis we will dvelfe deeper into those libraries
+
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=1.00]{images/glfw.png}
+\caption{GLFW project logo \cite{glfwLogo} }
+\label{}
+\end{figure}
 
 \subsection{Theoretical and Practical Exploration}
 
@@ -255,6 +278,13 @@ Expandin on this formula, 1980s and 1990s saw games like "Columns" and "Dr. Mari
 
 In 2001 game titled "Bejeweled" came out. Simplifying and refining the mechanics of "Shariki", "Bejeweled" was the first mainstream success of Match Three genre. It provided intuitive gameplay,  visually appealing graphics and set the benchmark for games that followed.
 
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=0.50]{images/bejeweld.jpg}
+\caption{Bejeweled gameplay \cite{bejeweledGameplay} }
+\label{}
+\end{figure}
+
 The success of "Bejeweled" lead to several innovation. Developers experimented with various twists on the core mechanics. Games introduced power-ups, barriers, objectives, and narrative elements. "Candy Crush Saga", released in 2012, integrated a level-based progression system, increasing the genre's complexity and depth.
 
 \subsection{Technological Influences and Platform Diversification}
@@ -273,7 +303,14 @@ Game developres try to reach wider audiences by ensuring that their creations ar
 
 \subsection{The Need for Multiplatform Development}
 
-There are three main operating systems, Windows, Mac, and GNU/Linux which together are responsible for over 90\% of desktop market share, the potential to reach a bigger audience increases when a game is made available across all of these platforms.
+There are three main operating systems, Windows, Mac, and GNU/Linux which together are responsible for over 90\% of desktop market share \cite{marketShareChart}, the potential to reach a bigger audience increases when a game is made available across all of these platforms.
+
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.50]{chart.png}
+\caption{Desktop OS market share worldwide \cite{marketShareChart}}
+\label{}
+\end{figure}
 
 \subsection{Challenges in Multiplatform Development}
 
@@ -306,6 +343,13 @@ The gaming industry has seen rise of various game engines, each offering a uniqu
 
 \subsection{Unity Game Engine}
 
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=0.25]{images/unity.png}
+\caption{Unity engine logo \cite{unityLogo}}
+\label{}
+\end{figure}
+
 Unity is one of the most popular game engines available today. It's known for its versatility, supporting a wide range of platforms, from PCs to consoles to mobile devices.
 
 \begin{itemize}
@@ -314,6 +358,13 @@ Unity is one of the most popular game engines available today. It's known for it
         \end{itemize}
 
 \subsection{Unreal Engine}
+
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=0.10]{images/unreal.png}
+\caption{Unreal engine logo \cite{unrealLogo}}
+\label{}
+\end{figure}
 
 Epic Games' Unreal Engine stands out for its impressive graphical capabilities, often employed in AAA game titles.
 
@@ -331,6 +382,13 @@ Limitations:
 
 \subsection{Godot}
 
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.05]{images/godot.png}
+\caption{Godot game engine logo \cite{godotLogo}}
+\label{}
+\end{figure}
+
 Godot is the biggest multipurpose game engine that is also free and open-source.
 
 Strengths:
@@ -347,6 +405,25 @@ Strengths:
 
 \subsection{RPG Maker and Ren'Py}
 
+\begin{figure}[htp]
+\centering
+
+\begin{minipage}{0.5\textwidth}
+\centering
+\includegraphics[scale=0.25]{images/renpy.png}
+\caption{Ren'Py engine logo \cite{renpyLogo}}
+\label{fig:renpylogo} % You might want to give a label for future referencing
+\end{minipage}%
+\begin{minipage}{0.5\textwidth}
+\centering
+\includegraphics[scale=0.25]{images/rpgMaker.jpg}
+\caption{RPG Maker engine logo \cite{rpgMakerLogo}}
+\label{fig:rpgmakerlogo} % You might want to give a label for future referencing
+\end{minipage}
+
+\end{figure}
+
+
 RPG Maker and Ren'Py are examples of game engines focusing on one genre of games.
 RPG Maker focues on top-down rpg games, while ren'py aims to ease the process of making visual novel games. Both of those engines were used with commercial and critical success, with creation of games like "To The Moon" and "Doki Doki Literature Club". Their limitations are both their strenght and weaknesses, allowing to speedup development process but blocking the developer for leaving the area of interest for those engines.
 
@@ -358,9 +435,18 @@ While existing game engines offer a lot of tools and capabilities, there exists 
 \chapter{Basics of Game Engine Design}
 \section{Core Components of Game Engines}
 
-Game engines serve as the backbone for game development, providing a selection of tools and features that simplify the process of creating a game from scratch. At the heart of every game engine lie its core components, which define its capabilities, flexibility, and performance. This section explains those foundational elements.
+Game engines serve as the backbone for game development, providing a selection of tools and features that simplify the process of creating a game from scratch. At the heart of every game engine lie its core components, which define its capabilities, flexibility, and performance. This section explains those elements that we are going to implement in our engine.
+
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=0.50]{images/gameEngineComponents.drawio.pdf}
+\caption{Components used in our game engine}
+\label{}
+\end{figure}
+
 
 \subsection{Rendering Engine}
+
 
 The rendering engine is responsible for all visual aspects within a game. It takes the game's data – including textures and shaders – and converts them into pixels on the screen.
 
@@ -423,6 +509,13 @@ One of OpenGL's strengths lies in its extensible design, allowing to include adv
 
 \subsection{Cross-Platform Development}
 
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=0.70]{images/openglWikipedia.png}
+\caption{Connection between Linux and OpenGL-based games \cite{openGLWikipedia}}
+\label{}
+\end{figure}
+
 Gamers are spread across Windows, Mac, GNU/Linux, and other platforms, OpenGL's platform-independent allows for creating games for all platforms.
 
 \begin{itemize}
@@ -471,6 +564,13 @@ There are platform-specific nuances in how graphics are presented.
 \end{itemize}
 
 \subsection{File System and Data Management}
+
+\begin{figure}[htp]
+\centering
+\includegraphics[scale=1.00]{images/windowsLinuxSlash.jpg}
+\caption{Separating folders with backslash and forward slash is one of many differneces between Windows and Linux systems \cite{windowsLinuxSlash} }
+\label{}
+\end{figure}
 
 File systems varies between Windows, Mac, and GNU/Linux, influencing how game data is stored, retrieved, and updated.
 
@@ -1141,7 +1241,7 @@ Lastly, probably the biggest challenge was managing time for this thesis. Finish
 \chapter{Appendices}
 
 
-% \bibliography{sample}
+\bibliography{references}
 
 
 
