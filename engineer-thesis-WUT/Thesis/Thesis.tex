@@ -33,7 +33,7 @@
 % tytul 1 poziomu 14
 % tytul 2 poziomu 13
 % tytul 3 poziomu 12
-\usepackage{sectsty}
+
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows, positioning}
 \tikzstyle{startstop} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=red!30]
@@ -42,7 +42,7 @@
 \tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
 \tikzstyle{arrow} = [thick,->,>=stealth]
 
-
+\usepackage{sectsty}
 \chapterfont{\fontsize{14}{14}\selectfont}
 
 \sectionfont{\fontsize{13}{13}\selectfont}
@@ -301,7 +301,7 @@ I also declare that:
 
 \chapter{ Introduction }
 \section{Background and Motivation}
-Among us, computer science students, video games were—and still are—one of the driving forces pushing us into the field of IT. Video games allow people with technical background to express their artistic side and create visually stunning projects. In particular "Match Three" games, characterized by their intuitive mechanics and satisfying gameplay, have attracted millions of players around the globe. They offer statisfying experience of aligning three or more similar game pieces, often resulting in gratyfying chain reactions. This lead to success of titles like "Candy Crush Saga" and "Bejeweled", staple titles for both mobile and desktop market.
+Among us, computer science students, video games were—and still are—one of the driving forces pushing us into the field of IT. Video games allow people with technical background to express their artistic side and create visually stunning projects. In particular "Match Three" games, characterized by their intuitive mechanics and satisfying gameplay, have attracted millions of players around the globe. They offer statisfying experience of aligning three or more similar game pieces, often resulting in gratyfying chain reactions. This lead to success of titles like "Candy Crush Saga" \cite{candyCrushMarketShare} and "Bejeweled", staple titles for both mobile and desktop market.
 
 \begin{centering}
 \begin{figure}[htp]
@@ -322,7 +322,7 @@ Game development is a broad spectrum, This section aims to define to what extent
 
 \subsection{Game Engine Focus: Match Three Genre}
 
-While game engines can be created for multiple game genres, this thesis focuses on Match Three genre. This decision comes from its ease of implementation, combined with relatively high popularity and applicability on all platforms. We will focus on core logic, rendering techniques, and controls focused on Match Three games.
+While game engines can be created for multiple game genres, this thesis focuses on Match Three genre. This decision comes from its ease of implementation, combined with relatively high popularity \cite{popularMatchThree} and applicability on all platforms. We will focus on core logic, rendering techniques, and controls focused on Match Three games.
 
 \subsection{Multiplatform Development}
 
@@ -351,7 +351,7 @@ The foremost objective is to design a core multiplatform engine architecture. Th
 
 \subsection{Effective Integration of Libraries}
 
-With numerous libraries at our disposal, an important goal is to combine them into the engine in a cohesive manner. We will make use of GLFW for window management, GLAD for OpenGL function pointers, FreeType and ft2build for text rendering, and stb\_image for image handling. In addition to integrating them into an engine, these libraries must operate in such a way that they complement each other to improve the engine's overall performance and capability.
+With numerous libraries at our disposal, an important goal is to combine them into the engine in a cohesive manner. We will make use of GLFW \cite{glfwSite} for window management, GLAD for OpenGL function pointers \cite{gladSite}, FreeType \cite{freeTypeLib} and ft2build for text rendering, and stb\_image for image handling. In addition to integrating them into an engine, these libraries must operate in such a way that they complement each other to improve the engine's overall performance and capability.
 
 \subsection{Development of Core Match Three Mechanics}
 
@@ -387,7 +387,7 @@ The success of "Bejeweled" lead to several innovation. Developers experimented w
 
 The evolution of Match Three games is interlocked with technological improvements in the gaming industry. Initially developed to PCs and consoles, the rise of mobile devices opened a new opportunities for the genre. The touch interface of smartphones and tablets proved to be an ideal medium for the drag-and-swap mechanics of Match Three games.
 
-At the same time, browser-based games, using technologies like Flash, allowed players to engage with Match Three puzzles without heavy downloads or installations. As technology progressed, the need for engines that worked on multiple platforms – mobile, browser, consoles and desktop – became apparent.
+At the same time, browser-based games, using technologies like Flash, allowed players to engage with Match Three puzzles without heavy downloads or installations. As technology progressed, the need for engines that worked on multiple platforms – mobile, browser, consoles and desktop – became apparent. \cite{crossPlatformRise}
 
 \subsection{Enduring Appeal and Contemporary Significance}
 
@@ -431,7 +431,7 @@ In order to face multiplatform development challenges, we use a set of tools and
 
 \subsection{Future Trajectory of Multiplatform Development}
 
-With the cloud gaming on the rise, ressurection of web-based games, and increasingly powerful mobile devices, multiplatform development's scope is constantly expanding. There will be newer platforms and more varied devices to handle. The goal will remain the same: ensuring that games offer a consistent, engaging, and seamless experience, independent of the platform.
+With the cloud gaming on the rise \cite{cloudGamingRise}, ressurection of web-based games, and increasingly powerful mobile devices, multiplatform development's scope is constantly expanding. There will be newer platforms and more varied devices to handle. The goal will remain the same: ensuring that games offer a consistent, engaging, and seamless experience, independent of the platform.
 
 Multiplatform game development requires technological knowledge and good design. By understanding its challenges and methodologies, developers are better equipped to face-on multiple platforms of modern gaming. This foundation will become crucial later into the development of our multiplatform Match Three game engine.
 \section{Existing Game Engines and Their Limitations}
@@ -465,7 +465,7 @@ Limitations:
 \subsection{Godot}
 
 
-Godot is the biggest multipurpose game engine that is also free and open-source.
+Godot is the biggest multipurpose game engine that is also free and open-source. \cite{godotEngineProject}
 
 Strengths:
 \begin{itemize}
@@ -494,7 +494,7 @@ While existing game engines offer a lot of tools and capabilities, there exists 
 \chapter{Basics of Game Engine Design}
 \section{Core Components of Game Engines}
 
-Game engines serve as the backbone for game development, providing a selection of tools and features that simplify the process of creating a game from scratch. At the heart of every game engine lie its core components, which define its capabilities, flexibility, and performance. This section explains those elements that we are going to implement in our engine.
+Game engines serve as the backbone for game development, providing a selection of tools and features that simplify the process of creating a game from scratch. At the heart of every game engine lie its core components, which define its capabilities, flexibility, and performance. This section explains those elements that we are going to implement in our engine. \cite{gameEngineCharacterics}
 
 \begin{figure}[htp]
 \centering
@@ -648,7 +648,7 @@ GLFW, which stands for Graphics Library Framework, was a response to the need fo
 
 \subsection{GLFW's Core Competencies}
 
-GLFW serves as a bridge betFween the game's logic and the operating system, handling tasks that are crucial for interactive applications.
+GLFW serves as a bridge between the game's logic and the operating system, handling tasks that are crucial for interactive applications. \cite{glfwWiki}
 
 \begin{itemize}
     \item Window Management: GLFW's manages window creation, querying, and manipulation. It allows developers to focus on their game logic rather than handling platform-specific windowing.
@@ -680,7 +680,7 @@ GLFW's is able to work across Windows, Mac, and GNU/Linux.
 
 \subsection{Community and Support}
 
-Being open-source, GLFW benefits from a huge community that continually refines, optimizes, and extends the library.
+Being open-source, GLFW benefits from a huge community that continually refines, optimizes, and extends the library. \cite{glfwCommunity}
 
 \begin{itemize}
     \item Role: Ensures GLFW remains up-to-date, addreses challenges and evolves with the needs of developers.
@@ -751,7 +751,7 @@ ft2build serves as an essential interface, allowing for the inclusion and deploy
 
 \subsection{Introduction to stb\_image}
 
-While FreeType takes charge of fonts, stb\_image is a solution for image loading and decoding, popular for its simplicity and compactness. It is part of the stb collection of single-file libraries.
+While FreeType takes charge of fonts, stb\_image is a solution for image loading and decoding, popular for its simplicity and compactness. It is part of the stb collection of single-file libraries. \cite{stbImageRepo}
 
 \subsection{Key Capabilities of stb\_image}
 
@@ -768,7 +768,7 @@ Specialized tools like FreeType and stb\_image elecate the visual experience of 
 \chapter{Design and Architecture of the Match Three Engine}
 
 \section{Game Loop and State Management}
-In the heart of every video game lies the game loop. This cycle dictates the game's pacing, ensuring that events, updates, and rendering processes all appear in a correct order. Game loop functions together with state management, which ensures the game behaves consistently in response to player actions and internal events. This section will focus on both the game loop and state management and how they influence our multiplatform Match Three game engine.
+In the heart of every video game lies the game loop. This cycle dictates the game's pacing, ensuring that events, updates, and rendering processes all appear in a correct order. \cite{gameLoopExplanation} Game loop functions together with state management, which ensures the game behaves consistently in response to player actions and internal events. This section will focus on both the game loop and state management and how they influence our multiplatform Match Three game engine.
 
 \begin{figure}[htp]
 \centering
@@ -937,7 +937,7 @@ Some of the distinctive features of OS architecture are:
     \item Kernel Design: Windows uses a hybrid kernel, while Linux is a monolithic kernel, MacOS is based around Unix XNU kernel.
 
     \item File Systems: Windows primarily offers NTFS, MacOS stores files using APFS, and GNU/Linux has multiple options like ext4, Btrfs, and many, many more.
-    
+\cite{linuxWindowsFileSystems}
     \begin{figure}[htp]
 \centering
 \includegraphics[scale=0.75]{images/fileSystems}
@@ -960,7 +960,7 @@ Differences in GUI of each OS:
 
 \subsection{Driver Support}
 
-Certain hardware, sometimes crucial to game engine like graphics card or keyboad, might be optimized for one OS over the others, or might not be supported entirely.
+Certain hardware, sometimes crucial to game engine like graphics card or keyboad, might be optimized for one OS over the others, or might not be supported entirely. \cite{driversWinLinux}
 
 \subsection{Middleware \& Third-party Libraries}
 
@@ -999,7 +999,7 @@ Across all platforms, multiple hardware components exists:
 Drivers allow an operating system to interact with hardware:
 
 \begin{itemize}
-    \item Proprietary vs. Open-Source: While NVIDIA provides proprietary drivers, AMD and Intel often offer open-source alternatives for Linux. There are also community driven, universal, open-source drivers.
+    \item Proprietary vs. Open-Source: While NVIDIA provides proprietary drivers, AMD and Intel often offer open-source alternatives for Linux. There are also community driven, universal, open-source drivers. \cite{nvidiaDrivers}
 
     \item Update Frequencies: Hardware vendors release driver updates at different intervals, each update possibly affects game performance and compatibility.
 
@@ -1156,7 +1156,7 @@ spiritual successor of OpenGL with focus on using modern C++ features and
 fixing issues created by OpenGL 30 years old development time. 
 Out of these three it is recognized as the hardest one as 
 it is both complicated and newest. Similarly as OpenGL 
-it uses open source license, namely Apache License 2.0. 
+it uses open source license, namely Apache License 2.0. \cite{vulkanDirectXComparison}
 \\
 \begin{table}[H]
 \centering
@@ -1192,7 +1192,7 @@ There are 4 basic OpenGL libraries that I considered:
     \item SFML 
     \item GLFW
 \end{itemize}
-freeGLUT was created as opensource alternative to GLUT, 
+freeGLUT was created as an open source alternative to GLUT, 
 is considered to be the worst out of all 4, 
 written in archaic way, using C or very old C++, 
 which in turn results in unexpected "buggy" behaviour,
