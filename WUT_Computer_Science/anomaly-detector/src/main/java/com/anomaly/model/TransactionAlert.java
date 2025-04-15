@@ -2,6 +2,9 @@ package com.anomaly.model;
 
 import java.time.Instant;
 
+/**
+ * Represents an alert generated when an anomaly is detected in a transaction.
+ */
 public class TransactionAlert {
     private String alertType;
     private String cardId;
@@ -11,14 +14,13 @@ public class TransactionAlert {
     private double longitude;
     private Instant timestamp;
     private String message;
-    private Instant alertTime;
 
     public TransactionAlert() {
-        this.alertTime = Instant.now();
     }
 
-    public TransactionAlert(String alertType, String cardId, String userId, double amount,
-                           double latitude, double longitude, Instant timestamp, String message) {
+    public TransactionAlert(String alertType, String cardId, String userId, 
+                           double amount, double latitude, double longitude, 
+                           Instant timestamp, String message) {
         this.alertType = alertType;
         this.cardId = cardId;
         this.userId = userId;
@@ -27,28 +29,72 @@ public class TransactionAlert {
         this.longitude = longitude;
         this.timestamp = timestamp;
         this.message = message;
-        this.alertTime = Instant.now();
     }
 
     // Getters and setters
-    public String getAlertType() { return alertType; }
-    public void setAlertType(String alertType) { this.alertType = alertType; }
-    public String getCardId() { return cardId; }
-    public void setCardId(String cardId) { this.cardId = cardId; }
-    public String getUserId() { return userId; }
-    public void setUserId(String userId) { this.userId = userId; }
-    public double getAmount() { return amount; }
-    public void setAmount(double amount) { this.amount = amount; }
-    public double getLatitude() { return latitude; }
-    public void setLatitude(double latitude) { this.latitude = latitude; }
-    public double getLongitude() { return longitude; }
-    public void setLongitude(double longitude) { this.longitude = longitude; }
-    public Instant getTimestamp() { return timestamp; }
-    public void setTimestamp(Instant timestamp) { this.timestamp = timestamp; }
-    public String getMessage() { return message; }
-    public void setMessage(String message) { this.message = message; }
-    public Instant getAlertTime() { return alertTime; }
-    public void setAlertTime(Instant alertTime) { this.alertTime = alertTime; }
+    public String getAlertType() {
+        return alertType;
+    }
+
+    public void setAlertType(String alertType) {
+        this.alertType = alertType;
+    }
+
+    public String getCardId() {
+        return cardId;
+    }
+
+    public void setCardId(String cardId) {
+        this.cardId = cardId;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public void setAmount(double amount) {
+        this.amount = amount;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
+    }
+
+    public Instant getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Instant timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
 
     @Override
     public String toString() {
@@ -59,8 +105,8 @@ public class TransactionAlert {
                 ", amount=" + amount +
                 ", latitude=" + latitude +
                 ", longitude=" + longitude +
+                ", timestamp=" + timestamp +
                 ", message='" + message + '\'' +
-                ", alertTime=" + alertTime +
                 '}';
     }
 }
