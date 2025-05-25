@@ -23,7 +23,7 @@ int sigma[products][products] = ...;
 
 float sellProfit[scenarios][products] = ...;
 
-float minimalAverageProfit = ...; //wymagany poziom zysku
+float minimalAverageProfit = ...;
 
 dvar int produce[months][products];
 dvar int sell[months][products];
