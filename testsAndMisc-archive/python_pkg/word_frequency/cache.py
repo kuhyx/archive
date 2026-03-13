@@ -11,14 +11,22 @@ Cache location: ~/.cache/word_frequency/
 
 from __future__ import annotations
 
+import argparse
+from dataclasses import dataclass
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 from typing import Any
 
+logger = logging.getLogger(__name__)
+
 # Default cache directory
 DEFAULT_CACHE_DIR = Path.home() / ".cache" / "word_frequency"
+
+_ONE_KB = 1024
+_ONE_MB = 1024 * 1024
 
 
 def get_cache_dir() -> Path:
@@ -42,7 +50,7 @@ def get_file_hash(filepath: Path) -> str:
         Hex digest of file hash.
     """
     hasher = hashlib.sha256()
-    with open(filepath, "rb") as f:
+    with filepath.open("rb") as f:
         # Read in chunks for large files
         for chunk in iter(lambda: f.read(65536), b""):
             hasher.update(chunk)
@@ -274,14 +282,15 @@ class VocabCurveCache:
 
         try:
             data = json.loads(cache_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, KeyError, OSError):
+            return None
+        else:
             # Verify hash matches
             if data.get("file_hash") != file_hash:
                 return None
             excerpt = data["excerpt"]
             words = [(w, r) for w, r in data["words"]]
             return excerpt, words
-        except (json.JSONDecodeError, KeyError, OSError):
-            return None
 
     def set(
         self,
@@ -339,6 +348,17 @@ class VocabCurveCache:
 # =============================================================================
 
 
+@dataclass(frozen=True)
+class AnkiDeckKey:
+    """Key parameters for Anki deck cache lookups."""
+
+    filepath: Path
+    length: int
+    target_lang: str
+    include_context: bool
+    all_vocab: bool
+
+
 class AnkiDeckCache:
     """Cache for generated Anki decks."""
 
@@ -380,6 +400,7 @@ class AnkiDeckCache:
         file_hash: str,
         length: int,
         target_lang: str,
+        *,
         include_context: bool,
         all_vocab: bool,
     ) -> str:
@@ -400,36 +421,35 @@ class AnkiDeckCache:
 
     def get(
         self,
-        filepath: Path,
-        length: int,
-        target_lang: str,
-        include_context: bool,
-        all_vocab: bool,
+        key: AnkiDeckKey,
     ) -> tuple[str, str, int, int] | None:
         """Get cached Anki deck.
 
         Args:
-            filepath: Path to source file.
-            length: Excerpt length.
-            target_lang: Target language.
-            include_context: Whether context is included.
-            all_vocab: Whether all vocab is included.
+            key: Cache key parameters.
 
         Returns:
-            Tuple of (anki_content, excerpt, num_words, max_rank) or None.
+            Tuple of (anki_content, excerpt, num_words, max_rank)
+            or None.
         """
-        file_hash = get_file_hash(filepath)
-        key = self._make_key(file_hash, length, target_lang, include_context, all_vocab)
+        file_hash = get_file_hash(key.filepath)
+        cache_key = self._make_key(
+            file_hash,
+            key.length,
+            key.target_lang,
+            include_context=key.include_context,
+            all_vocab=key.all_vocab,
+        )
         metadata = self._load_metadata()
 
-        if key not in metadata:
+        if cache_key not in metadata:
             return None
 
-        entry = metadata[key]
+        entry = metadata[cache_key]
         if entry.get("file_hash") != file_hash:
             return None
 
-        deck_file = self.cache_dir / f"{key}.txt"
+        deck_file = self.cache_dir / f"{cache_key}.txt"
         if not deck_file.exists():
             return None
 
@@ -446,11 +466,7 @@ class AnkiDeckCache:
 
     def set(
         self,
-        filepath: Path,
-        length: int,
-        target_lang: str,
-        include_context: bool,
-        all_vocab: bool,
+        key: AnkiDeckKey,
         anki_content: str,
         excerpt: str,
         num_words: int,
@@ -459,32 +475,34 @@ class AnkiDeckCache:
         """Store Anki deck in cache.
 
         Args:
-            filepath: Path to source file.
-            length: Excerpt length.
-            target_lang: Target language.
-            include_context: Whether context is included.
-            all_vocab: Whether all vocab is included.
+            key: Cache key parameters.
             anki_content: The Anki deck content.
             excerpt: The excerpt text.
             num_words: Number of words in deck.
             max_rank: Maximum word rank.
         """
-        file_hash = get_file_hash(filepath)
-        key = self._make_key(file_hash, length, target_lang, include_context, all_vocab)
+        file_hash = get_file_hash(key.filepath)
+        cache_key = self._make_key(
+            file_hash,
+            key.length,
+            key.target_lang,
+            include_context=key.include_context,
+            all_vocab=key.all_vocab,
+        )
 
         # Save deck content
-        deck_file = self.cache_dir / f"{key}.txt"
+        deck_file = self.cache_dir / f"{cache_key}.txt"
         deck_file.write_text(anki_content, encoding="utf-8")
 
         # Update metadata
         metadata = self._load_metadata()
-        metadata[key] = {
+        metadata[cache_key] = {
             "file_hash": file_hash,
-            "filepath": str(filepath),
-            "length": length,
-            "target_lang": target_lang,
-            "include_context": include_context,
-            "all_vocab": all_vocab,
+            "filepath": str(key.filepath),
+            "length": key.length,
+            "target_lang": key.target_lang,
+            "include_context": key.include_context,
+            "all_vocab": key.all_vocab,
             "excerpt": excerpt,
             "num_words": num_words,
             "max_rank": max_rank,
@@ -519,34 +537,33 @@ class AnkiDeckCache:
 # Global Cache Instances
 # =============================================================================
 
-# Singleton instances
-_translation_cache: TranslationCache | None = None
-_vocab_curve_cache: VocabCurveCache | None = None
-_anki_deck_cache: AnkiDeckCache | None = None
+class _CacheHolder:
+    """Holds singleton cache instances."""
+
+    translation: TranslationCache | None = None
+    vocab_curve: VocabCurveCache | None = None
+    anki_deck: AnkiDeckCache | None = None
 
 
 def get_translation_cache() -> TranslationCache:
     """Get the global translation cache instance."""
-    global _translation_cache
-    if _translation_cache is None:
-        _translation_cache = TranslationCache()
-    return _translation_cache
+    if _CacheHolder.translation is None:
+        _CacheHolder.translation = TranslationCache()
+    return _CacheHolder.translation
 
 
 def get_vocab_curve_cache() -> VocabCurveCache:
     """Get the global vocabulary curve cache instance."""
-    global _vocab_curve_cache
-    if _vocab_curve_cache is None:
-        _vocab_curve_cache = VocabCurveCache()
-    return _vocab_curve_cache
+    if _CacheHolder.vocab_curve is None:
+        _CacheHolder.vocab_curve = VocabCurveCache()
+    return _CacheHolder.vocab_curve
 
 
 def get_anki_deck_cache() -> AnkiDeckCache:
     """Get the global Anki deck cache instance."""
-    global _anki_deck_cache
-    if _anki_deck_cache is None:
-        _anki_deck_cache = AnkiDeckCache()
-    return _anki_deck_cache
+    if _CacheHolder.anki_deck is None:
+        _CacheHolder.anki_deck = AnkiDeckCache()
+    return _CacheHolder.anki_deck
 
 
 def clear_all_caches() -> None:
@@ -575,8 +592,6 @@ def main() -> int:
     Returns:
         Exit code.
     """
-    import argparse
-
     parser = argparse.ArgumentParser(description="Manage word frequency caches")
     parser.add_argument("--stats", action="store_true", help="Show cache statistics")
     parser.add_argument("--clear", action="store_true", help="Clear all caches")
@@ -594,42 +609,42 @@ def main() -> int:
 
     if args.clear:
         clear_all_caches()
-        print("All caches cleared.")
+        logger.info("All caches cleared.")
         return 0
 
     if args.clear_translations:
         get_translation_cache().clear()
-        print("Translation cache cleared.")
+        logger.info("Translation cache cleared.")
         return 0
 
     if args.clear_excerpts:
         get_vocab_curve_cache().clear()
-        print("Excerpt cache cleared.")
+        logger.info("Excerpt cache cleared.")
         return 0
 
     if args.clear_anki:
         get_anki_deck_cache().clear()
-        print("Anki deck cache cleared.")
+        logger.info("Anki deck cache cleared.")
         return 0
 
     # Default: show stats
     stats = get_all_cache_stats()
-    print("Cache Statistics")
-    print("=" * 50)
+    logger.info("Cache Statistics")
+    logger.info("=" * 50)
     for cache_name, cache_stats in stats.items():
-        print(f"\n{cache_name.upper()}:")
+        logger.info("\n%s:", cache_name.upper())
         for key, value in cache_stats.items():
             if key == "cache_size_bytes":
                 # Format as human-readable
-                if value < 1024:
+                if value < _ONE_KB:
                     size_str = f"{value} B"
-                elif value < 1024 * 1024:
-                    size_str = f"{value / 1024:.1f} KB"
+                elif value < _ONE_MB:
+                    size_str = f"{value / _ONE_KB:.1f} KB"
                 else:
-                    size_str = f"{value / (1024 * 1024):.1f} MB"
-                print(f"  {key}: {size_str}")
+                    size_str = f"{value / _ONE_MB:.1f} MB"
+                logger.info("  %s: %s", key, size_str)
             else:
-                print(f"  {key}: {value}")
+                logger.info("  %s: %s", key, value)
 
     return 0
 
