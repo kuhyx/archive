@@ -15,8 +15,12 @@ butler push, versioned by the commit hash; refuses a dirty tree).
 ## Run it
 
 ```
-godot --path .
+./run.sh
 ```
+
+Installs Godot 4 via pacman if it is missing (Arch only), does the one-time
+project import, then launches the game. `./run.sh --install-only` stops before
+the window (for CI / sandbox checks); arguments after `--` go to the game.
 
 ## Controls
 

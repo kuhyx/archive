@@ -15,7 +15,6 @@ hardware support.
 
 ## Commands
 
-- Run: `godot --path .`
 - Headless syntax/parse check (no window): `godot --headless --path . --quit`
 - Publish to itch.io (https://kuhyx.itch.io/car-rental-sim, public, free):
   `tools/publish_itch.sh` — export (preset "Web", single-threaded) →
@@ -30,6 +29,12 @@ hardware support.
   `.uid` file next to the script — commit it.
 - No test framework yet — verified by playing it (Xephyr + xdotool works
   well). If test coverage is added later, prefer GUT (Godot Unit Test).
+- run: `godot --path .`
+- test: n/a: no automated tests yet
+- test-changed: n/a: no automated tests yet
+- lint: `godot --headless --path . --quit`
+- coverage: n/a: no automated tests yet
+- coverage-gaps: n/a: no automated tests yet
 
 ## Architecture
 
