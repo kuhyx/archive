@@ -65,18 +65,37 @@ class _HabitListScreenState extends State<HabitListScreen> {
   }
 
   Future<void> _showActions(Habit habit) async {
-    final archive = await showModalBottomSheet<bool>(
+    final action = await showModalBottomSheet<_HabitAction>(
       context: context,
       builder: (context) => SafeArea(
-        child: ListTile(
-          leading: const Icon(Icons.archive_outlined),
-          title: const Text('Archive habit'),
-          onTap: () => Navigator.of(context).pop(true),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: const Text('Edit habit'),
+              onTap: () => Navigator.of(context).pop(_HabitAction.edit),
+            ),
+            ListTile(
+              leading: const Icon(Icons.archive_outlined),
+              title: const Text('Archive habit'),
+              onTap: () => Navigator.of(context).pop(_HabitAction.archive),
+            ),
+          ],
         ),
       ),
     );
-    if (archive != true) return;
-    await HabitStorageService.instance.archiveHabit(habit.id);
+    if (!mounted) return;
+    switch (action) {
+      case _HabitAction.edit:
+        await Navigator.of(context).push<void>(
+          MaterialPageRoute(builder: (_) => HabitFormScreen(habit: habit)),
+        );
+      case _HabitAction.archive:
+        await HabitStorageService.instance.archiveHabit(habit.id);
+      case null:
+        return;
+    }
     await _refresh();
   }
 
@@ -147,3 +166,6 @@ class _HabitListScreenState extends State<HabitListScreen> {
     );
   }
 }
+
+/// The long-press sheet's actions.
+enum _HabitAction { edit, archive }

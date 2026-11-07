@@ -107,6 +107,20 @@ class HabitStorageService {
     }
   }
 
+  /// Replaces the stored habit whose id matches [habit]'s, keeping its list
+  /// position. A silent no-op for an unknown id (like [archiveHabit]); it
+  /// never creates a habit.
+  Future<void> updateHabit(Habit habit) async {
+    final habits = await readHabits();
+    for (var i = 0; i < habits.length; i++) {
+      if (habits[i].id == habit.id) {
+        habits[i] = habit;
+        await writeHabits(habits);
+        return;
+      }
+    }
+  }
+
   /// Reads every day's completions.
   ///
   /// Returns an empty map on a missing or unparsable file.

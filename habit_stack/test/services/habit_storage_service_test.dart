@@ -86,6 +86,60 @@ void main() {
     });
   });
 
+  group('updateHabit', () {
+    test(
+      'replaces the matching habit in place, keeping its position',
+      () async {
+        final svc = HabitStorageService.instance;
+        await svc.addHabit(habit(id: 'h1'));
+        await svc.addHabit(habit(id: 'h2'));
+        await svc.addHabit(habit(id: 'h3'));
+        final edited = habit(id: 'h2').copyWithEdit(
+          behavior: 'stretch',
+          time: '08:30',
+          location: 'garden',
+          anchorHabitId: null,
+        );
+        await svc.updateHabit(edited);
+        final habits = await svc.readHabits();
+        expect(habits.map((h) => h.id), ['h1', 'h2', 'h3']);
+        expect(habits[1], edited);
+        expect(habits[0], habit(id: 'h1'));
+        expect(habits[2], habit(id: 'h3'));
+      },
+    );
+
+    test('silently does nothing and never creates for an unknown id', () async {
+      final svc = HabitStorageService.instance;
+      await svc.addHabit(habit(id: 'h1'));
+      await svc.updateHabit(habit(id: 'no-such-id'));
+      final habits = await svc.readHabits();
+      expect(habits.map((h) => h.id), ['h1']);
+    });
+
+    test('does not create a habit when the store is empty', () async {
+      await HabitStorageService.instance.updateHabit(habit(id: 'h1'));
+      expect(await HabitStorageService.instance.readHabits(), isEmpty);
+    });
+
+    test('an archived entry stays archived when edited', () async {
+      final svc = HabitStorageService.instance;
+      final archived = habit(id: 'h1').copyWithArchived();
+      await svc.addHabit(archived);
+      await svc.updateHabit(
+        archived.copyWithEdit(
+          behavior: 'x',
+          time: '09:00',
+          location: 'y',
+          anchorHabitId: null,
+        ),
+      );
+      final stored = (await svc.readHabits()).single;
+      expect(stored.archived, isTrue);
+      expect(stored.behavior, 'x');
+    });
+  });
+
   group('readCompletions', () {
     test('returns an empty map when no file exists yet', () async {
       expect(await HabitStorageService.instance.readCompletions(), isEmpty);

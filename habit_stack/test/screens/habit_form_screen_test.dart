@@ -231,4 +231,214 @@ void main() {
       expect(habits.single.location, 'bedroom');
     });
   });
+
+  group('edit mode', () {
+    Habit h(
+      String id,
+      String behavior, {
+      String time = '06:00',
+      String location = 'bedroom',
+      String? anchor,
+      bool archived = false,
+    }) => Habit(
+      id: id,
+      behavior: behavior,
+      time: anchor == null ? time : '',
+      location: anchor == null ? location : '',
+      createdAt: DateTime(2026, 1, 1),
+      anchorHabitId: anchor,
+      archived: archived,
+    );
+
+    Widget editApp(Habit habit) => MediaQuery(
+      data: const MediaQueryData(alwaysUse24HourFormat: true),
+      child: MaterialApp(home: HabitFormScreen(habit: habit)),
+    );
+
+    /// Hosts a button that pushes the edit form, so a test can assert it pops.
+    Widget hostApp(Habit habit) => MediaQuery(
+      data: const MediaQueryData(alwaysUse24HourFormat: true),
+      child: MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: FilledButton(
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => HabitFormScreen(habit: habit),
+                ),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    testWidgets('create mode is titled "New habit"', (tester) async {
+      await tester.runAsync(() async {
+        await tester.pumpWidget(app());
+        await settle(tester);
+        expect(find.text('New habit'), findsOneWidget);
+        expect(find.text('Edit habit'), findsNothing);
+      });
+    });
+
+    testWidgets('prefills behavior/time/location, titled "Edit habit"', (
+      tester,
+    ) async {
+      await tester.runAsync(() async {
+        final habit = h('h1', 'meditate', time: '07:15', location: 'garden');
+        await HabitStorageService.instance.addHabit(habit);
+        await tester.pumpWidget(editApp(habit));
+        await settle(tester);
+
+        expect(find.text('Edit habit'), findsOneWidget);
+        expect(find.text('New habit'), findsNothing);
+        expect(find.widgetWithText(FilledButton, 'Save habit'), findsOneWidget);
+        expect(find.widgetWithText(TextField, 'meditate'), findsOneWidget);
+        expect(find.widgetWithText(TextField, 'garden'), findsOneWidget);
+        expect(find.text('At 07:15'), findsOneWidget);
+        expect(find.text('I will meditate at 07:15 in garden'), findsOneWidget);
+      });
+    });
+
+    testWidgets('prefills an anchored habit with its live anchor', (
+      tester,
+    ) async {
+      await tester.runAsync(() async {
+        final anchor = h('a1', 'wake up');
+        final habit = h('h1', 'stretch', anchor: 'a1');
+        await HabitStorageService.instance.addHabit(anchor);
+        await HabitStorageService.instance.addHabit(habit);
+        await tester.pumpWidget(editApp(habit));
+        await settle(tester);
+
+        expect(find.text('After wake up, I will stretch'), findsOneWidget);
+        expect(find.widgetWithText(TextField, 'Location'), findsNothing);
+      });
+    });
+
+    testWidgets('switching the anchor to None updates the preview', (
+      tester,
+    ) async {
+      await tester.runAsync(() async {
+        final anchor = h('a1', 'wake up');
+        final habit = h('h1', 'stretch', anchor: 'a1');
+        await HabitStorageService.instance.addHabit(anchor);
+        await HabitStorageService.instance.addHabit(habit);
+        await tester.pumpWidget(editApp(habit));
+        await settle(tester);
+
+        await tester.tap(find.text('wake up'));
+        await settle(tester);
+        await tester.tap(find.text('None -- use time + location instead').last);
+        await settle(tester);
+
+        expect(find.widgetWithText(TextField, 'Location'), findsOneWidget);
+        expect(find.text('I will stretch at --:-- in …'), findsOneWidget);
+      });
+    });
+
+    testWidgets('an archived anchor is shown as None', (tester) async {
+      await tester.runAsync(() async {
+        final anchor = h('a1', 'wake up', archived: true);
+        final habit = h('h1', 'stretch', anchor: 'a1');
+        await HabitStorageService.instance.addHabit(anchor);
+        await HabitStorageService.instance.addHabit(habit);
+        await tester.pumpWidget(editApp(habit));
+        await settle(tester);
+
+        expect(
+          find.text('None -- use time + location instead'),
+          findsOneWidget,
+        );
+        expect(find.text('wake up'), findsNothing);
+        expect(find.widgetWithText(TextField, 'Location'), findsOneWidget);
+      });
+    });
+
+    testWidgets('the picker excludes the habit itself, archived habits and '
+        'habits that would close a cycle', (tester) async {
+      await tester.runAsync(() async {
+        final a = h('a', 'alpha');
+        final b = h('b', 'bravo', anchor: 'a');
+        final c = h('c', 'charlie', anchor: 'b');
+        final d = h('d', 'delta');
+        final e = h('e', 'echo', archived: true);
+        for (final x in [a, b, c, d, e]) {
+          await HabitStorageService.instance.addHabit(x);
+        }
+        await tester.pumpWidget(editApp(a));
+        await settle(tester);
+
+        await tester.tap(find.text('None -- use time + location instead'));
+        await settle(tester);
+
+        expect(find.text('delta'), findsOneWidget);
+        expect(find.text('bravo'), findsNothing);
+        expect(find.text('charlie'), findsNothing);
+        expect(find.text('echo'), findsNothing);
+        // "alpha" only as the Behavior field's text, never as a menu item.
+        expect(
+          find.descendant(
+            of: find.byType(DropdownMenuItem<String?>),
+            matching: find.text('alpha'),
+          ),
+          findsNothing,
+        );
+      });
+    });
+
+    testWidgets('saving updates the habit in place and pops', (tester) async {
+      await tester.runAsync(() async {
+        final first = h('h0', 'first');
+        final habit = h('h1', 'meditate', time: '07:00', location: 'bedroom');
+        final last = h('h2', 'last');
+        for (final x in [first, habit, last]) {
+          await HabitStorageService.instance.addHabit(x);
+        }
+        await tester.pumpWidget(hostApp(habit));
+        await settle(tester);
+        await tester.tap(find.text('open'));
+        await settle(tester);
+
+        await tester.enterText(
+          find.widgetWithText(TextField, 'meditate'),
+          'journal',
+        );
+        await settle(tester);
+        await tester.tap(find.text('At 07:00'));
+        await settle(tester);
+        await tester.tap(find.byIcon(Icons.keyboard_outlined));
+        await settle(tester);
+        final dialogFields = find.descendant(
+          of: find.byType(Dialog),
+          matching: find.byType(TextField),
+        );
+        await tester.enterText(dialogFields.at(0), '21');
+        await tester.enterText(dialogFields.at(1), '30');
+        await tester.tap(find.text('OK'));
+        await settle(tester);
+        await tester.enterText(
+          find.widgetWithText(TextField, 'bedroom'),
+          'desk',
+        );
+        await settle(tester);
+
+        await tester.tap(find.widgetWithText(FilledButton, 'Save habit'));
+        await settle(tester);
+
+        expect(find.byType(HabitFormScreen), findsNothing);
+        final habits = await HabitStorageService.instance.readHabits();
+        expect(habits.map((x) => x.id), ['h0', 'h1', 'h2']);
+        final saved = habits[1];
+        expect(saved.behavior, 'journal');
+        expect(saved.time, '21:30');
+        expect(saved.location, 'desk');
+        expect(saved.createdAt, DateTime(2026, 1, 1));
+        expect(saved.archived, isFalse);
+        expect(saved.anchorHabitId, isNull);
+      });
+    });
+  });
 }

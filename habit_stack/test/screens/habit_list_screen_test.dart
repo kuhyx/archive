@@ -162,4 +162,96 @@ void main() {
       expect(find.byType(StreakScreen), findsOneWidget);
     });
   });
+
+  // The long-press gesture timer only fires under fake async, so each
+  // longPress runs outside runAsync (as in fit_to_screen_test.dart).
+  Future<void> pumpList(WidgetTester tester) => tester.runAsync(() async {
+    await tester.pumpWidget(
+      MaterialApp(theme: buildLightTheme(), home: HabitListScreen()),
+    );
+    await settle(tester);
+  });
+
+  testWidgets('the long-press sheet shows Edit habit above Archive habit', (
+    tester,
+  ) async {
+    await tester.runAsync(() => HabitStorageService.instance.addHabit(habit()));
+    await pumpList(tester);
+
+    await tester.longPress(find.byType(HabitTile));
+    await tester.pumpAndSettle();
+
+    final edit = find.text('Edit habit');
+    final archive = find.text('Archive habit');
+    expect(edit, findsOneWidget);
+    expect(archive, findsOneWidget);
+    expect(tester.getTopLeft(edit).dy, lessThan(tester.getTopLeft(archive).dy));
+  });
+
+  testWidgets(
+    'Edit habit opens the prefilled form; saving refreshes the tile',
+    (tester) async {
+      await tester.runAsync(() async {
+        await HabitStorageService.instance.addHabit(habit(id: 'h0'));
+        await HabitStorageService.instance.addHabit(
+          Habit(
+            id: 'h1',
+            behavior: 'read',
+            time: '21:00',
+            location: 'bed',
+            createdAt: DateTime(2026, 1, 1),
+          ),
+        );
+      });
+      await pumpList(tester);
+
+      await tester.longPress(find.text('I will read at 21:00 in bed'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Edit habit'));
+      await tester.runAsync(() => settle(tester));
+
+      expect(find.byType(HabitFormScreen), findsOneWidget);
+      expect(find.text('Edit habit'), findsOneWidget);
+      await tester.enterText(find.widgetWithText(TextField, 'read'), 'write');
+      await tester.runAsync(() => settle(tester));
+      await tester.tap(find.widgetWithText(FilledButton, 'Save habit'));
+      await tester.runAsync(() => settle(tester));
+
+      expect(find.byType(HabitFormScreen), findsNothing);
+      expect(find.text('I will write at 21:00 in bed'), findsOneWidget);
+      expect(find.text('I will read at 21:00 in bed'), findsNothing);
+      final tiles = tester.widgetList<HabitTile>(find.byType(HabitTile));
+      expect(tiles.map((t) => t.sentence), [
+        'I will meditate at 07:00 in bedroom',
+        'I will write at 21:00 in bed',
+      ]);
+    },
+  );
+
+  testWidgets('Archive habit in the sheet removes the habit', (tester) async {
+    await tester.runAsync(() => HabitStorageService.instance.addHabit(habit()));
+    await pumpList(tester);
+
+    await tester.longPress(find.byType(HabitTile));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Archive habit'));
+    await tester.runAsync(() => settle(tester));
+
+    expect(find.byType(HabitTile), findsNothing);
+    expect(find.text('No habits yet -- add one below.'), findsOneWidget);
+  });
+
+  testWidgets('dismissing the sheet changes nothing', (tester) async {
+    await tester.runAsync(() => HabitStorageService.instance.addHabit(habit()));
+    await pumpList(tester);
+
+    await tester.longPress(find.byType(HabitTile));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(10, 10));
+    await tester.runAsync(() => settle(tester));
+
+    expect(find.text('Archive habit'), findsNothing);
+    expect(find.byType(HabitFormScreen), findsNothing);
+    expect(find.byType(HabitTile), findsOneWidget);
+  });
 }

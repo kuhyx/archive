@@ -119,4 +119,42 @@ void main() {
       },
     );
   });
+
+  group('copyWithEdit', () {
+    final original = Habit(
+      id: 'h1',
+      behavior: 'meditate',
+      time: '07:00',
+      location: 'bedroom',
+      createdAt: DateTime(2026, 1, 1),
+      anchorHabitId: 'a1',
+      archived: true,
+    );
+
+    test('changes the four editable fields, keeps id/createdAt/archived', () {
+      final edited = original.copyWithEdit(
+        behavior: 'stretch',
+        time: '08:00',
+        location: 'garden',
+        anchorHabitId: 'a2',
+      );
+      expect(edited.id, 'h1');
+      expect(edited.createdAt, DateTime(2026, 1, 1));
+      expect(edited.archived, isTrue);
+      expect(edited.behavior, 'stretch');
+      expect(edited.time, '08:00');
+      expect(edited.location, 'garden');
+      expect(edited.anchorHabitId, 'a2');
+    });
+
+    test('can clear the anchor to null', () {
+      final edited = original.copyWithEdit(
+        behavior: 'meditate',
+        time: '07:00',
+        location: 'bedroom',
+        anchorHabitId: null,
+      );
+      expect(edited.anchorHabitId, isNull);
+    });
+  });
 }

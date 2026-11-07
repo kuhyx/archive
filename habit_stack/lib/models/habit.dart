@@ -83,6 +83,26 @@ class Habit {
     archived: true,
   );
 
+  /// Returns a copy with the four user-editable fields replaced.
+  ///
+  /// [id], [createdAt] and [archived] are always kept: an edit must never
+  /// re-identify a habit (completions are keyed by id) or un-archive it.
+  /// Every field is required so [anchorHabitId] can be cleared to null.
+  Habit copyWithEdit({
+    required String behavior,
+    required String time,
+    required String location,
+    required String? anchorHabitId,
+  }) => Habit(
+    id: id,
+    behavior: behavior,
+    time: time,
+    location: location,
+    createdAt: createdAt,
+    anchorHabitId: anchorHabitId,
+    archived: archived,
+  );
+
   @override
   bool operator ==(Object other) =>
       other is Habit &&
