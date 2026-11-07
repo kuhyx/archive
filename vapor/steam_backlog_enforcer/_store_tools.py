@@ -53,3 +53,36 @@ def ensure_chain_in_output(chain: str) -> None:
             timeout=5,
             check=True,
         )
+
+
+def iptables(*args: str, check: bool) -> subprocess.CompletedProcess[bytes]:
+    """Run ``sudo iptables *args`` with output captured and a 5 s timeout."""
+    return subprocess.run(
+        [SUDO, IPTABLES, *args], capture_output=True, timeout=5, check=check
+    )
+
+
+def reset_chain(chain: str) -> None:
+    """Create *chain* if it does not exist, then flush it.
+
+    Raises:
+        subprocess.CalledProcessError: If the flush fails.
+    """
+    iptables("-N", chain, check=False)
+    iptables("-F", chain, check=True)
+
+
+def drop_ip(chain: str, ip: str) -> None:
+    """Append a rule to *chain* dropping traffic to *ip*.
+
+    Raises:
+        subprocess.CalledProcessError: If the rule cannot be added.
+    """
+    iptables("-A", chain, "-d", ip, "-j", "DROP", check=True)
+
+
+def delete_chain(chain: str) -> None:
+    """Unhook *chain* from OUTPUT, flush and delete it; each step may fail."""
+    iptables("-D", "OUTPUT", "-j", chain, check=False)
+    iptables("-F", chain, check=False)
+    iptables("-X", chain, check=False)

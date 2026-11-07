@@ -107,6 +107,23 @@ def fetch_hltb_confidence_cached(
     return cache
 
 
+def _log_detail_plan(n_rush: int, n_id: int) -> None:
+    """Log what a detail fetch is about to do."""
+    if n_rush and n_id:
+        logger.info(
+            "Fetching HLTB detail for %d games missing rush/leisure data"
+            " + %d games missing game ID...",
+            n_rush,
+            n_id,
+        )
+    elif n_rush:
+        logger.info(
+            "Fetching HLTB detail for %d games missing rush/leisure data...", n_rush
+        )
+    else:
+        logger.info("Backfilling HLTB game ID for %d game(s)...", n_id)
+
+
 def fetch_hltb_detail_missing(
     games: list[tuple[int, str]],
     progress_cb: ProgressCb | None = None,
@@ -153,25 +170,9 @@ def fetch_hltb_detail_missing(
     )
 
     # Remove from hours cache so fetch_hltb_times will visit the detail page.
-    prior_hours: dict[int, float] = {}
-    for app_id, _ in missing:
-        prior_hours[app_id] = cache.pop(app_id, -1.0)
+    prior_hours = {app_id: cache.pop(app_id, -1.0) for app_id, _ in missing}
 
-    n_rush = len(missing_rush)
-    n_id = len(missing_id_only)
-    if n_rush and n_id:
-        logger.info(
-            "Fetching HLTB detail for %d games missing rush/leisure data"
-            " + %d games missing game ID...",
-            n_rush,
-            n_id,
-        )
-    elif n_rush:
-        logger.info(
-            "Fetching HLTB detail for %d games missing rush/leisure data...", n_rush
-        )
-    else:
-        logger.info("Backfilling HLTB game ID for %d game(s)...", n_id)
+    _log_detail_plan(len(missing_rush), len(missing_id_only))
     report = reporting_progress_cb("Fetching HLTB details", len(missing), progress_cb)
     elapsed = fetch_hltb_times_timed(missing, cache, polls, report, extras)
 

@@ -146,6 +146,23 @@ async def _search_one(
         return result
 
 
+def _search_headers(auth: _AuthInfo) -> dict[str, str]:
+    """The headers every search request of a batch shares."""
+    headers: dict[str, str] = {
+        "content-type": "application/json",
+        "accept": "*/*",
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64; rv:136.0) Gecko/20100101 Firefox/136.0"
+        ),
+        "referer": "https://howlongtobeat.com/",
+        "x-auth-token": auth.token,
+    }
+    if auth.hp_key:
+        headers["x-hp-key"] = auth.hp_key
+        headers["x-hp-val"] = auth.hp_val
+    return headers
+
+
 async def _search_batch(
     games: list[tuple[int, str]],
     cache: dict[int, float],
@@ -173,20 +190,6 @@ async def _search_batch(
         return []
     logger.info("HLTB auth token acquired.")
 
-    # 3. Build shared headers for all search requests.
-    headers: dict[str, str] = {
-        "content-type": "application/json",
-        "accept": "*/*",
-        "User-Agent": (
-            "Mozilla/5.0 (X11; Linux x86_64; rv:136.0) Gecko/20100101 Firefox/136.0"
-        ),
-        "referer": "https://howlongtobeat.com/",
-        "x-auth-token": auth.token,
-    }
-    if auth.hp_key:
-        headers["x-hp-key"] = auth.hp_key
-        headers["x-hp-val"] = auth.hp_val
-
     # 4. Fire all searches through a single persistent session.
     sem = asyncio.Semaphore(MAX_CONCURRENT)
     connector = aiohttp.TCPConnector(
@@ -200,7 +203,7 @@ async def _search_batch(
         ctx = _SearchCtx(
             session=session,
             search_url=search_url,
-            headers=headers,
+            headers=_search_headers(auth),
             cache=cache,
             polls=polls,
             extras=extras,

@@ -169,7 +169,10 @@ disable = [
 [tool.pylint.design]
 min-public-methods = 0
 max-module-lines = 250
-max-attributes = 10
+# 15 = the widest persisted record (config.Config). Config, playtime state and
+# record, and the web models map 1:1 onto files a live daemon reads and
+# writes; splitting them would change the on-disk shape and need a migration.
+max-attributes = 15
 
 [tool.pylint.typecheck]
 generated-members = [
