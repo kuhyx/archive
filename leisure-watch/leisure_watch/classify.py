@@ -40,6 +40,7 @@ class Snapshot:
     games: dict[int, str]
     paused_by: str | None
     reports: dict[str, ExtReport]
+    night_locked: bool = False
 
 
 @dataclass(frozen=True)
@@ -117,6 +118,8 @@ _FOCUS_RULES: Final = (_godot_rule, _class_rule, _browser_rule, _title_rule)
 def _focus_reason(snap: Snapshot, settings: Settings) -> Reason | None:
     """What the focus means; unknowable focus fails closed (Q8)."""
     if not snap.display_ok:
+        if snap.night_locked:
+            return None  # night lockdown tore the GUI down: nothing to focus
         return Reason("failclosed", "failclosed:display", None, "X display unreachable")
     win = snap.window
     if win is None:

@@ -33,7 +33,9 @@ measured and shown loudly, only games stay enforced exactly as today.
 - Q7 a locker whose X grab is ACTUALLY held (gatelock) or i3lock pauses ALL
   shadow billing, games included. Leetcode study mode releases the grab → not
   paused. wsg-grabber: reviewer UI (`/wsg/` Tk window, its mpv child) counts;
-  headless `wsg-grabber scrape` never counts.
+  headless `wsg-grabber scrape` never counts. Night lockdown (GUI torn down,
+  `/var/lib/night-lockdown/state` = LOCKED) drops only `failclosed:display`;
+  games and media still count (shadow review, 2026-11-07).
 - Q8 fail closed: focused browser whose extension heartbeat is > 15 s old →
   leisure; watcher `now.json` stale (> 15 s) / missing / bad signature →
   enforcer bills shadow time unless paused.
@@ -59,6 +61,7 @@ docs.anthropic.com, github.com, githubusercontent.com, gitlab.com,
 stackoverflow.com, stackexchange.com, developer.mozilla.org, docs.python.org,
 pypi.org, pub.dev, flutter.dev, developer.android.com, docs.godotengine.org,
 archlinux.org, figma.com, docs.google.com, drive.google.com, pw.edu.pl,
+console.cloud.google.com, e-mikrofirma.mf.gov.pl, w3schools.com,
 localhost + 127.0.0.1 (any port EXCEPT wsg-grabber's dashboard port),
 100.109.64.41:5600 (kuhytrack dashboard), browser-internal pages (new tab,
 chrome://, about:, chrome-extension://, moz-extension://).
@@ -70,7 +73,8 @@ Gcr-prompter, Xdg-desktop-portal-gtk, Xfce4-notifyd, screengrab,
 SimpleScreenRecorder, todo, tutor, Daily-limits, issue-dashboard,
 steam-backlog-enforcer, book-guard, diet-guard / diet-guard-app, every locker
 window (Workout Locker, LeetCode Status, MealGate, …), Krita, Godot, Blender,
-kdenlive, code / VSCodium, Xephyr, "no window focused" (empty workspace /
+kdenlive, code / VSCodium (incl. Insiders), Xephyr, the LeetGuard and Kartka
+`--app` windows (by `--class`), chrome-headless-shell (Claude's test browser), "no window focused" (empty workspace /
 `desktop`). Browsers (Helium, LibreWolf) → domain rules instead.
 Everything else counts (steam_app_*, steam, mpv, vlc, totem, FreeTube,
 discord/vesktop, signal, beeper, qBittorrent, endless_sky, osu, `/wsg/` …).
@@ -151,6 +155,8 @@ Known limits: private windows count until kuhy grants "Allow in Incognito"
 (0644 by design) so a determined forger can sign a "free" now.json; extension
 endpoint trusts any local process sending an extension Origin; root imports
 leisure_watch from the user site-packages (existing pattern).
+Go-live: switch file written 2026-11-07, budget live from gaming day
+2026-11-09 (`leisure-watch go-live --undo` reverts).
 
 
 ## Phase 2 — built dormant now, enabled by ONE command (decided 2026-10-19)

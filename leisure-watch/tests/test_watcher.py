@@ -35,6 +35,7 @@ def _cfg(tmp_path: Path, interval: float = 0.05) -> Config:
         allowlist_file=tmp_path / "allow.toml",
         counted_config=tmp_path / "sbe.json",
         claims_dir=tmp_path / "claims",
+        night_state=tmp_path / "night",
         heartbeat_file=tmp_path / "state" / "ext.json",
         playtime_state=tmp_path / "pt.json",
         switch_path=tmp_path / "leisure_from",

@@ -35,6 +35,9 @@ class TestDomains:
             "about:blank",
             "chrome-extension://abc/popup.html",
             "moz-extension://uuid/page.html",
+            "https://console.cloud.google.com/apis/credentials",
+            "https://e-mikrofirma.mf.gov.pl/",
+            "https://www.w3schools.com/css/",
             "",
         ],
     )
@@ -53,6 +56,8 @@ class TestDomains:
             "http://100.109.64.41:8080/",
             "file:///home/kuhy/x.html",
             "https://google.com/",
+            "https://cloud.google.com/",
+            "https://anilist.co/settings/developer",
             "http://[::1",
         ],
     )
@@ -75,6 +80,9 @@ class TestApps:
             ("code", "Code"),
             ("blender", "Blender"),
             ("daily-limits", "Daily-limits"),
+            ("vscodium - insiders", "VSCodium - Insiders"),
+            ("localhost", "leetcode-guard-app"),
+            ("127.0.0.1", "kartka-webview"),
         ],
     )
     def test_classes(self, allow: Allowlist, instance: str, cls: str) -> None:
@@ -93,9 +101,12 @@ class TestApps:
     def test_unknown_app(self, allow: Allowlist) -> None:
         assert not allow.app_allowed("mpv", "mpv", "video.mkv")
         assert not allow.app_allowed("__main__", "Tk", "/wsg/ — kept 3")
+        # Loopback --app windows are freed by their --class, never by host.
+        assert not allow.app_allowed("127.0.0.1", "127.0.0.1", "wsg")
 
     def test_binary_allowed_for_media(self, allow: Allowlist) -> None:
         assert allow.binary_allowed("blender")
+        assert allow.binary_allowed("chrome-headless-shell")
         assert not allow.binary_allowed("mpv")
 
 

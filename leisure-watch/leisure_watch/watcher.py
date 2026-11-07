@@ -57,6 +57,7 @@ class Config:
     allowlist_file: Path | None = USER_ALLOWLIST
     counted_config: Path = procscan.DEFAULT_CONFIG_FILE
     claims_dir: Path | None = None
+    night_state: Path = lockstate.NIGHT_STATE
     heartbeat_file: Path = field(default_factory=heartbeats.default_file)
     playtime_state: Path = field(default_factory=phase2.default_state)
     switch_path: Path = field(default_factory=phase2.default_switch)
@@ -95,6 +96,7 @@ def gather(
         ),
         paused_by=lockstate.paused_by(cfg.claims_dir),
         reports=store.snapshot(),
+        night_locked=lockstate.night_locked(cfg.night_state),
     )
 
 

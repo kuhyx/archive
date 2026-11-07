@@ -36,6 +36,9 @@ allow = [
     "docs.google.com",
     "drive.google.com",
     "pw.edu.pl",
+    "console.cloud.google.com",
+    "e-mikrofirma.mf.gov.pl",
+    "w3schools.com",
     "100.109.64.41:5600", # kuhytrack dashboard
 ]
 
@@ -86,9 +89,16 @@ classes = [
     "blender",
     "kdenlive",
     "code",
-    "vscodium",
+    "vscodium*", # incl. "VSCodium - Insiders"
     "codium",
     "xephyr",
+    # Chromium --app windows on loopback get the host as their instance, so
+    # match their --class, never bare "localhost" (that would free any port).
+    "leetcode-guard-app",
+    "kartka-webview",
+    # Claude's headless test browser: no window; its audio would otherwise
+    # bill as media and be killed at 0 mid-test.
+    "chrome-headless-shell",
 ]
 # Window title prefixes, case-insensitive: Tk windows (lockers and guards)
 # share the generic "Tk" class, so the title is the only usable name.

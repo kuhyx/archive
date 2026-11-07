@@ -24,6 +24,9 @@ from typing import Final
 from leisure_watch import _proctree, _safeio
 
 DESKTOP_UID: Final = 1000
+# Root-owned, world-readable; night-lockdown-enter.sh writes LOCKED at its
+# 23:00 GUI teardown, night-lockdown-unlock.sh writes UNLOCKED at 05:00.
+NIGHT_STATE: Final = Path("/var/lib/night-lockdown/state")
 _CONTENDED: Final = frozenset({errno.EACCES, errno.EAGAIN})
 
 
@@ -134,3 +137,14 @@ def paused_by(claims_dir: Path | None = None) -> str | None:
     if _proctree.pids_named("i3lock"):
         return "i3lock"
     return None
+
+
+def night_locked(path: Path = NIGHT_STATE) -> bool:
+    """Whether night lockdown has the GUI torn down (state file says LOCKED)."""
+    fd = _safeio.open_regular(path)
+    if fd is None:
+        return False
+    try:
+        return (_safeio.read_fd(fd, 64) or b"").strip() == b"LOCKED"
+    finally:
+        os.close(fd)
