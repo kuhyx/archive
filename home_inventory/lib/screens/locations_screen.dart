@@ -1,13 +1,20 @@
 /// "Where is it?" — the place tree, at any depth.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:home_inventory/data/item_repository.dart';
+import 'package:home_inventory/models/item.dart';
+import 'package:home_inventory/models/item_filter.dart';
 import 'package:home_inventory/models/location_tree.dart';
+import 'package:home_inventory/screens/item_detail_screen.dart';
 import 'package:home_inventory/ui/empty_state.dart';
+import 'package:home_inventory/ui/item_grid_tile.dart';
+import 'package:home_inventory/ui/item_info_sheet.dart';
+import 'package:home_inventory/ui/location_chip_row.dart';
 import 'package:home_inventory/ui/location_picker.dart';
-import 'package:home_inventory/ui/place_row.dart';
-import 'package:home_inventory/ui/theme.dart';
+import 'package:home_inventory/ui/place_name_prompt.dart';
 
 /// Browsable map of the house, nested as deeply as the user likes.
 class LocationsScreen extends StatefulWidget {
@@ -34,35 +41,19 @@ class LocationsScreen extends StatefulWidget {
 }
 
 class _LocationsScreenState extends State<LocationsScreen> {
-  /// Which places are open. Held here rather than in each row so it survives
-  /// both list recycling and a tab switch — the shell keeps this screen alive
-  /// in an `IndexedStack`.
-  final Set<String> _expanded = <String>{};
+  String? _selectedId;
+  late final Stream<List<LocationTreeNode>> _tree = widget.repository
+      .watchLocationTree();
+  late final Stream<List<Item>> _items = widget.repository.watchItems(
+    sort: ItemSort.nameAsc,
+  );
 
   DateTime _now() => (widget.now ?? DateTime.now)();
 
-  /// Flattens the tree to just the rows that are actually visible.
-  ///
-  /// The reason this screen does not nest `ExpansionTile`s: nesting builds a
-  /// widget per node at every depth even while collapsed, so a deep tree pays
-  /// for branches nobody can see. Walking to a flat list means the row count
-  /// is what is on screen, and `ListView.builder` can do its job.
-  List<LocationTreeNode> _visibleRows(List<LocationTreeNode> roots) {
-    final rows = <LocationTreeNode>[];
-    void walk(List<LocationTreeNode> nodes) {
-      for (final node in nodes) {
-        rows.add(node);
-        if (_expanded.contains(node.id)) walk(node.children);
-      }
-    }
-
-    walk(roots);
-    return rows;
-  }
-
   Future<void> _addPlace({String? parentId}) async {
-    final name = await _promptForName(
+    final name = await promptForPlaceName(
       context,
+      repository: widget.repository,
       title: parentId == null ? 'New room' : 'New place inside',
       parentId: parentId,
     );
@@ -73,12 +64,13 @@ class _LocationsScreenState extends State<LocationsScreen> {
       now: _now(),
     );
     // Opening the parent is the only way the user sees what they just made.
-    if (parentId != null) setState(() => _expanded.add(parentId));
+    if (parentId != null) setState(() => _selectedId = parentId);
   }
 
   Future<void> _rename(LocationTreeNode node) async {
-    final name = await _promptForName(
+    final name = await promptForPlaceName(
       context,
+      repository: widget.repository,
       title: 'Rename',
       parentId: node.location.parentId,
       initial: node.name,
@@ -140,17 +132,92 @@ class _LocationsScreenState extends State<LocationsScreen> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Locations')),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _addPlace,
-        tooltip: 'Add a room',
-        child: const Icon(Icons.add),
+  Future<void> _open(Item item) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => ItemDetailScreen(
+        repository: widget.repository,
+        itemId: item.id,
+        now: widget.now,
       ),
-      body: StreamBuilder<List<LocationTreeNode>>(
-        stream: widget.repository.watchLocationTree(),
+    ),
+  );
+
+  Future<void> _actions(LocationTreeNode node) =>
+      showPlaceActions(context, node, [
+        (
+          Icons.arrow_forward,
+          'Show everything here',
+          () => widget.onSelect(node.id),
+        ),
+        (
+          Icons.add,
+          'Add a place inside',
+          () => unawaited(_addPlace(parentId: node.id)),
+        ),
+        (Icons.edit_outlined, 'Rename', () => unawaited(_rename(node))),
+        (Icons.drive_file_move_outline, 'Move', () => unawaited(_move(node))),
+        (Icons.delete_outline, 'Delete', () => unawaited(_delete(node))),
+      ]);
+
+  Widget _body(List<LocationTreeNode> roots, List<Item> items) {
+    final index = <String, LocationTreeNode>{};
+    void walk(List<LocationTreeNode> nodes) {
+      for (final node in nodes) {
+        index[node.id] = node;
+        walk(node.children);
+      }
+    }
+
+    walk(roots);
+    final current = index[_selectedId];
+    final parentId = current?.location.parentId;
+    return Column(
+      children: [
+        LocationChipRow(
+          current: current,
+          parent: parentId == null ? null : index[parentId],
+          children: current?.children ?? roots,
+          onSelect: (id) => setState(() => _selectedId = id),
+          onActions: (node) => unawaited(_actions(node)),
+        ),
+        Expanded(
+          child: buildItemGrid(
+            context,
+            [
+              for (final item in items)
+                if (current == null
+                    ? !index.containsKey(item.locationId)
+                    : item.locationId == current.id)
+                  item,
+            ],
+            bottomGap: kFabGap,
+            onOpen: _open,
+            onInfo: (item) => showItemInfoSheet(
+              context,
+              repository: widget.repository,
+              item: item,
+              now: widget.now,
+              onOpen: () => _open(item),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Locations')),
+    floatingActionButton: FloatingActionButton(
+      onPressed: _addPlace,
+      tooltip: 'Add a room',
+      child: const Icon(Icons.add),
+    ),
+    // Both builders stay mounted: each stream allows one listener only.
+    body: StreamBuilder<List<Item>>(
+      stream: _items,
+      builder: (context, items) => StreamBuilder<List<LocationTreeNode>>(
+        stream: _tree,
         builder: (context, snapshot) {
           final roots = snapshot.data ?? const <LocationTreeNode>[];
           if (roots.isEmpty) {
@@ -160,83 +227,9 @@ class _LocationsScreenState extends State<LocationsScreen> {
               message: 'Tap + to add a room. It can stay empty.',
             );
           }
-          final rows = _visibleRows(roots);
-          return ListView.builder(
-            // Room for the FAB, so the last row is never stuck under it.
-            padding: const EdgeInsets.only(bottom: AppSpacing.xxl * 2),
-            itemCount: rows.length,
-            itemBuilder: (context, index) {
-              final node = rows[index];
-              return PlaceRow(
-                node: node,
-                expanded: _expanded.contains(node.id),
-                onToggle: () => setState(() {
-                  if (!_expanded.remove(node.id)) _expanded.add(node.id);
-                }),
-                onShow: () => widget.onSelect(node.id),
-                onAddChild: () => _addPlace(parentId: node.id),
-                onRename: () => _rename(node),
-                onMove: () => _move(node),
-                onDelete: () => _delete(node),
-              );
-            },
-          );
+          return _body(roots, items.data ?? const <Item>[]);
         },
       ),
-    );
-  }
-
-  Future<String?> _promptForName(
-    BuildContext context, {
-    required String title,
-    required String? parentId,
-    String? initial,
-    String? ignoringId,
-  }) {
-    final controller = TextEditingController(text: initial ?? '');
-    final formKey = GlobalKey<FormState>();
-    return showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: Form(
-          key: formKey,
-          child: TextFormField(
-            controller: controller,
-            autofocus: true,
-            decoration: const InputDecoration(labelText: 'Name'),
-            validator: (value) {
-              final name = (value ?? '').trim();
-              if (name.isEmpty) return 'Give it a name';
-              // Sibling names must stay unique: ids are derived from
-              // (parent, folded name), so two "Shelf" rows under one cupboard
-              // would collapse onto a single record.
-              if (widget.repository.hasChildNamed(
-                parentId,
-                name,
-                ignoringId: ignoringId,
-              )) {
-                return 'There is already a "$name" here';
-              }
-              return null;
-            },
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () {
-              if (formKey.currentState?.validate() ?? false) {
-                Navigator.of(context).pop(controller.text.trim());
-              }
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-  }
+    ),
+  );
 }

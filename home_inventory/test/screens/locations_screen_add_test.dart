@@ -53,7 +53,7 @@ void main() {
       await repo.createLocation(name: 'Office', now: now);
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Add a place inside'));
       await tester.pumpAndSettle();
@@ -61,7 +61,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Save'));
       await tester.pumpAndSettle();
 
-      // Already expanded, or the user cannot see what they just made.
+      // Opened, or the user cannot see what they just made.
       expect(find.text('Szuflada'), findsOneWidget);
     });
 
@@ -109,7 +109,7 @@ void main() {
       final office = await repo.createLocation(name: 'Office', now: now);
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Rename'));
       await tester.pumpAndSettle();
@@ -126,7 +126,7 @@ void main() {
       await repo.createLocation(name: 'Office', now: now);
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Rename'));
       await tester.pumpAndSettle();

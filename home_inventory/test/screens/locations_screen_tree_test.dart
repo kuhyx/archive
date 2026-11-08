@@ -50,9 +50,9 @@ void main() {
     await pumpLocations(tester);
 
     expect(find.text('Office'), findsOneWidget);
-    expect(find.text('2 items'), findsOneWidget);
+    expect(find.text('2'), findsOneWidget);
     expect(find.text('Kitchen'), findsOneWidget);
-    expect(find.text('1 item'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
   });
   testWidgets('a place with no items still shows', (tester) async {
     await repo.createLocation(name: 'Garaż', now: now);
@@ -60,7 +60,7 @@ void main() {
     await pumpLocations(tester);
 
     expect(find.text('Garaż'), findsOneWidget);
-    expect(find.text('0 items'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
   });
   testWidgets('children stay hidden until the parent is expanded', (
     tester,
@@ -76,17 +76,31 @@ void main() {
 
     expect(find.text('Drawer 2'), findsOneWidget);
   });
-  testWidgets('collapsing hides them again', (tester) async {
+  testWidgets('up goes back a level, then to the top', (tester) async {
     final office = await repo.createLocation(name: 'Office', now: now);
-    await repo.createLocation(name: 'Drawer 2', parentId: office.id, now: now);
+    final drawer = await repo.createLocation(
+      name: 'Drawer 2',
+      parentId: office.id,
+      now: now,
+    );
+    await repo.createLocation(name: 'Tray', parentId: drawer.id, now: now);
     await pumpLocations(tester);
 
     await tester.tap(find.text('Office'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Office'));
+    await tester.tap(find.text('Drawer 2'));
     await tester.pumpAndSettle();
+    expect(find.text('Tray'), findsOneWidget);
 
+    await tester.tap(find.byKey(const ValueKey<String>('place-up')));
+    await tester.pumpAndSettle();
+    expect(find.text('Tray'), findsNothing);
+    expect(find.text('Drawer 2'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey<String>('place-up')));
+    await tester.pumpAndSettle();
     expect(find.text('Drawer 2'), findsNothing);
+    expect(find.byKey(const ValueKey<String>('place-up')), findsNothing);
   });
   testWidgets('nests as deep as the user likes', (tester) async {
     final l1 = await repo.createLocation(name: 'korytarz', now: now);
@@ -114,22 +128,102 @@ void main() {
 
     expect(find.text('sekcja przy drzwiach'), findsOneWidget);
   });
-  testWidgets('the arrow selects the place', (tester) async {
+  testWidgets('show everything here selects the place', (tester) async {
     final office = await repo.createLocation(name: 'Office', now: now);
     await pumpLocations(tester);
 
-    await tester.tap(find.byIcon(Icons.arrow_forward));
-    await tester.pump();
+    await tester.longPress(find.text('Office'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show everything here'));
+    await tester.pumpAndSettle();
 
     expect(selections, [office.id]);
   });
-  testWidgets('tapping a childless row selects it', (tester) async {
-    final office = await repo.createLocation(name: 'Office', now: now);
+  testWidgets('tapping the open place offers its actions', (tester) async {
+    await repo.createLocation(name: 'Office', now: now);
     await pumpLocations(tester);
 
     await tester.tap(find.text('Office'));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey<String>('place-open')));
+    await tester.pumpAndSettle();
+    expect(find.text('Show everything here'), findsOneWidget);
 
-    expect(selections, [office.id]);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    await tester.longPress(find.byKey(const ValueKey<String>('place-open')));
+    await tester.pumpAndSettle();
+    expect(find.text('Show everything here'), findsOneWidget);
+  });
+  testWidgets('the grid shows what is filed directly in the open place', (
+    tester,
+  ) async {
+    final office = await repo.createLocation(name: 'Office', now: now);
+    final drawer = await repo.createLocation(
+      name: 'Drawer',
+      parentId: office.id,
+      now: now,
+    );
+    await repo.upsert(
+      itemFixture(id: 'a', name: 'Stapler', locationId: office.id),
+    );
+    await repo.upsert(
+      itemFixture(id: 'b', name: 'Cable', locationId: drawer.id),
+    );
+    await repo.upsert(itemFixture(id: 'c', name: 'Flour'));
+    await pumpLocations(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Flour'), findsOneWidget);
+    expect(find.text('Stapler'), findsNothing);
+
+    await tester.tap(find.text('Office'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Stapler'), findsOneWidget);
+    expect(find.text('Cable'), findsNothing);
+    expect(find.text('Flour'), findsNothing);
+  });
+  testWidgets('a tile opens the item; a long-press shows where it is', (
+    tester,
+  ) async {
+    final office = await repo.createLocation(name: 'Office', now: now);
+    await repo.upsert(
+      itemFixture(id: 'a', name: 'Stapler', locationId: office.id),
+    );
+    await pumpLocations(tester);
+    await tester.tap(find.text('Office'));
+    await tester.pumpAndSettle();
+
+    await tester.longPress(find.text('Stapler'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Office'), findsWidgets);
+    await tester.tap(find.byKey(const ValueKey<String>('item-info-open')));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stapler'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
+  });
+
+  testWidgets('the grid comes back after the last room goes and returns', (
+    tester,
+  ) async {
+    final office = await repo.createLocation(name: 'Office', now: now);
+    await repo.upsert(itemFixture(id: 'c', name: 'Flour'));
+    await pumpLocations(tester);
+    await tester.pumpAndSettle();
+
+    await repo.deleteLocation(office.id);
+    await tester.pumpAndSettle();
+    expect(find.text('No locations yet'), findsOneWidget);
+    await repo.createLocation(name: 'Shed', now: now);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Flour'), findsOneWidget);
   });
 }

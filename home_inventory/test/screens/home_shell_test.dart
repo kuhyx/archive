@@ -75,12 +75,11 @@ void main() {
 
     await tester.tap(find.text('Locations'));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.widgetWithIcon(IconButton, Icons.arrow_forward).first,
-    );
+    await tester.longPress(find.text('Kitchen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show everything here'));
     await tester.pumpAndSettle();
 
-    // Siblings order by name, so Kitchen leads.
     expect(find.text('Flour'), findsOneWidget);
     expect(find.text('Cable'), findsNothing);
   });
@@ -134,9 +133,9 @@ void main() {
 
     await tester.tap(find.text('Locations'));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.widgetWithIcon(IconButton, Icons.arrow_forward).first,
-    );
+    await tester.longPress(find.text('Office'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show everything here'));
     await tester.pumpAndSettle();
 
     expect(find.text('Stapler'), findsOneWidget);

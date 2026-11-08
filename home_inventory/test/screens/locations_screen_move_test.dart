@@ -41,7 +41,7 @@ void main() {
       final shed = await repo.createLocation(name: 'Shed', now: now);
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert).first);
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Move'));
       await tester.pumpAndSettle();
@@ -62,7 +62,7 @@ void main() {
 
       await tester.tap(find.text('Office'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.more_vert).last);
+      await tester.longPress(find.text('Drawer'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Move'));
       await tester.pumpAndSettle();
@@ -83,12 +83,7 @@ void main() {
 
       // Open the picker for Drawer while both are still top-level, so nothing
       // is greyed out yet.
-      await tester.tap(
-        find.descendant(
-          of: find.widgetWithText(ListTile, 'Drawer'),
-          matching: find.byIcon(Icons.more_vert),
-        ),
-      );
+      await tester.longPress(find.text('Drawer'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Move'));
       await tester.pumpAndSettle();
@@ -110,7 +105,7 @@ void main() {
       await repo.createLocation(name: 'Shed', now: now);
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert).first);
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Move'));
       await tester.pumpAndSettle();
@@ -126,7 +121,7 @@ void main() {
       final office = await repo.createLocation(name: 'Office', now: now);
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();
@@ -141,13 +136,11 @@ void main() {
       await repo.upsert(itemFixture(id: 'a', locationId: office.id));
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();
 
-      // The row subtitle says '1 item' too, so match the sentence that
-      // only the dialog has.
       expect(find.textContaining('will show as unfiled'), findsOneWidget);
     });
 
@@ -155,7 +148,7 @@ void main() {
       final office = await repo.createLocation(name: 'Office', now: now);
       await pumpLocations(tester);
 
-      await tester.tap(find.byIcon(Icons.more_vert));
+      await tester.longPress(find.text('Office'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Delete'));
       await tester.pumpAndSettle();

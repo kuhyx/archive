@@ -139,6 +139,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.8.0"
+  design_system:
+    dependency: "direct main"
+    description:
+      path: design_system
+      ref: "design_system-v0.3.1"
+      resolved-ref: "8dfc4fb55ff5f5091e34e118f3134138cc83b8a3"
+      url: "https://github.com/kuhyx/utils"
+    source: git
+    version: "0.3.1"
   fake_async:
     dependency: "direct dev"
     description:

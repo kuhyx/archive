@@ -10,7 +10,7 @@ publish_to: 'none'
 # CI-built APK already on the phone or `adb install -r` refuses it as a
 # downgrade. Left at +1 it always loses, which makes local install-over
 # impossible rather than merely awkward. Raise it, never lower it.
-version: 0.1.0+61
+version: 0.1.0+62
 
 environment:
   sdk: ^3.12.2
@@ -33,6 +33,14 @@ dependencies:
       url: https://github.com/kuhyx/utils
       ref: data_transfer_flutter-v0.2.1
       path: data_transfer_flutter
+
+  # FitGrid: the paged no-scroll grid every main tab lays its tiles out in.
+  design_system:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: design_system-v0.3.1
+      path: design_system
+
   flutter:
     sdk: flutter
   flutter_secure_storage: 11.2.0

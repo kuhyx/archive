@@ -11,8 +11,10 @@ import 'package:home_inventory/screens/item_detail_screen.dart';
 import 'package:home_inventory/screens/quick_add_sheet.dart';
 import 'package:home_inventory/screens/settings_screen.dart';
 import 'package:home_inventory/ui/empty_state.dart';
-import 'package:home_inventory/ui/item_tile.dart';
+import 'package:home_inventory/ui/item_grid_tile.dart';
+import 'package:home_inventory/ui/item_info_sheet.dart';
 import 'package:home_inventory/ui/items_header.dart';
+import 'package:home_inventory/ui/quick_facets.dart';
 import 'package:home_inventory/ui/scan_restock.dart';
 import 'package:home_inventory/ui/summary_strip.dart';
 
@@ -189,6 +191,13 @@ class _ItemsScreenState extends State<ItemsScreen> {
               onOpenSettings: _openSettings,
             ),
             SummaryStrip(repository: widget.repository),
+            QuickFacets(
+              filter: _filter,
+              onChanged: (filter) {
+                _filter = filter;
+                _requery();
+              },
+            ),
             Expanded(
               child: StreamBuilder<List<Item>>(
                 stream: _stream,
@@ -205,14 +214,17 @@ class _ItemsScreenState extends State<ItemsScreen> {
                           : 'Try a different search.',
                     );
                   }
-                  return ListView.builder(
-                    itemCount: items.length,
-                    itemBuilder: (context, index) => ItemTile(
-                      item: items[index],
-                      locationLabel: widget.repository.locationLabelFor(
-                        items[index],
-                      ),
-                      onTap: () => _open(items[index]),
+                  return buildItemGrid(
+                    context,
+                    items,
+                    onOpen: _open,
+                    bottomGap: kFabGap,
+                    onInfo: (item) => showItemInfoSheet(
+                      context,
+                      repository: widget.repository,
+                      item: item,
+                      now: widget.now,
+                      onOpen: () => _open(item),
                     ),
                   );
                 },
