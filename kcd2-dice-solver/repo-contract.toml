@@ -8,5 +8,5 @@
 
 [agent_ready]
 dist = "dist.check"
-build = "pnpm exec tsc -b && pnpm exec vite build --outDir dist.check --emptyOutDir"
+build = "pnpm exec astro build --outDir dist.check"
 install = "pnpm install --frozen-lockfile"

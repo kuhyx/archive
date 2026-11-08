@@ -12,3 +12,11 @@ allowBuilds:
 # existing node_modules; pnpm 12 removed the setting (and rejects it as
 # unrecognized) -- an install over an existing node_modules with stdin closed
 # was verified to complete on the 12.4.2 bump.
+
+# @napi-rs/wasm-runtime (via @astrojs/check's language server) lists its
+# @emnapi/runtime peer as `^1.7.1 || 2.0.0-beta.2`, and pnpm auto-installs the
+# highest match: the beta. That beta lacks the bridge API @emnapi/core 1.x
+# calls, so `astro check` (and `pnpm lint`) crash with
+# "this.bridge.setLastError is not a function". Hold the peer on latest stable.
+overrides:
+  '@emnapi/runtime': 1.11.3

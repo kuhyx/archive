@@ -3,8 +3,7 @@
     "target": "ES2023",
     "module": "esnext",
     "lib": ["ES2023", "DOM", "DOM.Iterable", "WebWorker"],
-    "jsx": "react-jsx",
-    "types": ["vite/client", "vitest/globals"],
+    "types": ["vitest/globals"],
     "skipLibCheck": true,
 
     /* Bundler mode */
@@ -27,5 +26,6 @@
        Those are untestable, and this project holds a 100% branch-coverage bar —
        the flag would buy nothing but coverage pragmas. */
   },
-  "include": ["src", "vite.config.ts"]
+  "include": [".astro/types.d.ts", "src", "vitest.config.ts"],
+  "exclude": ["dist", "dist.check", "dist.staging", "coverage"]
 }

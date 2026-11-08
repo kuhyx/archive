@@ -6,12 +6,17 @@
  * real links, JSON-LD, and the discovery `<link>`s in the head.
  */
 
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
+import Article from "../components/Article.astro";
+import NotFound from "../pages/404.astro";
+import HowItWorks from "../pages/how-it-works.astro";
+import Index from "../pages/index.astro";
 import { BADGES } from "../data/badges.ts";
 import { DICE } from "../data/dice.ts";
 import { HOME_PAGE, HOW_IT_WORKS_PAGE, NOT_FOUND_PAGE, PAGES, markdownPath } from "./pages.ts";
 import type { SitePage } from "./pages.ts";
-import { escapeHtml, headTags, jsonLd, renderArticle, renderDocument } from "./renderHtml.ts";
+import { jsonLd, jsonLdScript } from "./head.ts";
 import { renderMarkdown } from "./renderMarkdown.ts";
 import { CATALOG_PATH, LLMS_PATH, ORIGIN } from "./siteConfig.ts";
 
@@ -38,13 +43,16 @@ function visibleText(doc: Document): string {
   return doc.body.textContent.replace(/\s+/g, " ").trim();
 }
 
-describe("escapeHtml", () => {
-  it("escapes every character that could open markup or an attribute", () => {
-    expect(escapeHtml(`<a href="x">Tom & 'Jerry'</a>`)).toBe(
-      "&lt;a href=&quot;x&quot;&gt;Tom &amp; &#39;Jerry&#39;&lt;/a&gt;",
-    );
-  });
-});
+const container = await AstroContainer.create();
+const DOCUMENTS = new Map<SitePage, string>([
+  [HOME_PAGE, await container.renderToString(Index)],
+  [HOW_IT_WORKS_PAGE, await container.renderToString(HowItWorks)],
+  [NOT_FOUND_PAGE, await container.renderToString(NotFound)],
+]);
+
+function renderDocument(page: SitePage): string {
+  return DOCUMENTS.get(page) ?? "";
+}
 
 describe.each(PAGES.map((page) => [page.path, page] as const))("page %s", (_path, page) => {
   const doc = parse(renderDocument(page));
@@ -140,15 +148,15 @@ describe("renderers", () => {
     sections: [{ heading: "a|b", blocks: [{ kind: "table", head: ["x|y"], rows: [["<b>"]] }] }],
   };
 
-  it("never lets content break out of its element", () => {
-    const html = renderArticle(hostile);
+  it("never lets content break out of its element", async () => {
+    const html = await container.renderToString(Article, { props: { page: hostile } });
     expect(html).not.toContain("<script>alert");
     expect(html).toContain("&lt;b&gt;");
   });
 
   it("keeps </script> out of the JSON-LD block", () => {
-    expect(headTags(hostile)).not.toMatch(/<\/script>alert/);
-    expect(headTags(hostile)).toContain("\\u003c/script>alert(2)");
+    expect(jsonLdScript(hostile)).not.toMatch(/<\/script>alert/);
+    expect(jsonLdScript(hostile)).toContain("\\u003c/script>alert(2)");
   });
 
   it("escapes pipes inside markdown table cells", () => {

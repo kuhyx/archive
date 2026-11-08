@@ -168,9 +168,11 @@ export {
   browserClipboard,
   browserSaveFile,
   browserUrlHash,
+  canonicalInventory,
   decodeInventoryHash,
   encodeInventoryHash,
   fromBase64Url,
+  sameInventory,
   serialiseInventory,
   toBase64Url,
 } from "./inventoryHash.ts";

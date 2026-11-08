@@ -51,6 +51,18 @@ export function fromBase64Url(encoded: string): string {
  * @param inventory - The inventory to share.
  * @returns A fragment beginning with `#`.
  */
+export function canonicalInventory(inventory: SavedInventory): SavedInventory {
+  const ids = Object.keys(inventory.diceCounts).sort();
+  return {
+    diceCounts: Object.fromEntries(ids.map((id) => [id, inventory.diceCounts[id]])),
+    badgeIds: [...inventory.badgeIds].sort(),
+  };
+}
+
+export function sameInventory(a: SavedInventory, b: SavedInventory): boolean {
+  return JSON.stringify(canonicalInventory(a)) === JSON.stringify(canonicalInventory(b));
+}
+
 export function encodeInventoryHash(inventory: SavedInventory): string {
   return `#${HASH_KEY}=${toBase64Url(JSON.stringify(inventory))}`;
 }
@@ -110,6 +122,7 @@ export const browserSaveFile: SaveFilePort = (filename: string, text: string): v
 /** Reading, clearing, and building on the page's URL. */
 export interface UrlHashPort {
   read: () => string;
+  write: (hash: string) => void;
   clear: () => void;
   base: () => string;
 }
@@ -123,6 +136,9 @@ export interface UrlHashPort {
  */
 export const browserUrlHash: UrlHashPort = {
   read: (): string => window.location.hash,
+  write: (hash: string): void => {
+    window.history.replaceState(null, "", window.location.pathname + window.location.search + hash);
+  },
   clear: (): void => {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
   },

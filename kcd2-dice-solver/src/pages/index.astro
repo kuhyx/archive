@@ -1,0 +1,89 @@
+---
+import Article from "../components/Article.astro";
+import InventoryDialog from "../components/InventoryDialog.astro";
+import ResultPanel from "../components/ResultPanel.astro";
+import Layout from "../layouts/Layout.astro";
+import { HOME_PAGE, HOW_IT_WORKS_PAGE } from "../site/pages.ts";
+import { SITE_NAME } from "../site/siteConfig.ts";
+---
+<Layout page={HOME_PAGE}>
+  <dice-solver>
+    <Article page={HOME_PAGE} />
+    <template data-app>
+      <div class="app">
+        <div class="columns">
+          <section class="inventory">
+            <dice-list></dice-list>
+          </section>
+          <div class="side">
+            <section class="controls">
+              <header>
+                <h1>{SITE_NAME}</h1>
+                <p class="subtitle">
+                  Pick what you own; get the best six dice and a badge for each tier.
+                </p>
+              </header>
+              <div class="toolbar">
+                <input
+                  class="search"
+                  type="search"
+                  placeholder="Search dice and badges…"
+                  aria-label="Search dice and badges"
+                  data-search
+                />
+                <span class="count" data-count>0 dice</span>
+                <button type="button" class="clear" disabled data-clear>Clear</button>
+              </div>
+              <p class="notice" role="status" hidden data-arrival>
+                <span data-arrival-text></span>
+                <button type="button" class="clear" data-keep>Keep</button>
+                <button type="button" class="clear" data-discard>Discard</button>
+              </p>
+              <p class="notice bad" role="status" hidden data-dropped></p>
+            </section>
+            <section class="results">
+              <ResultPanel />
+              <details class="badges">
+                <summary>Badges</summary>
+                <badge-picker></badge-picker>
+              </details>
+              <InventoryDialog />
+              <footer class="caveats">
+                <h3>What these numbers are</h3>
+                <ul>
+                  <li>
+                    Expected score and bust chance are <strong>exact</strong>, computed over
+                    every possible outcome of the six dice — not sampled.
+                  </li>
+                  <li>
+                    Points per turn is a <strong>simulation</strong> of a push-your-luck turn
+                    that banks at 300 points. Change how you play and it changes.
+                  </li>
+                  <li>
+                    Badge values are <strong>estimates</strong> for ranking badges against each
+                    other, not a prediction of a scoreline.
+                  </li>
+                  <li>
+                    Balatro’s die has <strong>one</strong> joker face, not six, and the game
+                    publishes <strong>no face probabilities</strong> for it. It is modelled as a
+                    fair die whose 1 is replaced by the joker — the same shape as the Devil’s
+                    head, but its joker also counts as a 1 when held alone.
+                  </li>
+                  <li>
+                    The three “Advantage” formations and the Headstart leads have
+                    <strong>no published point values</strong>; the figures used are marked
+                    UNVERIFIED in the source.
+                  </li>
+                </ul>
+                <p><a href={HOW_IT_WORKS_PAGE.path}>{HOW_IT_WORKS_PAGE.navLabel}</a></p>
+              </footer>
+            </section>
+          </div>
+        </div>
+      </div>
+    </template>
+  </dice-solver>
+  <script>
+    import "../client/main.ts";
+  </script>
+</Layout>

@@ -1,29 +1,27 @@
 import js from '@eslint/js';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
+import astro from 'eslint-plugin-astro';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage'] },
+  { ignores: ['dist', 'dist.check', 'dist.staging', 'coverage', '.astro'] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
+  ...astro.configs.recommended,
   {
-    plugins: {
-      'react-hooks': reactHooksPlugin,
-    },
+    files: ['**/*.ts'],
     languageOptions: {
       parserOptions: {
-        project: './tsconfig.json',
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
     rules: {
-      ...reactHooksPlugin.configs.recommended.rules,
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     },
   },
   {
-    files: ['*.js', '*.mjs', '*.cjs'],
+    files: ['**/*.js', '**/*.mjs', '**/*.cjs', '**/*.astro'],
     ...tseslint.configs.disableTypeChecked,
   },
 );

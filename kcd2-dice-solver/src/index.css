@@ -772,3 +772,25 @@ summary {
 .caveats strong {
   color: var(--text);
 }
+
+/* --- framework-free shell --------------------------------------------- */
+
+[hidden] {
+  display: none !important;
+}
+
+dialog.io {
+  width: min(36rem, calc(100vw - 2rem));
+  color: var(--text);
+}
+
+dialog.io::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.io > h2 {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

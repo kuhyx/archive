@@ -15,10 +15,12 @@ import {
   browserClipboard,
   browserSaveFile,
   browserUrlHash,
+  canonicalInventory,
   decodeInventoryHash,
   encodeInventoryHash,
   fromBase64Url,
   parseInventoryJson,
+  sameInventory,
   serialiseInventory,
   toBase64Url,
 } from "./inventoryIo.ts";
@@ -156,5 +158,25 @@ describe("browser ports", () => {
     window.location.hash = "#i=abc";
     expect(browserUrlHash.base()).toBe(window.location.origin + window.location.pathname);
     expect(browserUrlHash.base()).not.toContain("#");
+  });
+
+  it("browserUrlHash writes a fragment without reloading", () => {
+    browserUrlHash.write("#i=xyz");
+    expect(window.location.hash).toBe("#i=xyz");
+  });
+});
+
+describe("inventory identity", () => {
+  const a: SavedInventory = { diceCounts: { weighted: 2, ordinary: 1 }, badgeIds: ["b", "a"] };
+  const b: SavedInventory = { diceCounts: { ordinary: 1, weighted: 2 }, badgeIds: ["a", "b"] };
+
+  it("orders dice and badges so equal inventories encode equally", () => {
+    expect(encodeInventoryHash(canonicalInventory(a))).toBe(encodeInventoryHash(canonicalInventory(b)));
+    expect(Object.keys(canonicalInventory(a).diceCounts)).toEqual(["ordinary", "weighted"]);
+  });
+
+  it("compares inventories regardless of insertion order", () => {
+    expect(sameInventory(a, b)).toBe(true);
+    expect(sameInventory(a, { ...b, badgeIds: ["a"] })).toBe(false);
   });
 });

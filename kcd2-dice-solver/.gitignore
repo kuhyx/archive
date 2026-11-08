@@ -5,3 +5,4 @@ dist.staging
 coverage
 *.tsbuildinfo
 dist.check
+.astro

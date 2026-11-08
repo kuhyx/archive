@@ -13,7 +13,7 @@ pnpm install
 pnpm dev        # http://localhost:5174 — for working on it
 pnpm test       # full suite
 pnpm coverage   # 100% statements / branches / functions / lines
-pnpm lint       # tsc --noEmit + eslint (strictTypeChecked)
+pnpm lint       # astro sync + tsc --noEmit + eslint (strictTypeChecked) + astro check
 pnpm build
 ```
 
@@ -90,7 +90,7 @@ are load-bearing rather than incidental:
 - `deploy_build.sh` builds into `dist.staging/` and `rsync --delete`s into
   `dist/`. The container bind-mounts `dist/`, and a bind mount follows the
   **inode** — replacing the directory would detach the mount silently, and a
-  plain `vite build` would empty it mid-request. The script asserts the inode is
+  plain `astro build` would empty it mid-request. The script asserts the inode is
   unchanged.
 - The build unit sets `MemorySwapMax=0`. This box has zram (swap held in RAM),
   where a memory-capped cgroup without it thrashes instead of dying cleanly.

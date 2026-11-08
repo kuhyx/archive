@@ -6,12 +6,12 @@
 # post-commit auto-rebuild, so the live site can never be produced two
 # different ways.
 #
-# Why it does not just run `vite build`:
+# Why it does not just run `astro build`:
 #
 #   The serving container bind-mounts dist/ at /srv. A bind mount follows the
 #   INODE, so anything that replaces the directory (rm -rf dist && mv new dist)
 #   silently detaches the mount until the container is restarted — the site then
-#   serves the old files forever with no error anywhere. And a plain `vite build`
+#   serves the old files forever with no error anywhere. And a plain `astro build`
 #   empties dist/ before writing, so the site 404s for the length of the build.
 #
 #   Building into dist.staging/ and rsyncing into dist/ avoids both, but only
@@ -95,7 +95,7 @@ assert_mount_live() {
 main() {
 	# Both entry points run this same script — setup_kcd2_dice_solver.sh calls it
 	# directly, and the post-commit hook starts a unit that runs it — so one lock
-	# closes the race between them. Without it, a second run's `vite --emptyOutDir`
+	# closes the race between them. Without it, a second run's `astro build` (which empties its outDir)
 	# truncates dist.staging while the first run's rsync is still reading it:
 	# rsync exits 24, `set -e` stops the script before assert_mount_live, and dist/
 	# is left holding a fresh index.html that references assets which never
@@ -115,8 +115,8 @@ main() {
 	pnpm install --frozen-lockfile
 
 	echo "Building into dist.staging…"
-	pnpm exec tsc -b
-	pnpm exec vite build --outDir dist.staging --emptyOutDir
+	pnpm exec astro check
+	pnpm exec astro build --outDir dist.staging
 
 	# Fail before touching the live directory, never after.
 	[[ -f "${STAGING}/index.html" ]] || die "build produced no index.html."

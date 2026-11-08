@@ -52,14 +52,3 @@ export const NOT_FOUND_PAGE: SitePage = {
 export function markdownPath(page: SitePage): string {
   return `${page.path}index.md`;
 }
-
-/**
- * dist-relative file name of a page's HTML.
- *
- * @param page - Any page.
- * @returns `index.html` for `/`, `x/index.html` for `/x/`, `404.html` as is.
- */
-export function htmlFileName(page: SitePage): string {
-  const rel = page.path.slice(1);
-  return rel === "" || rel.endsWith("/") ? `${rel}index.html` : rel;
-}
