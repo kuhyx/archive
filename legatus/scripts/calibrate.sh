@@ -7,7 +7,7 @@
 #   default   seeds 1-20, ~15 min: the acceptance run once a tuning is done.
 #   --five    the regression test (tests/integration/test_calibration_5seed.gd):
 #             seeds 1-5, 15 min each, EVERY seed in the bands, not the median.
-# Jobs split capped.sh's 50 % ceiling between them. Not in pre-commit.
+# Jobs split 50 % CPU between them, never above capped.sh's 20 % ceiling. Not in pre-commit.
 # Usage: scripts/calibrate.sh [--quick|--five] [--seeds=1-20] [--jobs=4]
 #        [--minutes=15] [--tune=k:v,...] [--out=DIR]
 # Exit: 0 in the bands, 1 outside, 2 a run gave no result line.
@@ -48,8 +48,9 @@ parse_args() {
 
 # One seed, log to $OUT/seed_N.log (a hang is killed by the timeout).
 run_seed() {
-    local seed="$1"
-    CAP_CPU_PCT=$((50 / JOBS)) timeout --kill-after=10 "$RUN_TIMEOUT_S" "$CAPPED" godot --headless --audio-driver Dummy \
+    local seed="$1" pct=$((50 / JOBS))
+    ((pct <= 20)) || pct=20
+    CAP_CPU_PCT="$pct" timeout --kill-after=10 "$RUN_TIMEOUT_S" "$CAPPED" godot --headless --audio-driver Dummy \
         --path "$REPO_ROOT" -s res://src/sim/calibrate_morale.gd -- \
         --minutes="$MINUTES" --seed="$seed" --tune="$TUNE" >"$OUT/seed_$seed.log" 2>&1 || true
 }
@@ -93,7 +94,7 @@ check() {
 
 # The 5-seed GUT regression test; GUT exits non-zero on a seed out of band.
 run_five() {
-    CAP_CPU_PCT="${CAP_CPU_PCT:-50}" CAP_MEM="${CAP_MEM:-8G}" LEGATUS_CALIB=1 LEGATUS_CALIB_TUNE="$TUNE" \
+    CAP_CPU_PCT="${CAP_CPU_PCT:-20}" CAP_MEM="${CAP_MEM:-4G}" LEGATUS_CALIB=1 LEGATUS_CALIB_TUNE="$TUNE" \
         timeout --kill-after=10 "$RUN_TIMEOUT_S" "$CAPPED" godot --headless --audio-driver Dummy \
         --path "$REPO_ROOT" -s addons/gut/gut_cmdln.gd \
         -gtest=res://tests/integration/test_calibration_5seed.gd -gexit
