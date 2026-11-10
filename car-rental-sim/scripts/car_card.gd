@@ -44,8 +44,11 @@ func _draw() -> void:
 	var fill := track.size.x * model.max_health / BAR_MAX_HEALTH
 	draw_rect(Rect2(track.position, Vector2(fill, track.size.y)), Palette.CORAL)
 
+	if locked:
+		# Solid plate so the digits stay readable over the hatch.
+		draw_rect(Rect2(8.0, 98.0, size.x - 16.0, 28.0), Palette.CREAM)
 	for i in model.capacity:
-		Glyphs.pip(self, Vector2(26.0 + i * 18.0, 112.0), 6.0, true, fg)
+		Glyphs.pip(self, Vector2(22.0 + i * 15.0, 112.0), 6.0, true, fg)
 	if state == State.CURRENT:
 		Glyphs.check(self, Vector2(size.x - 26.0, 112.0), 9.0, Palette.PEACH)
 		return

@@ -33,6 +33,8 @@ func _draw() -> void:
 		draw_rect(rect, Palette.INK)
 	else:
 		Glyphs.hatch(self, rect)
+		# Solid plate so wrench and digits stay readable over the hatch.
+		draw_rect(Rect2(size.x / 2.0 - 64.0, 8.0, 128.0, size.y - 16.0), Palette.CREAM)
 	draw_rect(rect.grow(-1.5 if not hovered else -2.0), Palette.CORAL, false, 3.0 if hovered else 2.0)
 	var mid := size.y / 2.0
 	Glyphs.wrench(self, Vector2(size.x / 2.0 - 40.0, mid), 11.0, fg)
