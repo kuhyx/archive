@@ -3,6 +3,16 @@ class_name Glyphs
 ## (no font glyphs, so nothing turns to tofu on web). Each takes the
 ## CanvasItem to draw on and a centre point.
 
+static var _digit_font: FontFile
+
+## Fallback font copy with antialiasing off, so digit edges stay in the palette.
+static func digit_font() -> FontFile:
+	if _digit_font == null:
+		_digit_font = (ThemeDB.fallback_font as FontFile).duplicate() as FontFile
+		_digit_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+		_digit_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	return _digit_font
+
 static func coin(c: CanvasItem, pos: Vector2, r: float) -> void:
 	c.draw_circle(pos, r, Palette.PEACH)
 	c.draw_arc(pos, r, 0.0, TAU, 24, Palette.INK, 1.5)
@@ -88,8 +98,8 @@ static func _keycap(c: CanvasItem, pos: Vector2, size: Vector2) -> void:
 
 ## Digits only (the one kind of text the game still shows).
 static func number(c: CanvasItem, pos: Vector2, value: int, color: Color, size: int = 18) -> void:
-	c.draw_string(ThemeDB.fallback_font, pos, str(value),
+	c.draw_string(digit_font(), pos, str(value),
 		HORIZONTAL_ALIGNMENT_LEFT, -1.0, size, color)
 
 static func number_width(value: int, size: int = 18) -> float:
-	return ThemeDB.fallback_font.get_string_size(str(value), HORIZONTAL_ALIGNMENT_LEFT, -1.0, size).x
+	return digit_font().get_string_size(str(value), HORIZONTAL_ALIGNMENT_LEFT, -1.0, size).x

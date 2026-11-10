@@ -20,3 +20,4 @@ window/size/viewport_height=640
 
 renderer/rendering_method="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.945098, 0.94902, 0.854902, 1)
+textures/canvas_textures/default_texture_filter=0
