@@ -53,8 +53,25 @@ func _run() -> void:
 	_main.hud.hide_garage()
 
 	await _check_cues()
+	_check_digit_font()
 	print("%d checks, %d failed" % [_checks, _failures])
 	quit(1 if _failures > 0 else 0)
+
+## Digits must render with antialiasing off: blended glyph edges would put
+## colours outside the four-colour palette on screen.
+func _check_digit_font() -> void:
+	var glyphs: GDScript = load("res://scripts/glyphs.gd")
+	var names: Array = glyphs.get_script_method_list().map(func(m: Dictionary) -> String: return m.name)
+	if not names.has("digit_font"):
+		_ok(false, "digit font without antialiasing")
+		return
+	var font: Variant = glyphs.call("digit_font")
+	_ok(font is FontFile and font.antialiasing == TextServer.FONT_ANTIALIASING_NONE,
+		"digit font without antialiasing")
+	# World-space digits (fare plates, "+N") sit at fractional positions; linear
+	# filtering would blend their glyph edges, so canvas textures must be nearest.
+	_ok(ProjectSettings.get_setting("rendering/textures/canvas_textures/default_texture_filter")
+		== Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST, "canvas texture filter nearest")
 
 func _frames(n: int) -> void:
 	for i in n:
