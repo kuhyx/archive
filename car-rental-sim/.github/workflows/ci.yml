@@ -31,6 +31,9 @@ jobs:
           godot --headless --path . --quit 2>&1 | tee parse.log
           ! grep -E 'SCRIPT ERROR|Parse Error' parse.log
 
+      - name: No-words guard
+        run: XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . --script tools/check_text_free.gd
+
       - name: Export web and smoke-test it in headless Chromium
         run: |
           uv run --with playwright python -m playwright install --with-deps chromium >/dev/null
