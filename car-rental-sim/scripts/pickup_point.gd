@@ -29,5 +29,5 @@ func _draw() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Car and body.passengers < GameState.current_car.capacity:
-		body.passengers += 1
+		body.pick_up()
 		tourist_picked_up.emit(self)

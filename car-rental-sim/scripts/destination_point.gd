@@ -31,6 +31,13 @@ func _draw() -> void:
 		PackedVector2Array([Vector2(1.0, -18.0), Vector2(15.0, -13.0), Vector2(1.0, -8.0)]),
 		PackedColorArray([Palette.CORAL])
 	)
+	# Fare: coin + number above the flag.
+	var width := Glyphs.number_width(fare, 16)
+	var plate := Rect2(-width / 2.0 - 15.0, -48.0, width + 26.0, 20.0)
+	draw_rect(plate, Palette.INK)
+	draw_rect(plate, Palette.CORAL, false, 2.0)
+	Glyphs.coin(self, Vector2(plate.position.x + 11.0, -38.0), 6.0)
+	Glyphs.number(self, Vector2(plate.position.x + 21.0, -32.0), fare, Palette.CREAM, 16)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Car and body.passengers > 0:

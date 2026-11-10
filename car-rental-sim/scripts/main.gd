@@ -10,15 +10,16 @@ const GARAGE_CLEARANCE := 110.0
 const MAX_WAITING := 3
 const FARE_PER_100_PX := 8.0
 const BASE_FARE := 24.0
-const BADLY_DAMAGED_PERCENT := 80.0
 ## The HUD readout sits over this corner; anything spawned under it is invisible.
-const HUD_CORNER := Rect2(0, 0, 400, 160)
+const HUD_CORNER := Rect2(0, 0, 260, 120)
 
 var car: Car
 var garage: Garage
 var hud: Hud
 var pickups: Array[PickupPoint] = []
 var player_in_garage: bool = false
+var arrow_hint: KeycapHint
+var enter_hint: KeycapHint
 
 func _ready() -> void:
 	add_child(Ground.create(WORLD_SIZE))
@@ -33,6 +34,7 @@ func _ready() -> void:
 	car.position = WORLD_SIZE / 2.0
 	add_child(car)
 	car.passengers_changed.connect(func(count: int) -> void: hud.set_passengers(count))
+	car.first_moved.connect(_on_first_moved)
 
 	hud = Hud.create(WORLD_SIZE / 2.0)
 	add_child(hud)
@@ -44,13 +46,16 @@ func _ready() -> void:
 	hud.set_money(GameState.money)
 	hud.set_damage()
 	hud.set_passengers(0)
-	hud.set_status("Drive into a waiting tourist to pick them up")
 
 	_ensure_pickups()
+	if not GameState.hint_seen("arrows"):
+		arrow_hint = KeycapHint.create(KeycapHint.Kind.ARROWS, car.position + Vector2(0.0, -64.0))
+		add_child(arrow_hint)
 
 func _process(_delta: float) -> void:
 	if player_in_garage and Input.is_action_just_pressed("ui_accept"):
 		hud.toggle_garage()
+		_dismiss_enter_hint()
 
 func _build_world_bounds() -> void:
 	var walls := [
@@ -82,7 +87,9 @@ func _random_spot() -> Vector2:
 func _ensure_pickups() -> void:
 	while pickups.size() < MAX_WAITING:
 		var pickup := PickupPoint.create(_random_spot())
-		add_child(pickup)
+		# Deferred: this can run inside a physics callback, where adding an
+		# Area2D errors out.
+		add_child.call_deferred(pickup)
 		pickup.tourist_picked_up.connect(_on_tourist_picked_up)
 		pickups.append(pickup)
 
@@ -94,39 +101,63 @@ func _on_tourist_picked_up(point: PickupPoint) -> void:
 	var dest_pos := _random_spot()
 	var fare := int(BASE_FARE + FARE_PER_100_PX * point.position.distance_to(dest_pos) / 100.0)
 	var destination := DestinationPoint.create(dest_pos, fare)
-	add_child(destination)
+	add_child.call_deferred(destination)
 	destination.tourist_dropped_off.connect(_on_tourist_dropped_off)
-	hud.set_status("Tourist aboard -- deliver to a flag for $%d" % fare)
-	_ensure_pickups()
+	hud.play_cue(Cue.Kind.PICKUP)
+	_ensure_pickups.call_deferred()
 
 func _on_tourist_dropped_off(point: DestinationPoint) -> void:
 	GameState.add_money(point.fare)
 	point.call_deferred("queue_free")
-	hud.set_status("Delivered! +$%d" % point.fare)
+	add_child.call_deferred(FloatText.create(point.position + Vector2(0.0, -56.0), point.fare))
+	hud.play_cue(Cue.Kind.DELIVERED)
 
 func _on_damage_changed(_damage: float) -> void:
 	hud.set_damage()
-	if GameState.damage_percent() >= BADLY_DAMAGED_PERCENT:
-		hud.set_status("Car badly damaged -- it's crawling. Repair at the garage")
+
+func _on_first_moved() -> void:
+	GameState.mark_hint("arrows")
+	if arrow_hint != null:
+		arrow_hint.dismiss()
+		arrow_hint = null
+
+func _dismiss_enter_hint() -> void:
+	GameState.mark_hint("enter")
+	if enter_hint != null:
+		enter_hint.dismiss()
+		enter_hint = null
 
 func _on_garage_entered() -> void:
 	player_in_garage = true
-	hud.set_status("Press Enter to open the garage")
+	garage.pulsing = true
+	hud.play_cue(Cue.Kind.GARAGE_NEAR)
+	if not GameState.hint_seen("enter") and enter_hint == null:
+		enter_hint = KeycapHint.create(KeycapHint.Kind.ENTER, GARAGE_POS + Vector2(76.0, 0.0))
+		add_child.call_deferred(enter_hint)
 
 func _on_garage_exited() -> void:
 	player_in_garage = false
+	garage.pulsing = false
 	hud.hide_garage()
+	if enter_hint != null:
+		enter_hint.dismiss()
+		enter_hint = null
 
 func _on_buy_requested(car_id: String) -> void:
+	var target := GameState.find_car(car_id)
+	if target == null or target.id == GameState.current_car.id:
+		return
 	if car.passengers > 0:
-		hud.set_status("Drop your passengers off before switching cars")
+		hud.play_cue(Cue.Kind.BLOCKED)
 	elif GameState.buy_car(car_id):
-		hud.set_status("Bought %s!" % GameState.current_car.display_name)
+		hud.play_cue(Cue.Kind.BOUGHT)
 	else:
-		hud.set_status("Can't afford that, or you already own it")
+		hud.play_cue(Cue.Kind.BLOCKED)
 
 func _on_repair_requested() -> void:
+	if GameState.repair_cost() == 0:
+		return
 	if GameState.repair():
-		hud.set_status("Repaired -- good as new")
+		hud.play_cue(Cue.Kind.REPAIRED)
 	else:
-		hud.set_status("Can't afford the repair")
+		hud.play_cue(Cue.Kind.BLOCKED)

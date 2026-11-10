@@ -4,6 +4,8 @@ class_name Car
 ## procedurally drawn body that shows passengers and accumulated dents.
 
 signal passengers_changed(count: int)
+## Fired once, on the first push of a movement key.
+signal first_moved
 
 const ACCELERATION := 600.0
 const FRICTION := 400.0
@@ -19,6 +21,21 @@ var passengers: int = 0:
 		queue_redraw()
 
 var shape_rect: RectangleShape2D
+var last_cue: Cue.Kind = Cue.Kind.NONE
+## 0..1: how far the passenger heads are swollen after a pickup.
+var head_pulse: float = 0.0:
+	set(value):
+		head_pulse = value
+		queue_redraw()
+var _has_moved: bool = false
+
+## Takes a passenger aboard and pulses the heads once.
+func pick_up() -> void:
+	passengers += 1
+	last_cue = Cue.Kind.PICKUP
+	var tween := create_tween()
+	tween.tween_property(self, "head_pulse", 1.0, 0.12)
+	tween.tween_property(self, "head_pulse", 0.0, 0.3)
 
 static func create() -> Car:
 	var car := Car.new()
@@ -42,6 +59,9 @@ func _physics_process(delta: float) -> void:
 	)
 	var factor := GameState.speed_factor()
 	if input_dir.length() > 0.0:
+		if not _has_moved:
+			_has_moved = true
+			first_moved.emit()
 		velocity += input_dir.normalized() * ACCELERATION * factor * delta
 		velocity = velocity.limit_length(MAX_SPEED * factor)
 	else:
@@ -61,39 +81,18 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	var model: GameState.CarModel = GameState.current_car
-	var w := model.size.x
-	var h := model.size.y
-	var body := Rect2(-w / 2.0, -h / 2.0, w, h)
-
-	# Wheels first so the body overlaps their inner edge.
-	for side: float in [-1.0, 1.0]:
-		var x: float = side * (w / 2.0 + 1.0) - 1.5
-		draw_rect(Rect2(x, -h / 2.0 + 6.0, 3.0, 10.0), model.trim)
-		draw_rect(Rect2(x, h / 2.0 - 16.0, 3.0, 10.0), model.trim)
-
-	draw_rect(body, model.body)
-	draw_rect(body, model.trim, false, 2.0)
-	# Windscreen and rear window.
-	draw_rect(Rect2(-w / 2.0 + 4.0, -h / 2.0 + 7.0, w - 8.0, h * 0.2), model.trim)
-	draw_rect(Rect2(-w / 2.0 + 4.0, h / 2.0 - h * 0.18 - 6.0, w - 8.0, h * 0.18), model.trim)
-	# Headlights.
-	draw_rect(Rect2(-w / 2.0 + 3.0, -h / 2.0 + 1.0, 5.0, 3.0), Palette.CREAM)
-	draw_rect(Rect2(w / 2.0 - 8.0, -h / 2.0 + 1.0, 5.0, 3.0), Palette.CREAM)
-	if model.capacity >= 3:
-		# Roof rack: the SUV's tell.
-		draw_line(Vector2(-w / 2.0 + 5.0, -3.0), Vector2(w / 2.0 - 5.0, -3.0), model.trim, 2.0)
-		draw_line(Vector2(-w / 2.0 + 5.0, 3.0), Vector2(w / 2.0 - 5.0, 3.0), model.trim, 2.0)
-
-	_draw_passengers(model, w)
-	_draw_scratches(model, w, h)
+	CarArt.draw_body(self, model)
+	_draw_passengers(model, model.size.x)
+	_draw_scratches(model, model.size.x, model.size.y)
 
 func _draw_passengers(model: GameState.CarModel, w: float) -> void:
 	var slots := maxi(model.capacity - 1, 1)
 	for i in passengers:
 		var x := -w / 4.0 + (w / 2.0) * i / slots if model.capacity > 1 else 0.0
 		var head := Vector2(x, 0.0)
-		draw_circle(head, 5.0, model.trim)
-		draw_circle(head, 3.5, Palette.PEACH if model.body != Palette.PEACH else Palette.CREAM)
+		var swell := 1.0 + 0.7 * head_pulse
+		draw_circle(head, 5.0 * swell, model.trim)
+		draw_circle(head, 3.5 * swell, Palette.PEACH if model.body != Palette.PEACH else Palette.CREAM)
 
 ## Dents appear one per 20% damage, always in the same places so they read
 ## as accumulating rather than flickering.

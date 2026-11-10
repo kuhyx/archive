@@ -35,6 +35,8 @@ var money: int = 500
 var damage: float = 0.0
 var current_car: CarModel
 var catalog: Array[CarModel] = []
+## First-run hints already shown (key -> true); persisted so they never return.
+var hints_seen: Dictionary = {}
 
 func _ready() -> void:
 	catalog = [
@@ -99,8 +101,16 @@ func buy_car(car_id: String) -> bool:
 	_persist()
 	return true
 
+func hint_seen(key: String) -> bool:
+	return hints_seen.has(key)
+
+func mark_hint(key: String) -> void:
+	hints_seen[key] = true
+	_persist()
+
 func _persist() -> void:
-	SaveStore.write({"money": money, "damage": damage, "car": current_car.id})
+	SaveStore.write({
+		"money": money, "damage": damage, "car": current_car.id, "hints": hints_seen})
 
 func _restore(data: Dictionary) -> void:
 	if data.is_empty():
@@ -108,5 +118,8 @@ func _restore(data: Dictionary) -> void:
 	var saved_car := find_car(str(data.get("car", "")))
 	if saved_car != null:
 		current_car = saved_car
+	var saved_hints: Variant = data.get("hints", {})
+	if saved_hints is Dictionary:
+		hints_seen = saved_hints
 	money = int(data.get("money", money))
 	damage = clamp(float(data.get("damage", 0.0)), 0.0, current_car.max_health)
