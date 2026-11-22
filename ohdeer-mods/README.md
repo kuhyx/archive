@@ -13,8 +13,10 @@ own PC. If only the host has the mod, only *Sanity Speed* changes.
 
 1. Steam: right-click **Oh Deer** > **Manage** > **Browse local files**.
 2. Unzip `OhDeer-HunterPresets.zip` into that folder. Let it merge folders.
-3. Edit `OhDeer/Binaries/Win64/ue4ss/Mods/HunterPresets/HunterPresets.txt`
-   (Notepad is fine), or copy in the shared one from your group.
+3. Start the game once. The mod creates
+   `OhDeer/Binaries/Win64/ue4ss/Mods/HunterPresets/HunterPresets.txt`.
+   Edit it in Notepad, or replace it with the shared one from your group.
+   Updating the mod later keeps your edited file.
 
 To uninstall, delete `dwmapi.dll` and the `ue4ss` folder from
 `OhDeer/Binaries/Win64`.

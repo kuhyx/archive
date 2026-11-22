@@ -7,26 +7,39 @@ package.path = script_dir .. "?.lua;" .. package.path
 local core = require("hunter_presets")
 
 local TAG = "HunterPresets: "
+local MOD_DIR = script_dir .. "../"
 local GAME_STATE_CLASS = "/Game/Game/Core/MainGameLoop/GameState/MainGameState.MainGameState_C"
 local HUNTER_CLASS = "/Game/Game/Hunter/BP_Hunter.BP_Hunter_C"
-local HOOKS = {
-    GAME_STATE_CLASS .. ":OnRep_Hunter's Player State",
-    HUNTER_CLASS .. ":ReceiveBeginPlay",
-}
+local REP_HOOK = GAME_STATE_CLASS .. ":OnRep_Hunter's Player State"
+local SPAWN_HOOK = HUNTER_CLASS .. ":ReceiveBeginPlay"
 
 local function log(message)
     print(TAG .. message .. "\n")
 end
 
-local function load_config()
-    local path = script_dir .. "../HunterPresets.txt"
-    local file = io.open(path, "r")
-    if not file then
-        log("no config at " .. path .. ", mod idle")
-        return core.parse_config("")
-    end
-    local config, errors = core.parse_config(file:read("a"))
+local function read_file(path)
+    local file = io.open(path, "rb")
+    if not file then return nil end
+    local text = file:read("a")
     file:close()
+    return text
+end
+
+-- Updates ship only the .default file, so a player's edited list survives
+-- unzipping a new version over the old one.
+local function load_config()
+    local path = MOD_DIR .. "HunterPresets.txt"
+    local text = read_file(path)
+    if not text then
+        text = read_file(MOD_DIR .. "HunterPresets.default.txt") or ""
+        local out = io.open(path, "wb")
+        if out then
+            out:write(text)
+            out:close()
+            log("created " .. path)
+        end
+    end
+    local config, errors = core.parse_config(text)
     for _, problem in ipairs(errors) do
         log("config " .. problem)
     end
@@ -36,31 +49,22 @@ end
 local config = load_config()
 local state = core.new_state()
 
-local function settings()
-    local subsystem = FindFirstOf("BP_GameSettingsSubsystem_C")
-    if subsystem and subsystem:IsValid() then
-        return subsystem
-    end
-    return nil
+local function valid(object)
+    return object and object:IsValid() and object or nil
 end
 
 local function hunter_name()
-    local game_state = FindFirstOf("MainGameState_C")
-    if not (game_state and game_state:IsValid()) then
-        return nil
-    end
-    local player_state = game_state["Hunter's Player State"]
-    if not (player_state and player_state:IsValid()) then
-        return nil
-    end
-    return player_state:GetPlayerName():ToString()
+    local game_state = valid(FindFirstOf("MainGameState_C"))
+    local player_state = game_state and valid(game_state["Hunter's Player State"])
+    return player_state and player_state:GetPlayerName():ToString() or nil
 end
 
+-- Returns false when the subsystem is not there yet, so the caller retries.
 local function with_settings(action)
-    local subsystem = settings()
+    local subsystem = valid(FindFirstOf("BP_GameSettingsSubsystem_C"))
     if not subsystem then
         log("settings subsystem not found")
-        return
+        return false
     end
     local function read(field) return subsystem[field] end
     local function write(field, value)
@@ -68,43 +72,63 @@ local function with_settings(action)
         subsystem[field] = value
     end
     action(read, write)
+    return true
 end
 
 local last_hunter
-local function on_hunter_event()
+local function on_hunter_event(source)
     local name = hunter_name()
+    log(("%s fired, hunter %s"):format(source, name and ("'" .. name .. "'") or "unknown"))
     if not name or name == last_hunter then
         return
     end
-    last_hunter = name
-    log("hunter is '" .. name .. "'")
-    with_settings(function(read, write)
+    local applied = with_settings(function(read, write)
         local preset = core.on_hunter_chosen(state, config, name, read, write)
-        log(preset and ("applied preset " .. preset) or "no preset, lobby settings")
+        log("hunter is '" .. name .. "': " .. (preset and ("preset " .. preset) or "lobby settings"))
     end)
+    if applied then
+        last_hunter = name -- only after the writes ran, so a miss can retry
+    end
+end
+
+-- Diagnostic: what the spawned hunter actually uses, not what we wrote.
+local function log_hunter_values(hunter)
+    local pawn = valid(hunter:get())
+    local movement = pawn and valid(pawn.CharacterMovement)
+    if movement then
+        log(("hunter pawn: MaxWalkSpeed=%s JumpZVelocity=%s"):format(
+            tostring(movement.MaxWalkSpeed), tostring(movement.JumpZVelocity)))
+    end
 end
 
 -- Blueprint classes only exist once their map loads, so hooks are retried
 -- after every map load until each one registers.
 local registered = {}
-local function register_hooks()
-    for _, path in ipairs(HOOKS) do
-        if not registered[path] then
-            local ok = pcall(RegisterHook, path, on_hunter_event)
-            if ok then
-                registered[path] = true
-                log("hooked " .. path)
-            end
-        end
+local function try_hook(path, pre, post)
+    if registered[path] then return end
+    if pcall(RegisterHook, path, pre, post) then
+        registered[path] = true
+        log("hooked " .. path)
     end
 end
 
+local function register_hooks()
+    try_hook(REP_HOOK, function() on_hunter_event("OnRep") end)
+    try_hook(SPAWN_HOOK, function() on_hunter_event("BeginPlay") end,
+        function(hunter) pcall(log_hunter_values, hunter) end)
+end
+
 RegisterLoadMapPostHook(function(_, world)
-    local map = world:get():GetFullName()
-    if map:find("LobbyMap", 1, true) then
-        last_hunter = nil
+    -- Clients may re-read the host's session settings on travel, so a
+    -- repeat hunter is re-applied each map (values come from the baseline,
+    -- so this never stacks).
+    last_hunter = nil
+    local ok, map = pcall(function() return world:get():GetFullName() end)
+    if ok and map:find("LobbyMap", 1, true) then
         with_settings(function(_, write) core.on_lobby(state, write) end)
         log("lobby: settings restored")
+    elseif not ok then
+        log("map name unreadable: " .. tostring(map))
     end
     register_hooks()
 end)

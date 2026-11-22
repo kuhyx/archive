@@ -157,7 +157,7 @@ test("missing setting on this game version is skipped, not crashed", function()
 end)
 
 test("shipped config file parses with no errors", function()
-    local file = assert(io.open("HunterPresets/HunterPresets.txt", "r"))
+    local file = assert(io.open("HunterPresets/HunterPresets.default.txt", "r"))
     local text = file:read("a")
     file:close()
     local config, errors = core.parse_config(text)

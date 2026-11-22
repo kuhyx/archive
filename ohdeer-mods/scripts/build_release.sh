@@ -38,7 +38,7 @@ main() {
     unzip -q "${CACHE_DIR}/${UE4SS_ZIP}" dwmapi.dll 'ue4ss/UE4SS.dll' \
         'ue4ss/UE4SS-settings.ini' 'ue4ss/LICENSE' 'ue4ss/Mods/shared/*' -d "${bin}"
     mkdir -p "${bin}/ue4ss/Mods/HunterPresets"
-    cp -r "${REPO_DIR}/HunterPresets/Scripts" "${REPO_DIR}/HunterPresets/HunterPresets.txt" \
+    cp -r "${REPO_DIR}/HunterPresets/Scripts" "${REPO_DIR}/HunterPresets/HunterPresets.default.txt" \
         "${bin}/ue4ss/Mods/HunterPresets/"
     printf 'HunterPresets : 1\n' > "${bin}/ue4ss/Mods/mods.txt"
     cp "${REPO_DIR}/README.md" "${STAGE}/HunterPresets-README.md"
