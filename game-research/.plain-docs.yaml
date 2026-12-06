@@ -1,0 +1,27 @@
+# Words the README needs to talk about game study runs. Each keeps one sense.
+lang: en
+terms:
+  research:
+    forms: [research]
+    means: Design research looks at good games and finds what makes them work.
+  caption:
+    forms: [caption, captions]
+    means: A caption puts one frame of the film into words.
+  report:
+    forms: [report, reports]
+    means: A report sums up all the notes on one game.
+  timer:
+    forms: [timer, timers]
+    means: A timer starts a job at set times.
+  icon:
+    forms: [icon, icons]
+    means: An icon shows a small sign in place of a word.
+  chapter:
+    forms: [chapter, chapters]
+    means: A chapter marks a point in the film that you can jump to.
+names:
+  Opus: Opus names the top model from Claude.
+  English: The app writes its notes in English.
+  Chrome: Chrome names the web browser from Google.
+  PipeWire: PipeWire moves sound on Linux.
+  OmniRoute: OmniRoute sends each call to one of a few models.
