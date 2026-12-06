@@ -66,6 +66,11 @@ repos:
         language: system
         pass_filenames: false
         files: ^(steam_installer/.*\.py|requirements\.txt)$
+      - id: plain-docs
+        name: plain docs (short words, short lines, active voice, S-V-O)
+        entry: scripts/check_plain_docs.sh
+        language: system
+        files: \.(md|markdown|mdx|rst)$
 
   # ===========================================================================
   # RUFF - Linter + formatter

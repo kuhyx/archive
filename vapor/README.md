@@ -1,98 +1,124 @@
-# vapor
+# `vapor` keeps you to one Steam game at a time
 
-vapor is an alternative Steam frontend: it installs games faster than the Steam
-client (`steam_installer`, see [DOCS-steam-installer.md](DOCS-steam-installer.md))
-and enforces the backlog rule below (the Steam Backlog Enforcer daemon).
+`vapor` gives you a new front end for Steam.
+It installs games in less time than the Steam client does.
+The `steam_installer` part does that job.
+[DOCS-steam-installer.md](DOCS-steam-installer.md) holds the full text on it.
+`vapor` also keeps you to the backlog rule that comes next.
+The Steam Backlog Enforcer daemon makes that rule hold.
 
-Forces you to play one Steam game at a time: earn at least one new
-achievement in the assigned game before moving on to the next.
+The rule makes you play one Steam game at a time.
+You must earn at least one new achievement in the game it picks.
+Then the tool can give you the next game.
 
-Requiring 100% completion kept you locked onto one game for weeks, which proved
-ineffective. A game released after one new achievement stays in the backlog
-(it is not counted as finished) and comes round again later.
+An old rule made you get `100%` of each game.
+That rule kept you on one game for weeks, and it did not work.
+One new achievement now frees a game, but the game stays in the backlog.
+The tool does not count it as done.
+The tool brings it back later.
 
-## Features
+## The tool does these things
 
-- **Achievement tracking**: Picks the least-recently-assigned game next, then the
-  shortest HLTB completionist time; a released game sits out a 7-day cooldown
-- **Store blocking**: Blocks `store.steampowered.com` via `/etc/hosts`
-- **Game uninstalling**: Removes all installed games except the assigned one
-- **Process enforcement**: Kills unauthorized game processes
-- **Tampering detection**: Detects achievement unlocks on non-assigned games
-- **HLTB integration**: Estimates completion time with persistent cache
+- The tool tracks your achievements.
+- First it picks the game that it has not picked for the most time.
+- A tie picks the game with the least HLTB time for all achievements.
+- The tool skips a freed game for 7 days.
+- The tool blocks `store.steampowered.com` with the `/etc/hosts` file.
+- The tool wipes each game on the disk but the picked one.
+- It kills each game process that it did not pick.
+- It spots a new achievement in a game that it did not pick.
+- It gets the HLTB time for each game.
+- It keeps those times in a cache on disk.
 
-## Setup
+## This command sets up the tool
 
 ```bash
 python -m python_pkg.steam_backlog_enforcer.main setup
 ```
 
-## Commands
+## These commands drive the tool
 
-| Command     | Description                                |
-| ----------- | ------------------------------------------ |
-| `scan`      | Scan library, fetch HLTB data, assign game |
-| `check`     | Check assigned game for a new achievement  |
-| `status`    | Show current assignment and blocking       |
-| `list`      | List incomplete games from snapshot        |
-| `skip`      | Skip the currently assigned game           |
-| `enforce`   | Run enforcer (block, uninstall, kill)      |
-| `unblock [minutes]` | Unblock the store for a window (default 15, max 30); the daemon keeps it open and re-blocks after |
-| `buy-dlc`   | Same 15-minute store window, to buy a game or DLC |
-| `reset`     | Reset all state                            |
-| `total-block-research --until T` | Root. One window per total block, up to its end, extendable once: Steam and the store open, only Librarian may be played; the daemon re-applies the full block at `T` and keeps `~/.local/share/Steam` |
-| `installed` | List currently installed Steam games       |
-| `uninstall` | Interactively uninstall non-assigned games |
-| `setup`     | First-time configuration                   |
+- `scan` scans your Steam games, gets HLTB data, and picks a game.
+- `check` checks the picked game for a new achievement.
+- `status` shows the pick and the block state at this time.
+- `list` lists the games you have not yet done, from the `snapshot`.
+- `skip` skips the picked game.
+- `enforce` runs the Enforcer: it blocks the store, wipes games, and kills.
+- `unblock [minutes]` frees the store for a while.
+- By default that time lasts 15 minutes, and it can last 30 at most.
+- The daemon keeps the store free for that time.
+- Then the daemon blocks the store once more.
+- `buy-dlc` gives you the same 15 minutes in the store.
+- In that time you can buy a game or DLC.
+- `reset` wipes all state.
+- `total-block-research --until T` needs root.
+- It gives you one store time for each full block.
+- The tool shuts that store time at the end of the block.
+- You can push that time out once.
+- In that time, you can use Steam and the store.
+- But you may play just the game Librarian.
+- At `T` the daemon puts the full block back in place.
+- It keeps the `~/.local/share/Steam` folder on the disk.
+- `installed` lists the Steam games that you have on disk now.
+- `uninstall` asks you first and then wipes each game that it did not pick.
+- `setup` runs the first-time config.
 
-## Enforce mode
+## The `enforce` mode locks you to one game
 
 ```bash
 sudo python -m python_pkg.steam_backlog_enforcer.main enforce
 ```
 
-This will:
+This mode takes these three steps:
 
-1. Block Steam store in `/etc/hosts`
-2. Uninstall all games except the assigned one
-3. Continuously kill any unauthorized game processes
+1. It blocks the Steam store in `/etc/hosts`.
+2. It wipes each game but the picked one.
+3. It kills each game process that it did not pick, all the time.
 
-## Game Uninstall
+## The tool wipes games straight from the disk
 
-Directly removes appmanifest files and game directories from `~/.local/share/Steam/steamapps/`.
-Preserves Proton versions and Steam Linux Runtime.
+It wipes the `appmanifest` files and game folders in `~/.local/share/Steam/steamapps/`.
+It keeps the Proton builds and the `Steam Linux Runtime`.
 
 ```bash
 python -m python_pkg.steam_backlog_enforcer.main uninstall
 ```
 
-## MCP server (Claude Code integration)
+## The MCP server lets Claude Code drive the tool
 
-The enforcer exposes an MCP server (`steam_backlog_enforcer._mcp`) so Claude Code
-and its subagents can query the backlog and drive it through typed tools.
+The Enforcer runs an MCP server: the `steam_backlog_enforcer._mcp` code.
+Claude Code and the agents it starts can read the backlog through it.
+They can drive the backlog through typed tools.
 
-- **Read tools:** `get_dataset`, `get_status`, `get_stats`, `list_backlog`.
-- **Gated write tools:** `pick_manual`, `block_gaming` — each defaults to a
-  dry-run **preview**; pass `confirm=true` to actually apply. These write tools
-  must **never** be added to a permission allowlist (a subagent could otherwise
-  bypass the human confirmation).
+- These four tools read data: `get_dataset`, `get_status`, `get_stats`, and `list_backlog`.
+- Two tools write, and a gate guards them: `pick_manual` and `block_gaming`.
+- By default, each one just shows a dry run.
+- You pass `confirm=true` to make the change for real.
+- No one may put these write tools on the `allowlist`.
+- Else an agent could skip the check that you make by hand.
 
-The `mcp` SDK is an optional dependency (`pip install -e '.[mcp]'`), kept out of
-the CLI/systemd system-python path. One-time setup of the dedicated venv that
-Claude Code spawns:
+The `pip install -e '.[mcp]'` command adds the optional `mcp` SDK.
+The CLI and `systemd` paths keep it out of the main Python.
+This script builds a `venv` just for Claude Code, and you run it once:
 
 ```bash
 ./scripts/setup_mcp.sh
 ```
 
-Registration lives in the checked-in [`.mcp.json`](./.mcp.json) (project scope).
-Restart Claude Code in this repo and approve the project MCP-server prompt for it
-to load. Verify with `claude mcp list`.
+Claude Code starts the server from that `venv`.
+The [`.mcp.json`](./.mcp.json) file in git holds the server entry for this repo.
+You start Claude Code in this repo once more.
+Then you grant the prompt for the MCP server of this repo.
+After that, Claude Code loads the server.
+You check it with the `claude mcp list` command.
 
-## Steam game installer
+## The `steam_installer` part gets games
 
-`steam_installer` (merged in from steam-game-installer) downloads an owned game
-with depotdownloader and makes Steam accept it as installed. The daemon runs it
-as `python3 -m steam_installer.cli`; by hand use `steam_installer/run.sh <appid|url|name>`.
-Dependencies: `steam_installer/install_deps.sh` (run by `install.sh`). Details in
-[DOCS-steam-installer.md](DOCS-steam-installer.md).
+This repo took in the `steam-game-installer` repo as `steam_installer`.
+It gets a game that you own with `depotdownloader`.
+Then it makes Steam treat the game as installed.
+The daemon runs it with the `python3 -m steam_installer.cli` command.
+By hand, you run the `steam_installer/run.sh <appid|url|name>` script.
+The `steam_installer/install_deps.sh` script installs the parts it needs.
+The `install.sh` script runs that script.
+[DOCS-steam-installer.md](DOCS-steam-installer.md) holds the full text on it.
