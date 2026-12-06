@@ -1,164 +1,244 @@
-# plc-lab
+# This repo holds my lab for PLC work
 
-A home lab for learning PLC / industrial automation, and later OT (operational
-technology) security. It holds the roadmap, the practice projects and a
-source-checked Anki deck. Weekly practice shows up as a commit here: that
-is a milestone to aim for, not a lock.
+This lab helps me learn PLC work and `industrial automation`.
+Later it helps me learn to keep `OT` (`operational technology`) safe.
+It holds the road map, the jobs I build to learn, and a deck.
+The deck holds `Anki` cards, and the tool checks each card with its source.
+I add a commit here for each week of work.
+That gives me a goal to aim for, not a lock.
 
-## Roadmap
+## The road map has four steps
 
-| Phase | When | What | Done when |
-| --- | --- | --- | --- |
-| 1. Soft PLC | now | the OpenPLC v4 runtime on this PC, driven by a self-built Godot 2D plant over Modbus TCP | a Godot scene runs from a program I wrote |
-| 2. First project | months 1-2 | the Godot sorting line in Structured Text **and** ladder logic | both versions sort correctly; the code and a short video are in `projects/` |
-| 3. Real hardware | after ~2 months | OpenPLC on a Raspberry Pi Pico 2 with real 24 V buttons, sensor and lamps (~310 PLN, one-off, ordered) | the sorting line's ST program runs on the Pico 2, with the real I/O standing in for the Godot plant |
-| 4. OT security | alongside 2-3 | the ISA/IEC 62443 Cybersecurity Fundamentals Specialist certificate | the certificate is issued |
+I start step 1, the soft PLC, now.
 
-Study runs the whole time: the `Automation` Anki deck (`deck/`). It is a
-separate quota in anki-guard (60 min Mon/Fri/Sat/Sun, 20 min Tue-Thu).
+- This PC runs the `OpenPLC v4` runtime.
+- A `Godot` `2D` plant that I built drives it through `Modbus TCP`.
+- I call step 1 done when a `Godot` scene runs a program that I wrote.
 
-### Phase 1: OpenPLC v4 + a Godot plant
+Step 2, the first job, takes months 1 and 2.
 
-Linux and free tools only: no Windows, no subscriptions.
+- It builds the `Godot` sort line in `Structured Text` **and** in `ladder logic`.
+- I call step 2 done when both forms sort each box right.
+- At that point `projects/` holds the code and a short clip.
 
-- **OpenPLC v4** ([Autonomy Logic](https://autonomylogic.com)). v3 reached
-  end of life and was archived on 2026-04-04, so skip v3-era tutorials.
-  - [Runtime](https://github.com/autonomy-logic/openplc-runtime): Docker
-    images for amd64, arm64 and armv7 (`ghcr.io/autonomy-logic/openplc-runtime`).
-    There is no web UI as in v3; the editor talks to an HTTPS REST API on
-    :8443 and the runtime compiles the program on the device.
-  - [Editor](https://github.com/autonomy-logic/openplc-editor): ships a
-    Linux AppImage (x86-64 and ARM64).
-  - Languages: LD, FBD, ST, SFC (desktop editor only) and IL.
-  - Protocols: Modbus TCP (server and client), Modbus RTU (master), OPC UA,
-    S7comm and EtherCAT. There is no DNP3 or EtherNet/IP in v4.
-  - Docs: [user-docs](https://github.com/autonomy-logic/user-docs).
-- **OpenPLC is the Modbus master.** The project adds the plant as a
-  *Remote Device* (Modbus TCP, 127.0.0.1:1502, unit 1): FC 2 groups read
-  the plant's discrete inputs into %IX, FC 5 groups write %QX to its coils
-  ([remote device docs](https://github.com/Autonomy-Logic/user-docs/blob/main/docs/openplc-editor/communication/modbus/client.md)).
-  Run the container with `--network host` (as the install script does) so
-  it can reach the plant on the loopback.
-- **The plant is a Godot 2D scene** that is a Modbus TCP *server* (remote
-  I/O) on port 1502, since 502 needs root. A client cannot write discrete
-  inputs, so the plant cannot be the client. It serves its photo-eyes and
-  buttons as read-only discrete inputs and takes motors and the diverter
-  as coils. Godot has no Modbus addon, so the server is a small GDScript
-  class over
-  [TCPServer](https://docs.godotengine.org/en/stable/classes/class_tcpserver.html).
-  If no request arrives for 0.5 s, every coil drops to off.
+I start step 3, the real parts, in about 2 months.
 
-### Phase 2: the sorting line
+- It runs `OpenPLC` on a `Raspberry Pi Pico 2`.
+- The board drives real `24 V` buttons, a sensor, and lamps.
+- The parts cost about 310 `PLN` in one go, and I have bought them.
+- I call step 3 done when the sort line's `ST` code runs on the `Pico 2`.
+- At that point the real `I/O` takes the place of the `Godot` plant.
 
-- A conveyor carries boxes of two heights past a photo-eye pair; a diverter
-  pushes tall boxes to a side belt. Start/stop buttons, a stop that always
-  wins, and a count of each kind.
-- Write it twice: once as a CASE state machine in Structured Text, once in
-  ladder logic with seal-ins, timers and edge detection. Both go in
-  `projects/sorting-line/`, along with the Modbus address map and a short
-  video.
-- The plant lives in `sim/`. The address map and the OpenPLC runbook are in
-  [`projects/sorting-line/`](projects/sorting-line/README.md).
+I take step 4, `OT` safe work, next to steps 2 and 3.
 
-### Phase 3: a Pico 2 with real 24 V I/O
+- It aims to earn the `ISA/IEC 62443 Cybersecurity Fundamentals Specialist` cert.
+- I call step 4 done when `ISA` grants the cert.
 
-- **The controller is a Raspberry Pi Pico 2**, not a Pi. The v4 runtime
-  ships no free Pi GPIO driver: GPIO comes as a closed vendor package, and the
-  open [libgpiod plugin](https://github.com/Autonomy-Logic/openplc-runtime/pull/80)
-  is unmerged. The editor lists the "Raspberry Pico 2", and for such boards
-  "The firmware is uploaded directly to the board via USB"
-  ([board selection](https://github.com/Autonomy-Logic/user-docs/blob/main/docs/openplc-editor/hardware-configuration/board-selection.md)).
-- **Levels** ([Pico 2 datasheet](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)):
-  GPIO is fixed at 3.3 V, and VBUS (pin 40) is the 5 V USB input, which
-  feeds the relay coils.
-- **Wiring rules:**
-  - 24 V signals reach the Pico only through the PC817 opto board; its
-    output side runs from the Pico's 3.3 V. The board is rated from 3.6 V,
-    so bench-test one channel first.
-  - The relay board: remove the JD-VCC jumper, coils (JD-VCC) from VBUS,
-    logic (VCC) from 3.3 V. Its inputs are active-low.
-  - Keep the 24 V 0 V apart from the Pico's GND; the opto and relay boards
-    isolate the two.
-  - The sensor is PNP NO: its output goes to an opto input's IN+, 0 V to IN-.
-- **Parts**, ordered 2026-10-05 from two shops (no single shop stocks
-  all of them). 310.60 PLN with shipping.
+I learn the whole time with the `Automation` deck of `Anki` cards (`deck/`).
+`anki-guard` gives that deck its own time cap.
+The cap gives it 60 min on `Mon/Fri/Sat/Sun` and 20 min on `Tue-Thu`.
 
-| Part | Shop | Qty | PLN |
-| --- | --- | --- | --- |
-| [Raspberry Pi Pico 2 H](https://kamami.pl/plytki-bazowe-z-rp2040-i-rp235x/1196679-raspberry-pi-pico-2-h-ze-zlaczami-rp2350-arm-cortex-m33-risc-v-hazard3.html) (headers soldered) | Kamami | 1 | 29.05 |
-| [PC817 opto board](https://kamami.pl/en/electronic-modules/1183108-pc817-module-with-8-optocouplers.html), 8 ch, 3.6-24 V in | Kamami | 1 | 11.67 |
-| [Relay board](https://kamami.pl/moduly-z-wyjsciami-mocy/1200540-modul-przekaznikow-4-kanaly-z-optoizolacja-10-a-250-v-ac-cewka-5-v-5902186331518.html), 4 ch, opto-isolated, 5 V coils | Kamami | 1 | 18.27 |
-| [Kradex Z74J box](https://kamami.pl/obudowy/1180010-z74j-ps-obudowa-plastikowa-5905275011629.html) | Kamami | 1 | 16.84 |
-| [F-F jumpers](https://kamami.pl/przewody-f-f/204596--przewody-polaczeniowe-f-f-roznokolorowe-17-cm-40-szt-5906623440849.html), 17 cm, 40 pcs | Kamami | 1 | 5.69 |
-| [Silicone wire 16 AWG](https://kamami.pl/przewody-jednozylowe/588149-przewod-jednozylowy-silikonowy-16awg-4m-czerwony-5906623475766.html), per metre | Kamami | 3 | 24.03 |
-| [Wago 221-413](https://kamami.pl/en/quick-couplers/1180759-compact-installation-coupler-3-wire-4mm-221-413-5906623436842.html), 3-way | Kamami | 4 | 11.60 |
-| [Step drill 4-22 mm](https://kamami.pl/wiertla-do-metalu/1186564-wiertlo-stopniowe-4-22mm-yato-yt-44741-5906083013270.html), for the lid holes | Kamami | 1 | 16.35 |
-| [DR-30-24 PSU](https://jccentrum.pl/produkt/zasilacz-na-szyne-dr-30-24-30w-24v-130a/), 24 V 1.3 A DIN | JC Centrum | 1 | 62.00 |
-| [M12 inductive sensor](https://jccentrum.pl/produkt/czujnik-zblizeniowy-indukcyjny-m12-pnp-no-sn-4/), PNP NO, Sn 4 mm | JC Centrum | 1 | 27.00 |
-| [XB5AA momentary button](https://jccentrum.pl/produkt/przycisk-sterowniczy-xb5az21-bistabilny-on-off-czarny/), 22 mm: green NO + red NC | JC Centrum | 2 | 30.00 |
-| [E-stop](https://jccentrum.pl/produkt/przycisk-awaryjny-bezpieczenstwa-nonc-stop-22mm/), 22 mm mushroom, NO+NC | JC Centrum | 1 | 24.00 |
-| [AD16-22DS lamp](https://jccentrum.pl/produkt/lampka-led-sygnalizacyjna-tablicowa-24v-ac-dc-ad16-22ds/), 24 V AC/DC: green + red | JC Centrum | 2 | 11.20 |
-| Shipping | both | | 22.90 |
-| **Total** | | | **310.60** |
+### Step 1 joins `OpenPLC v4` and a `Godot` plant
 
-The Kamami relay page does not state 3.3 V control (Botland's listing of the
-same board does); check it with one channel before wiring the rest.
+This step needs `Linux` and free tools, and that is all.
+It needs no `Windows` and no paid plans.
 
-### Phase 4: ISA/IEC 62443 Cybersecurity Fundamentals Specialist
+- **[`Autonomy Logic`](https://autonomylogic.com) makes `OpenPLC v4`.**
+  - `v3` hit its end of life, and its team shut its repo on 2026-04-04.
+  - So you should skip guides from the days of `v3`.
+  - The [runtime](https://github.com/autonomy-logic/openplc-runtime) team ships a `Docker` image for `amd64`, `arm64`, and `armv7`.
+  - You can pull them from `ghcr.io/autonomy-logic/openplc-runtime`.
+  - It has no web page like the one in `v3`.
+  - Instead the editor sends its calls to an `HTTPS REST API` on `:8443`.
+  - The runtime builds the program on the device.
+  - The [editor](https://github.com/autonomy-logic/openplc-editor) ships a `Linux AppImage` for `x86-64` and `ARM64`.
+  - It takes the code forms `LD`, `FBD`, `ST`, `SFC`, and `IL`.
+  - Just the desktop editor takes `SFC`.
+  - It speaks `Modbus TCP` as both server and client.
+  - It speaks `Modbus RTU` as the `master`, plus `OPC UA`, `S7comm`, and `EtherCAT`.
+  - `v4` lacks `DNP3` and `EtherNet/IP`.
+  - [`user-docs`](https://github.com/autonomy-logic/user-docs) holds its docs.
+- **`OpenPLC` plays the part of the `Modbus master`.**
+  - The code adds the plant as a `Remote Device`.
+  - That link needs `Modbus TCP`, `127.0.0.1:1502`, and `unit 1`.
+  - Its `FC 2` groups read the plant's `discrete inputs` into `%IX`.
+  - Its `FC 5` groups write `%QX` to the plant's coils.
+  - [The docs for this link](https://github.com/Autonomy-Logic/user-docs/blob/main/docs/openplc-editor/communication/modbus/client.md) show the whole thing.
+  - You must run the `Docker` box with `--network host`, as the install script does.
+  - That flag lets it reach the plant on the `loopback`.
+- **A `Godot` `2D` scene plays the part of the plant.**
+  - The scene runs a `Modbus TCP` server for `remote I/O` on port 1502.
+  - It does not take port 502, since that port needs root.
+  - A client can't write `discrete inputs`.
+  - So the plant can't play the part of the client.
+  - It serves its `photo-eyes` and buttons as `discrete inputs` that a client can just read.
+  - It takes the motors and the `diverter` as coils.
+  - `Godot` lacks a `Modbus` add-on.
+  - So the server takes the form of a small `GDScript` class.
+  - That class wraps [`TCPServer`](https://docs.godotengine.org/en/stable/classes/class_tcpserver.html).
+  - If no request comes in for `0.5 s`, the plant drops each coil to off.
 
-- The certificate needs course **IC32** and its exam. The course comes in
-  four forms: classroom (2 days), IC32V (virtual), IC32E (8 weeks online) and
-  IC32M (self-paced).
-  - The course fee includes the exam: 90 multiple-choice questions in 2 hours.
-  - You can take the exam online.
-  - Cost: $1,728 for ISA members, $2,160 for non-members.
-  - It never needs renewal.
-  - Source: [ISA](https://www.isa.org/certification/certificate-programs/cybersecurity).
-- The certificates that follow it: Risk Assessment, Design and Maintenance
-  Specialist. Holding all four makes you an *Expert*.
-- Free preparation:
-  - [CISA ICS Virtual Learning Portal](https://www.cisa.gov/resources-tools/training/ics-virtual-learning-portal):
-    100W and the 210W series.
-  - [ICS300](https://www.cisa.gov/resources-tools/training/advanced-cybersecurity-industrial-control-systems-ics300).
-  - [NIST SP 800-82r3](https://doi.org/10.6028/NIST.SP.800-82r3).
+### Step 2 builds the sort line
 
-## The deck
+- A belt moves each box past a pair of `photo-eyes`.
+- Each box has one of two heights.
+- A `diverter` sends each tall box to a side belt.
+- The line has start and stop keys.
+- The stop key has the last word in each case.
+- It keeps a count of each kind of box.
+- I write the code twice.
+- The first form, in `Structured Text`, has a `CASE` state `machine`.
+- The next form, in `ladder logic`, has `seal-ins`, `timers`, and `edge detection`.
+- `projects/sorting-line/` holds both forms, the `Modbus` map, and a short clip.
+- `sim/` holds the plant.
+- [`projects/sorting-line/`](projects/sorting-line/README.md) holds the map and the `OpenPLC` steps.
 
-`deck/<topic>.json` holds 167 cards across seven topics: fundamentals,
-the IEC 61131-3 languages, ladder logic, Structured Text/SFC, field devices,
-protocols and OT security. Each card has:
+### Step 3 joins a `Pico 2` and real `24 V` `I/O`
 
-- `source`: the URL it was written from.
-- `excerpt`: verbatim text from that page that supports the answer.
-- optionally `requires`: ids of cards that must be done first. The tutor
-  (now `~/src/tutor`) keeps such a card locked until then; Anki ignores the
-  field.
+- **A `Raspberry Pi Pico 2` runs the code, not a `Pi`.**
+  - The `v4` runtime has no free `GPIO` code for a `Pi`.
+  - The `OpenPLC` firm sells its `GPIO` code as a closed pack.
+  - The free [`libgpiod` plug-in](https://github.com/Autonomy-Logic/openplc-runtime/pull/80) has not reached the main line.
+  - The editor lists the `Raspberry Pico 2`.
+  - For such boards the docs say this:
+  - `"The firmware is uploaded directly to the board via USB"`.
+  - [This page](https://github.com/Autonomy-Logic/user-docs/blob/main/docs/openplc-editor/hardware-configuration/board-selection.md) lists the boards.
+- **The [`Pico 2` data sheet](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) sets these rails.**
+  - `GPIO` has a fixed `3.3 V`.
+  - `VBUS` (pin 40) takes the `5 V` from `USB`.
+  - `VBUS` feeds the relay coils.
+- **These rules guide the wires.**
+  - `24 V` lines reach the `Pico` through the `PC817` opto board and no way else.
+  - The board's out side draws its juice from the `Pico`'s `3.3 V`.
+  - The shop rates the board from `3.6 V` up.
+  - So you should test one line on the bench first.
+  - On the relay board, you take off the `JD-VCC jumper`.
+  - Then `VBUS` feeds the coils (`JD-VCC`).
+  - And the `3.3 V` pin feeds the `logic` (`VCC`).
+  - A low bit turns the relay board's inputs on (`active-low`).
+  - You must not join the `0 V` of the `24 V` side to the `Pico`'s `GND`.
+  - The opto and relay boards split the two sides.
+  - The sensor has a `PNP NO` out line.
+  - Its out line feeds the `IN+` of an opto input.
+  - Its `0 V` line feeds `IN-`.
+- **I bought the parts on 2026-10-05 from two shops.**
+  - No one shop has all of them.
+  - They cost 310.60 `PLN` with the post.
 
-The answers are paraphrased. Only the excerpt is quoted, and it is shown with
-a link to its source.
+I bought these parts from `Kamami`:
+
+- I got one [`Raspberry Pi Pico 2 H`](https://kamami.pl/plytki-bazowe-z-rp2040-i-rp235x/1196679-raspberry-pi-pico-2-h-ze-zlaczami-rp2350-arm-cortex-m33-risc-v-hazard3.html) for 29.05 `PLN`.
+  - The shop sends it with its pins in place.
+- I got one [`PC817` opto board](https://kamami.pl/en/electronic-modules/1183108-pc817-module-with-8-optocouplers.html) for 11.67 `PLN`.
+  - It has 8 lines and takes `3.6-24 V` in.
+- I got one [relay board](https://kamami.pl/moduly-z-wyjsciami-mocy/1200540-modul-przekaznikow-4-kanaly-z-optoizolacja-10-a-250-v-ac-cewka-5-v-5902186331518.html) for 18.27 `PLN`.
+  - It has 4 lines, opto guards, and `5 V` coils.
+- I got one [`Kradex Z74J` box](https://kamami.pl/obudowy/1180010-z74j-ps-obudowa-plastikowa-5905275011629.html) for 16.84 `PLN`.
+- I got one pack of [`F-F jumpers`](https://kamami.pl/przewody-f-f/204596--przewody-polaczeniowe-f-f-roznokolorowe-17-cm-40-szt-5906623440849.html) for 5.69 `PLN`.
+  - The pack holds 40 wires, and each wire has a length of `17 cm`.
+- I got `3 m` of [`16 AWG` wire](https://kamami.pl/przewody-jednozylowe/588149-przewod-jednozylowy-silikonowy-16awg-4m-czerwony-5906623475766.html) for 24.03 `PLN`.
+  - The wire has a `silicone` skin, and the shop sells it `per metre`.
+- I got 4 [`Wago 221-413`](https://kamami.pl/en/quick-couplers/1180759-compact-installation-coupler-3-wire-4mm-221-413-5906623436842.html) links for 11.60 `PLN`.
+  - Each link joins 3 wires.
+- I got one [`4-22 mm` step drill](https://kamami.pl/wiertla-do-metalu/1186564-wiertlo-stopniowe-4-22mm-yato-yt-44741-5906083013270.html) for 16.35 `PLN`.
+  - It drills the holes in the lid.
+
+I bought these parts from `JC Centrum`:
+
+- I got one [`DR-30-24 PSU`](https://jccentrum.pl/produkt/zasilacz-na-szyne-dr-30-24-30w-24v-130a/) for 62.00 `PLN`.
+  - It gives `24 V` at `1.3 A` and fits a `DIN` rail.
+- I got one [`M12` sensor](https://jccentrum.pl/produkt/czujnik-zblizeniowy-indukcyjny-m12-pnp-no-sn-4/) for 27.00 `PLN`.
+  - It has an `inductive`, `PNP NO` build, with `Sn 4 mm`.
+- I got 2 [`XB5AA` push keys](https://jccentrum.pl/produkt/przycisk-sterowniczy-xb5az21-bistabilny-on-off-czarny/) for 30.00 `PLN`.
+  - Each key has a spring that pulls it back.
+  - Each key has a `22 mm` face.
+  - I got a green `NO` key and a red `NC` key.
+- I got one [`E-stop`](https://jccentrum.pl/produkt/przycisk-awaryjny-bezpieczenstwa-nonc-stop-22mm/) for 24.00 `PLN`.
+  - It has a `22 mm` `mushroom` head and `NO+NC`.
+- I got 2 [`AD16-22DS` lamps](https://jccentrum.pl/produkt/lampka-led-sygnalizacyjna-tablicowa-24v-ac-dc-ad16-22ds/) for 11.20 `PLN`.
+  - They take `24 V AC/DC`, and I got a green one and a red one.
+
+The post for both shops cost 22.90 `PLN`.
+**The whole lot cost 310.60 `PLN`.**
+
+The `Kamami` page for the relay board does not claim `3.3 V` drive.
+`Botland`'s page for the same board does claim it.
+So I test it on one line first, and then I wire the rest.
+
+### Step 4 earns the `ISA/IEC 62443 Cybersecurity Fundamentals Specialist` cert
+
+- The cert needs the course **`IC32`** and its test.
+  - You can take the course in four forms.
+  - The class form takes 2 days in a room.
+  - `IC32V` gives you a live class on the web.
+  - `IC32E` gives you 8 weeks of class on the web.
+  - `IC32M` lets you set your own pace.
+  - The course fee buys the test as well.
+  - The test asks 90 `multiple-choice` things, and you get 2 hours.
+  - You can take the test online.
+  - It costs $1,728 for `ISA` folk who pay to join, and $2,160 for the rest.
+  - The cert has no end date.
+  - So you never have to earn it again.
+  - [`ISA`](https://www.isa.org/certification/certificate-programs/cybersecurity) gives these facts.
+- I list the three certs that come next.
+  - They have the names `Risk Assessment`, `Design`, and `Maintenance Specialist`.
+- With all four, you earn the rank of *`Expert`*.
+- These links help you learn for free:
+  - The [`CISA ICS Virtual Learning Portal`](https://www.cisa.gov/resources-tools/training/ics-virtual-learning-portal) has `100W` and the `210W` set.
+  - [`ICS300`](https://www.cisa.gov/resources-tools/training/advanced-cybersecurity-industrial-control-systems-ics300) gives a free course too.
+  - [`NIST SP 800-82r3`](https://doi.org/10.6028/NIST.SP.800-82r3) gives a free guide too.
+
+## The deck holds 167 cards
+
+`deck/<topic>.json` holds 167 cards in 7 themes.
+
+- The first theme holds the core facts.
+- The next one holds the `IEC 61131-3` code forms.
+- Three more themes hold `ladder logic`, `Structured Text/SFC`, and field parts.
+- The last two hold the wire codes and `OT` safe work.
+
+Each card has these fields:
+
+- `source` holds the `URL` that the card came from.
+- `excerpt` holds a word-for-word quote from that page.
+- That quote backs the claim on the card.
+- `requires` may list the cards that you must do first.
+  - The tutor, now in `~/src/tutor`, keeps such a card shut until then.
+  - `Anki` skips that field.
+
+The cards put each claim in new words.
+Just the quote keeps the source's words.
+The card shows that quote with a link to its source.
 
 ```bash
 scripts/setup_dev.sh
-.venv/bin/python -m plc_lab check   # every excerpt must be in its source
-.venv/bin/python -m plc_lab build   # -> build/automation.apkg (Automation::<topic>)
-scripts/deploy.sh                   # check + build + import into anki-syncserver
+.venv/bin/python -m plc_lab check   # this step checks that each quote sits in its source
+.venv/bin/python -m plc_lab build   # this step makes `build/automation.apkg` (`Automation::<topic>`)
+scripts/deploy.sh                   # this script runs check and build, then loads the deck into `anki-syncserver`
 ```
 
-The tutor moved to its own repo, `~/src/tutor`, with a copy of these cards in
-`subjects/automation/deck/`. Its **Edit cards** view writes that copy, not
-this `deck/`, so the two can drift: an edit made in the tutor reaches the Anki
-package only once it is copied back here.
+The tutor now has its own repo, `~/src/tutor`.
+That repo keeps a copy of these cards in `subjects/automation/deck/`.
+Its **Edit cards** view writes that copy, not this `deck/`.
+So the two copies can lose sync.
+You make an edit in the tutor.
+The `Anki` package gets that edit once you copy it back here.
+It does not get it till then.
 
-`check` fetches each source once into `~/.cache/plc-lab/sources`, reduces it
-to plain text (PDFs go through `pdftotext`) and requires the excerpt to
-appear in it. `build` refuses to write a package while any excerpt is
-missing. Note ids are stable, so re-importing an updated package updates
-the cards in place.
+`check` grabs each source once into `~/.cache/plc-lab/sources`.
+It cuts the page down to plain text.
+`pdftotext` does that job for each `PDF`.
+Then that text must hold the quote.
+`build` won't write a package while a quote is gone.
+Each note keeps the same `id`.
+So a fresh load puts the new text in the old cards.
 
-## Licence
+## The code and cards have these terms of use
 
-- The code is under the MIT licence (`LICENSE`).
-- The card text is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
-  because many excerpts are quoted from Wikipedia.
-- Every other excerpt is a short attributed quotation that stays its
-  owner's. Each card links to its source.
+- The `MIT` terms in `LICENSE` set the rules for the code.
+- The [`CC BY-SA 4.0`](https://creativecommons.org/licenses/by-sa/4.0/) terms set the rules for the text of the cards.
+- I chose those terms since lots of quotes come from `Wikipedia`.
+- Each quote from a site that is not `Wikipedia` has a short length.
+- Each such quote gives the name of its source.
+- Its own source still owns such a quote.
+- Each card has a link to its source.
