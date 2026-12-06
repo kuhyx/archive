@@ -1,17 +1,19 @@
-# habit_stack
+# The `habit_stack` repo holds a new Flutter app
 
-A new Flutter project.
+## These links help you start with Flutter
 
-## Getting Started
+The `habit_stack` repo holds the start of a Flutter app.
 
-This project is a starting point for a Flutter application.
+These links help you if this app is your first Flutter app.
 
-A few resources to get you started if this is your first Flutter project:
+- The [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter) page shows you the base of Flutter.
+- The [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab) guide helps you build your first app.
+- The [Flutter guide list](https://docs.flutter.dev/reference/learning-resources) points you to more help.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The [online docs](https://docs.flutter.dev/) give you more help to start with Flutter work.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The docs hold step by step guides and code to copy.
+
+The docs also give tips on how to build phone apps.
+
+The docs also hold a full API guide.
