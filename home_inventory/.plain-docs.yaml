@@ -1,0 +1,25 @@
+# Words this README needs to talk about the app.
+lang: en
+terms:
+  item:
+    forms: [item, items]
+    means: Each item names one thing that you own and track in the app.
+  place:
+    forms: [place, places]
+    means: A place names a spot in the house, like a room or a shelf.
+  parent:
+    means: The parent place holds the child place in the tree.
+  filter:
+    forms: [filter, filters]
+    means: A filter hides each item that does not match what you set.
+  merge:
+    forms: [merge, merges, merged]
+    means: A merge joins the log of one device with the log of the next.
+  icon:
+    forms: [icon, icons]
+    means: An icon shows an app as a small image in the app list.
+  profile:
+    means: A profile keeps the data of one Chrome user.
+names:
+  Locations: The Locations tab shows the tree of places.
+  Shopping: The Shopping tab shows what to buy and what to sell.
