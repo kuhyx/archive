@@ -1,0 +1,35 @@
+# Words the README needs to talk about a rain app. Each keeps one sense.
+lang: en
+terms:
+  umbrella:
+    means: An umbrella keeps the rain off you.
+  forecast:
+    forms: [forecast, forecasts]
+    means: A forecast tells you how much rain will fall in each hour.
+  ensemble:
+    means: An ensemble runs one rain model a lot of times, each with small shifts.
+  member:
+    forms: [member, members]
+    means: Each member gives one run of the forecast.
+  alarm:
+    forms: [alarm, alarms]
+    means: An alarm wakes the app at a set time.
+  pressure:
+    means: Air pressure tells you the weight of the air on the ground.
+  weekend:
+    forms: [weekend, weekends]
+    means: The weekend gives you two days off at the end of each week.
+  debug:
+    means: A debug build lets you trace each step of the app.
+  sleet:
+    means: Sleet brings rain with bits of ice in it.
+  release:
+    means: A release build ships the app to each user.
+names:
+  Meteo: Open-Meteo gives free data on rain and wind.
+  Open: Open-Meteo puts its code and its data in the open.
+  ECMWF: ECMWF runs a rain model for the whole world.
+  GFS: GFS runs a rain model from the US.
+  mm: One mm of rain fills a flat dish one mm deep.
+  Monday: We call the first work day Monday.
+  Friday: We call the last work day Friday.
