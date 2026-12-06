@@ -1,89 +1,129 @@
-# leisure-watch
+# `leisure-watch` signs facts on how you use the desktop
 
-**Stood down 2026-11-16.** The gaming/leisure budget is gone (earned_time
-0.22.0: `leisure_active()` is always false, `go-live` refuses), so nothing
-consumes these facts. `./install.sh --uninstall` disables the unit and removes
-the browser extension from Helium (conf + root wrapper) and LibreWolf and the
-root switch file; it keeps the pip package (the enforcer imports
-`leisure_watch.procscan`), the day logs and the LibreWolf prefs. Do not run
-`install.sh` or `scripts/deploy.sh` without `--uninstall` unless the watcher
-is wanted again.
+**We shut `leisure-watch` down on 2026-11-16.**
+`earned_time` 0.22.0 drops the budget for games and leisure.
+In it, `leisure_active()` always gives false, and `go-live` says no.
+So no code reads these facts now.
 
-Publishes signed facts about whether the desktop is being used for
-**leisure** (games, video, browsing, messaging), is **free** (productive), or
-is **paused** (a locker holds its grab, or i3lock runs). Phase 1 of the
-leisure-budget rollout (`TODO-leisure-rollout.md`): it only *measures*; the
-root steam-backlog-enforcer stays the only accountant.
+`./install.sh --uninstall` turns off the `systemd` job.
+It drops the browser add-on from `Helium`, with its `conf` file.
+It also drops the root wrap script of that add-on.
+It also drops the add-on from `LibreWolf`.
+It drops the root switch file too.
+It keeps the `pip` package, since the guard needs `leisure_watch.procscan`.
+It also keeps the day logs and the `LibreWolf` `prefs`.
+You should not run `install.sh` or `scripts/deploy.sh` with no `--uninstall` flag.
+You run them bare just to bring the watch back.
 
-## What it watches (every 5 s)
+`leisure-watch` puts out signed facts on how you use the desktop.
+It marks your time as **leisure**: games, clips, the web, and chat.
+It marks your time as **free** when you get work done.
+It marks your time as **paused** when a lock holds its grab.
+It also marks **paused** time when `i3lock` runs.
+This tool forms Phase 1 of the roll out for the leisure budget.
+`TODO-leisure-rollout.md` lays out that roll out.
+In this phase, it just *counts* the time.
+The root guard (`steam-backlog-enforcer`) stays the one tool that keeps the books.
 
-- **Focus** (X11 `_NET_ACTIVE_WINDOW` → `_NET_WM_PID`, `WM_CLASS`, title),
-  ignored while idle (`xprintidle` ≥ 180 s).
-- **Media** — uncorked pipewire sink inputs (`pactl -f json list sink-inputs`)
-  and audible browser tabs, counted whether focused or not.
-- **Games** — Steam (`SteamAppId`), launchers and counted processes, via
-  `leisure_watch.procscan` (moved from the enforcer).
-- **Pause** — gatelock claims whose grab is held, or a running i3lock.
-- **Browsers** — Helium and LibreWolf report the active tab and audible tabs
-  through our WebExtension (`extension/`) to `http://127.0.0.1:8775/report`.
-  A focused browser whose report is older than 15 s, or any other browser,
-  counts as leisure (fail closed).
+## The tool checks five things each `5 s`
 
-Allowlists: `leisure_watch/default_allowlist.toml`, extended by
-`~/.config/leisure-watch/allowlist.toml` (same tables; reloaded on change).
+- **Focus**: the tool reads the `X11` `_NET_ACTIVE_WINDOW`.
+  From there, it reads `_NET_WM_PID`, `WM_CLASS`, and the name of the window.
+  It skips the focus when `xprintidle` shows `180 s` or more.
+- **Sound**: it counts each `pipewire` sink stream that plays now.
+  `pactl -f json list sink-inputs` lists those streams.
+  It also counts each browser tab that makes a sound, with focus or not.
+- **Games**: it reads `Steam` (`SteamAppId`) and the game launch apps.
+  It also reads each task that the tool should count.
+  `leisure_watch.procscan` does this work.
+  This repo got the code from the guard.
+- **Pause**: it sees each `gatelock` claim that holds its grab, or a live `i3lock`.
+- **Browsers**: two browsers, `Helium` and `LibreWolf`, send the front tab.
+  They also send each tab with sound.
+  Our add-on (`extension/`) sends them to `http://127.0.0.1:8775/report`.
+  A browser with focus and an old note counts its time as leisure.
+  The tool counts a note as old past `15 s`.
+  Each other browser counts its time as leisure too.
+  This rule makes the tool fail closed.
 
-## Output
+`leisure_watch/default_allowlist.toml` holds the base `allowlist`.
+`~/.config/leisure-watch/allowlist.toml` adds rows to it, with the same tables.
+The tool loads them fresh on each change.
 
-- `$XDG_RUNTIME_DIR/leisure-watch/now.json` — contract C3, HMAC-SHA256 signed
-  with `/etc/workout-locker/hmac.key`.
-- `~/.local/share/leisure-watch/<YYYY-MM-DD>.jsonl` — seconds per
-  `(state, source, key)` for the allowlist review (06:00 day boundary).
+## The tool writes two files
 
-## Use
+- `$XDG_RUNTIME_DIR/leisure-watch/now.json` keeps the rules of `contract C3`.
+  The key in `/etc/workout-locker/hmac.key` signs the file with `HMAC-SHA256`.
+- `~/.local/share/leisure-watch/<YYYY-MM-DD>.jsonl` counts the seconds per `(state, source, key)`.
+  You read that file to check the `allowlist`.
+  The log starts each new day at 06:00.
+
+## These steps run the tool
 
 ```sh
-./install.sh                                  # package, extension, user unit
-python3 -m leisure_watch status --json        # the live computed state
-python3 -m leisure_watch report [--day D]     # top leisure keys of a day
-leisure-watch go-live --dry-run               # Phase 2: preflight, writes nothing
-leisure-watch go-live [--force] [--date D]    # Phase 2 on from tomorrow (sudo)
-leisure-watch go-live --undo                  # back to the old budget
+./install.sh                                  # it sets up the package, the add-on, and the user job
+python3 -m leisure_watch status --json        # it shows the live state
+python3 -m leisure_watch report [--day D]     # it lists the top leisure keys of a day
+leisure-watch go-live --dry-run               # it checks Phase 2 first, and it writes nothing
+leisure-watch go-live [--force] [--date D]    # it turns on Phase 2 from the next day; it needs root
+leisure-watch go-live --undo                  # it brings back the old budget
 ```
 
-## Phase 2 (dormant until `go-live`)
+## You start Phase 2 with the `go-live` command
 
-`go-live` preflights (watcher + fresh `now.json`; both extensions seen in
-24 h running at least the extension version this package ships, both
-persisted in `~/.local/state/leisure-watch/ext.json`; enforcer active with
-fresh shadow fields; every live gatelock claim has `grab_held`), then
-`sudo install`s tomorrow's gaming day (or `--date`, at most 14 days ahead)
-into `/etc/leisure-watch/leisure_from`. Already live = exit 0. The watcher
-disables `kuhytrack-budget.timer` on the first tick of that day (Q13: it
-runs until Phase 2 enforces); `--undo` re-enables it. Whether it is on is
-only ever `earned_time.leisure_active(gaming_day)`.
+`go-live` first checks these facts:
 
-`GET http://127.0.0.1:8775/status` →
-`{"active", "spent", "allow", "local_hosts", "deny_ports",
-"internal_schemes", "used_seconds", "budget_seconds", "day"}`. `spent` =
-enforcer `seconds >= budget_seconds` for today's 06:00 day; dormant is never
-spent; active + unreadable state, or `last_tick_at` older than 60 s, fails
-closed (spent); another `day_key` = nothing used yet. When active and spent
-the extension sends every tab that is not free (non-allowlisted web pages,
-`file:`, `view-source:`, `blob:`, `data:`, `ftp:`) to its bundled
-`spent.html`; browser-internal schemes stay (same matcher as Python, lists
-from `/status`). It persists the last `/status`: while the daemon is
-unreachable a last-known active status blocks as if spent. Every report
-carries the extension `version`. The full computed document moved to
-`GET /now`.
+- The watch runs and writes a fresh `now.json`.
+- The tool saw both add-ons in the last `24 h`.
+- Each add-on runs the build that this package ships, or a later one.
+- `~/.local/state/leisure-watch/ext.json` keeps both of those facts.
+- The guard runs, and its `shadow` fields hold fresh data.
+- Each live `gatelock` claim has `grab_held`.
 
-`now.json` `reasons[]` entries with a pid carry an optional `start`
-(`/proc/<pid>/stat` field 22, raw ticks) so a killer can spare a reused
-pid: `facts.Reason(source, key, pid, label, start=None)`.
+Then it writes the next game day into `/etc/leisure-watch/leisure_from` with `sudo install`.
+The `--date` flag picks a day up to 14 days out instead.
+If the day is live by now, the tool gives back `exit 0`.
+The watch turns off `kuhytrack-budget.timer` on the first tick of that day.
+Per `Q13`, `kuhytrack-budget.timer` runs its job until Phase 2 takes charge.
+`--undo` turns that job on once more.
+Just `earned_time.leisure_active(gaming_day)` tells if Phase 2 is on.
 
-Library API for the root enforcer (stdlib only): `leisure_watch.procscan`,
-`leisure_watch.lockstate.paused_by()`,
-`leisure_watch.facts.read_now(path, now, max_age=15)`,
-`leisure_watch.daylog.gaming_day(ts)`.
+A `GET` on `http://127.0.0.1:8775/status` gives back these keys.
 
-`kuhytrack/` is the kuhytrack history store, imported with its history via
-git subtree; it keeps its own gates and layout.
+```json
+{"active", "spent", "allow", "local_hosts", "deny_ports",
+"internal_schemes", "used_seconds", "budget_seconds", "day"}
+```
+
+The guard sets `spent` once it counts `seconds >= budget_seconds`.
+The guard counts that on the game day that starts at 06:00 this day.
+Phase 2 at rest never marks the day as `spent`.
+The tool may see `active` and still fail to read the state.
+Or the `last_tick_at` stamp may show an age of more than `60 s`.
+Then the tool fails closed and marks the day as `spent`.
+A new `day_key` shows that you used no time yet.
+
+The add-on acts once the state shows both `active` and `spent`.
+It sends each tab that is not free to its own `spent.html`.
+A site that the `allowlist` lacks makes its tab not free.
+Each of `file:`, `view-source:`, `blob:`, `data:`, and `ftp:` makes its tab not free.
+The add-on keeps each tab on a built-in scheme of the browser.
+It runs the same match code as `Python`, with lists from `/status`.
+The add-on keeps the last `/status` that it got.
+The add-on may fail to reach the `daemon`.
+Then a last known `active` state blocks the tabs, the same as `spent`.
+Each note from the add-on holds its `version`.
+`GET /now` now gives the full doc that the tool builds.
+
+In `now.json`, each `reasons[]` entry with a `pid` can hold an optional `start`.
+That `start` holds field 22 of `/proc/<pid>/stat`, in raw ticks.
+So a kill tool can spare a `pid` that a new task got.
+`facts.Reason(source, key, pid, label, start=None)` builds such an entry.
+
+The root guard calls this `API` with just the `stdlib`.
+The API holds `leisure_watch.procscan` and `leisure_watch.lockstate.paused_by()`.
+It also holds `leisure_watch.facts.read_now(path, now, max_age=15)` and `leisure_watch.daylog.gaming_day(ts)`.
+
+`kuhytrack/` holds the `kuhytrack` store of past use.
+`git subtree` brought it in with its whole past.
+It keeps its own gates and its own file tree.
