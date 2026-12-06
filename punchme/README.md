@@ -1,84 +1,119 @@
-# punchme
+# The `punchme` app tracks the hours you work
 
-Check in when your workday starts, check out when it ends, and know whether
-you are ahead of or behind your contracted hours.
+The app logs the start of your work day when you check in.
+It logs the end of the day when you check out.
+It shows if you owe hours to your job deal.
+It also shows if you have hours to spare.
 
-The home screen is one enormous button. Tapping it starts a **three-second
-cancellable window** — tap again to abort — after which CHECK IN becomes its
-exact visual inverse, CHECK OUT. The time recorded is the moment of the *first*
-tap, never the moment the window closes.
+The home screen shows one huge button.
+A tap starts a wait of three seconds, and you can stop it.
+You tap once more to stop the wait.
+The button then shows `CHECK OUT` in place of `CHECK IN`.
+The `CHECK OUT` look gives the exact flip of the `CHECK IN` look.
+The app logs the time of the *first* tap.
+It never logs the end time of the wait.
 
-Android only. Everything is stored on the device; there is no sync.
+Only Android phones run the app.
+The app keeps all its data on the device.
+The app has no sync.
 
-## Screens
+## The app has four screens
 
-- **Home** — the button, plus today's times and running total.
-- **Statistics** — hours missing or in surplus over the week, month and year.
-- **History** — every recorded day; tap one to correct its times, or add a day
-  you forgot to record.
-- **Settings** — hours per working day, which weekdays you work, a calendar of
-  free days, and exports.
+- `Home` shows the button, the times of this day, and the sum so far.
+- `Statistics` shows the hours you lack or have spare per week, month, and year.
+- `History` lists each day that the app logged.
+- A tap on a day in `History` lets you fix its times.
+- In `History`, you can also add a day that you did not log.
+- `Settings` sets the hours per work day and your work days of the week.
+- `Settings` also holds a calendar of free days and the exports.
 
-## Today's target
+## The app sets a goal for the day
 
-Checking in works out how long today should be so that no statistics card
-stays red: the required day, plus a slice of the first card that is behind.
-It offers to hand that clock time to the system Clock app as an alarm, and
-shows it under the button while the day runs.
+When you check in, the app works out how long this day should last.
+It picks the length so that no card on `Statistics` stays red.
+The goal takes the full work day.
+It adds a slice from the first card that shows a gap.
+The app can hand that clock time to the `Clock` app as an alarm.
+It shows the time below the button while the day runs.
 
-- **Week** behind → the whole shortfall is added to today. 7h56m on Monday
-  makes Tuesday's target **8h04m** — check in at 09:00, out at 17:04.
-- Week fine, **month** behind → the month's shortfall is spread over the
-  working days left in the week, today included.
-- Week and month fine, **year** behind → the year's shortfall is spread over
-  the working days left in the month, today included.
+- If the **week** shows a gap, the app adds that gap to this day.
+- For one case, you log `7h56m` on the first day of the week.
+- That gap sets the goal for day two to **`8h04m`**.
+- So a check in at `09:00` needs a check out at `17:04`.
+- If only the **month** shows a gap, the app splits that gap.
+- It spreads the parts on the work days left in the week.
+- That list of days holds this day too.
+- If only the **year** shows a gap, the app splits that gap.
+- It spreads the parts on the work days left in the month.
+- That list of days holds this day too.
 
-The numbers are the ones the statistics cards show, so the alarm and the red
-chip never disagree. Being ahead never shortens a day — the target is always
-at least the required day. The check-out is capped at 23:59: the Clock alarm
-carries only an hour and a minute, so a time past midnight would fire at the
-wrong moment today; the dialog says how much is still uncovered.
+The app takes the same sums that the `Statistics` cards show.
+So the alarm and the red chip always show the same thing.
+Spare hours never cut the length of a day.
+The goal always has at least the length of the full work day.
+The app caps the check out at `23:59`.
+The `Clock` alarm holds just an hour and a minute.
+An alarm for a time past `00:00` would wake you at the wrong hour.
+A box then tells you how much of the gap the goal can't fill.
 
-## Exports
+## The app writes three kinds of files
 
-CSV, JSON, and iCalendar (`.ics`), each handed to the Android share sheet.
-The `.ics` gives every day a stable UID derived from its date, so re-importing
-an export **updates** the existing events instead of duplicating your history.
+An export writes a file in `CSV`, JSON, or `iCalendar` form.
+The `iCalendar` file has a name that ends in `.ics`.
+The app hands each file to the share sheet of Android.
+The `.ics` file gives each day a fixed `UID` that comes from its date.
+So a second load of an export just **sets** the old events right.
+It does not add a twin of each past day.
 
-## How the numbers work
+## These rules shape the sums
 
-- A day is exactly one check-in / check-out pair, keyed by the **check-in**
-  date — an overnight shift (in 22:00, out 02:00) belongs wholly to the day it
-  started on and counts in full.
-- Expected hours accrue only for **finished** working days. A day you are still
-  checked into is excluded from both sides and shown separately as a running
-  total, so Monday morning reads 0 rather than a full day behind; once you
-  check out, that day's hours count and the day is expected too.
-- Expectation also starts no earlier than your **first recorded day**, so a
-  fresh install reads "On track" instead of owing every working day since
-  1 January.
-- A past day with no check-out counts as **zero hours**, never as elapsed time.
-  It is flagged in History as "missing check-out" — fix it there.
-- Timestamps are stored as local ISO-8601 *with* the UTC offset, and dates are
-  stepped with the `DateTime` constructor rather than a 24-hour `Duration`, so
-  a 23- or 25-hour DST day stays correct.
+- A day holds just one check in and one check out.
+- The **check in** date picks the day for the pair.
+- So the start day owns a night shift from `22:00` to `02:00`.
+- That day counts the whole shift.
+- The app adds owed hours just for **done** work days.
+- The app skips the day of a check in with no check out yet.
+- It keeps that day out of both sides of the sum.
+- The `Home` screen shows it on its own as the sum so far.
+- So `Statistics` shows `0` at dawn on the first day of the week.
+- It does not show a gap of a full day.
+- Once you check out, the app counts the hours of that day.
+- The app then adds the hours of that day to the owed sum.
+- The app counts no owed time from days before the **first day you logged**.
+- So the app shows `On track` right after a fresh install.
+- It does not owe each work day since `1 January`.
+- The app counts **`0` hours** for a past day with no check out.
+- It never counts the time that has passed since then.
+- `History` puts the `missing check-out` mark on that day.
+- You fix the day there.
+- The app writes each time stamp as local `ISO-8601` text.
+- Each stamp *also* holds its shift from `UTC`.
+- It steps dates with a new `DateTime` each time.
+- It does not add a `Duration` of `24` hours.
+- So a `DST` day of `23` or `25` hours gets the right sum.
 
-## Development
+## These steps build and test the app
 
 ```sh
 flutter pub get
-bash scripts/ci_mirror.sh     # analyze, format, test, coverage gates, build APK
+# The script runs the `analyze`, `format`, and `test` steps.
+# It also runs the coverage gates and builds the `APK`.
+bash scripts/ci_mirror.sh
 ```
 
-`scripts/ci_mirror.sh` is the whole gate and mirrors CI exactly. It enforces
-**100% line coverage** plus a completeness check — a `lib/` file that no test
-imports is absent from `lcov.info` rather than reported at 0%, so counting only
-the report would fail open. A line that genuinely cannot be executed under
-`flutter_test` is opted out at the line with `// coverage:ignore-line` and a
-reason; there is exactly one, on `main()`.
+`scripts/ci_mirror.sh` holds the whole gate.
+It runs the same steps as CI, in the exact same way.
+It needs **`100%` line coverage**.
+It also checks that each file in `lib/` has a test.
+If no test loads a `lib/` file, `lcov.info` leaves that file out.
+`lcov.info` gives it no `0%` line.
+So a gate that reads just `lcov.info` would let such files pass.
+`flutter_test` can't run a few lines.
+Such a line gets `// coverage:ignore-line` and a note on why.
+The repo has just one such line, on `main()`.
 
-Install the hooks with `scripts/install_hooks.sh`.
+You set up the hooks with `scripts/install_hooks.sh`.
 
-## Licence
+## The code takes the `MIT` terms
 
-MIT — see [LICENSE](LICENSE).
+[The `LICENSE` file](LICENSE) holds the full `MIT` text.
