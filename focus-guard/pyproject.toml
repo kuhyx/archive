@@ -1,6 +1,6 @@
 [project]
 name = "focus-guard"
-version = "0.1.1"
+version = "0.1.2"
 description = "Tkinter/systemd gate that locks the PC after a missed focus-project day until today's minutes are in"
 requires-python = ">=3.14"
 # gatelock: shared lock-window/arbiter backend (all the lockers).
