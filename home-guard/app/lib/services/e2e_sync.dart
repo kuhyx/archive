@@ -67,7 +67,7 @@ class _NoLegacyCopy implements RemoteStore {
 
   @override
   Future<List<String>> listDirectory(String path) => path == kOldSyncPrefix
-      ? Future.value(const <String>[])
+      ? Future.syncValue(const <String>[])
       : _inner.listDirectory(path);
 
   @override

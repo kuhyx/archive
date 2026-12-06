@@ -2,7 +2,7 @@ name: home_guard_app
 description: "home-guard phone app: shows the zone the PC is waiting on and uploads a camera-only photo echoing the PC's single-use challenge token."
 publish_to: 'none'
 
-version: 1.0.81+2
+version: 1.0.82+2
 
 environment:
   sdk: ^3.12.2
@@ -52,7 +52,7 @@ dependencies:
   kuhy_credit:
     git:
       url: https://github.com/kuhyx/utils
-      ref: kuhy-credit-v0.3.2
+      ref: kuhy-credit-v0.3.4
       path: kuhy_credit/flutter
   # Flutter 3.50 deprecates package:flutter/material.dart; the shared UI
   # packages (sync_settings_ui, crdt_sync_flutter) already sit on
@@ -77,7 +77,7 @@ dev_dependencies:
   flutter_launcher_icons: 0.14.4
   flutter_test:
     sdk: flutter
-  very_good_analysis: ^11.0.0
+  very_good_analysis: ^11.1.0
 
 flutter:
   uses-material-design: true
