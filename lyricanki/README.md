@@ -1,70 +1,81 @@
-# lyricanki
+# The `lyricanki` app turns a song into Anki cards
 
-Turn a song into an Anki vocabulary deck: every unique word in the lyrics,
-lemmatised, glossed from a real dictionary, with the lyric line it came from.
+The app turns a song into a deck of Anki cards.
+The deck gets each word of the song text once.
+The app finds the root form of each word.
+A real dictionary gives the sense of each word.
+Each card also shows the line of the song that held the word.
 
-Pick a track, untick the words you already know, export a `.apkg`, import it
-into Anki or AnkiDroid. Spanish today; the pack format is language-agnostic.
+You pick a track and clear the box of each word that you know.
+The app then writes a `.apkg` file for you.
+You load that file in Anki or AnkiDroid.
+The app reads Spanish songs for now.
+The pack form can hold words in each tongue.
 
-A card looks like this — word, part of speech, gloss, and the line it appeared
-in:
+Each card has four fields.
 
-| Field | Example |
-| --- | --- |
-| Word | `saber` |
-| POS | `verb` |
-| Gloss | `to know, to understand (a fact); to find out` |
-| Line | `Quiero desnudarte a besos despacito` |
+- The `Word` field holds a word like `saber` from the song.
+- The `POS` field holds the part of speech, like `verb` for that word.
+- The `Gloss` field holds the sense, like `to know, to understand (a fact); to find out` here.
+- The `Line` field holds the song line, like `Quiero desnudarte a besos despacito` here.
 
-## Running it
+## These steps run the app
 
 ```bash
 flutter pub get
-flutter run                       # desktop
-flutter run -d <android-device>   # phone
+flutter run                       # it runs the app on the desktop
+flutter run -d <android-device>   # it runs the app on your phone
 ```
 
-On first launch the app has no dictionary. Tap the storage icon and download
-the pack — 43 MB, published as a GitHub release asset, so nothing is hosted
-and nothing is metered.
+At first start, the app has no dictionary.
+You tap the icon for the app files and get the pack.
+The pack takes 43 MB.
+A release on GitHub holds the pack as a file.
+So we host no server for it.
+No one counts or bills the data that flows.
 
-## Where things live
+## This map shows where the code lives
 
-| Path | What |
-| --- | --- |
-| `lib/services/pack/` | Downloading, storing and reading the dictionary pack |
-| `lib/services/pipeline/` | Tokenising lyrics and building cards |
-| `lib/services/apkg/` | Writing the `.apkg`, including Anki's schema and note guids |
-| `lib/screens/` | Search, track picker, review, pack management |
-| `tools/pack_builder/` | Developer tool that builds the pack; never shipped |
+- `lib/services/pack/` gets, stores, and reads the dictionary pack.
+- `lib/services/pipeline/` splits the song text into words and builds the cards.
+- `lib/services/apkg/` writes the `.apkg` file with the Anki schema and the note `guid` keys.
+- `lib/screens/` holds the screens for search, track pick, word check, and packs.
+- `tools/pack_builder/` holds the tool that builds the pack.
+- Only the app team runs that tool, and the app never ships it.
 
-Packs are downloaded into external app storage on Android
-(`/sdcard/Android/data/com.kuhy.lyricanki/files/packs`) rather than the
-app-private documents directory, so a 43 MB pack can be side-loaded with
-`adb push` instead of pulled over the network on every test install. Exports
-go to `files/exports` in the same place, for the same reason, and are handed
-to AnkiDroid through the share sheet — from API 30 the storage picker cannot
-browse into `Android/data`, so telling the user a path is not enough.
+On Android, the app puts each pack in its own folder.
+The shared disk holds that folder.
+The folder `/sdcard/Android/data/com.kuhy.lyricanki/files/packs` holds them.
+The app does not put them in its private docs folder.
+So `adb push` can load a 43 MB pack from your PC.
+So each test install does not pull the pack from the network.
+The app puts each deck file in `files/exports` in that same place.
+The app does that for the same cause.
+The share sheet then hands the deck to AnkiDroid.
+From API 30, the file pick screen in Android can't show the `Android/data` folder.
+So a path in the text does not help the user.
 
-## Checks
+## These scripts check the code
 
 ```bash
-./scripts/ci_mirror.sh            # analyze, format, tests, 100% line coverage
-./scripts/phone_verify.sh         # build, install and side-load onto the phone
+./scripts/ci_mirror.sh            # it runs `analyze`, `format`, the tests, and 100% line coverage
+./scripts/phone_verify.sh         # it builds the app, installs it, and puts the files on the phone
 ```
 
-`ci_mirror.sh` is what CI runs. Coverage is a hard gate at 100% with no
-suppressions, and every file is capped at 250 lines.
+CI runs the `ci_mirror.sh` script.
+The coverage gate needs 100% and lets you skip no line.
+The gate caps each file at 250 lines.
 
-The pack builder has its own suite:
+The tool that builds the pack has its own test suite:
 
 ```bash
 cd tools/pack_builder && python3 -m pytest
 ```
 
-## Building a pack
+## The pack tool builds a pack
 
-See `tools/pack_builder/README.md`. Short version: it turns kaikki.org
-Wiktionary extracts into SQLite, and the order of the extracts matters —
-English Wiktionary must come first, because it is the one that defines Spanish
-words *in English*.
+You can read the full steps in `tools/pack_builder/README.md` file.
+In short, the tool turns Wiktionary files from `kaikki.org` into an SQLite file.
+The tool must read those files in the right line.
+The tool must read the English Wiktionary file first.
+That file gives the sense of Spanish words in English.

@@ -1,0 +1,23 @@
+# Long words that the README of lyricanki needs (see ~/src/utils/plain_docs).
+lang: en
+terms:
+  dictionary:
+    forms: [dictionary, dictionaries]
+    means: The dictionary pack gives the sense of each word.
+  release:
+    forms: [release, releases]
+    means: A release on GitHub holds the built files of one version.
+  icon:
+    forms: [icon, icons]
+    means: An icon shows a small sign on the screen.
+  schema:
+    forms: [schema, schemas]
+    means: The schema sets the shape of each table in the file.
+names:
+  Anki: Anki shows you cards and asks you to name the word.
+  AnkiDroid: AnkiDroid runs Anki on an Android phone.
+  Spanish: Folks in a lot of lands speak Spanish.
+  English: This doc writes its text in English.
+  Wiktionary: Wiktionary holds a free word list on the web.
+  SQLite: SQLite keeps a whole SQL store in one file.
+  MB: One MB holds a lot of data.
