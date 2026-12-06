@@ -1,7 +1,7 @@
 ## Commands
 
 - run: `python3 -m focus_guard status` (verdict, never locks); `python3 -m focus_guard lock` (demo window with a close button)
-- test: `env -u DISPLAY xvfb-run -a .venv/bin/python -m pytest -p no:cacheprovider -q` (always under xvfb-run, never the live display: `tests/conftest.py` aborts the session on any DISPLAY that is not an xvfb-run one)
+- test: `scripts/test.sh` (always under xvfb-run, never the live display: `tests/conftest.py` aborts the session on any DISPLAY that is not an xvfb-run one)
 - test-changed: `scripts/test_changed.sh`
 - lint: n/a: dropped (kuhy, 2026-11-27)
 - coverage: n/a: dropped (kuhy, 2026-11-27)
