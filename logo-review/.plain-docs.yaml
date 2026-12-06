@@ -1,0 +1,23 @@
+# Words the README needs to talk about logos and their review.
+lang: en
+terms:
+  logo:
+    forms: [logo, logos]
+    means: A logo marks a brand with a small sign.
+  designer:
+    forms: [designer, designers]
+    means: The designer draws the logos and sends new rounds.
+  filter:
+    forms: [filter, filters]
+    means: A filter hides each logo that does not match a rule.
+  avatar:
+    forms: [avatar, avatars]
+    means: An avatar shows a small round image of a user.
+  hash:
+    means: A hash makes a short code from a key, and hides the key.
+  proxy:
+    forms: [proxy, proxies]
+    means: A proxy takes each call from the web and sends it to the server.
+names:
+  Caddy: Caddy serves sites on the web, and it can act as a proxy.
+  kuhy: kuhy owns this repo and the logo set.
