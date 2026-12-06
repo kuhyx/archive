@@ -7,7 +7,7 @@ codespell==2.4.3
 coverage==7.18.0
 earned-time @ git+https://github.com/kuhyx/utils@earned-time-v0.24.0#subdirectory=earned_time
 howlongtobeatpy==1.0.24
-kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.2#subdirectory=kuhy_credit
+kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.4#subdirectory=kuhy_credit
 leisure-watch @ git+https://github.com/kuhyx/leisure-watch@leisure-watch-v0.2.10
 mcp==2.3.0
 mypy==2.4.1
