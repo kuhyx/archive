@@ -42,3 +42,8 @@ repos:
         language: system
         pass_filenames: true
         files: (pubspec\.(yaml|lock)|\.fvmrc|\.pre-commit-config\.yaml)$
+      - id: plain-docs
+        name: plain docs (short words, short lines, active voice, S-V-O)
+        entry: scripts/check_plain_docs.sh
+        language: system
+        files: \.(md|markdown|mdx|rst)$
