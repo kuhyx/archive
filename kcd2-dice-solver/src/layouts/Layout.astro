@@ -1,0 +1,44 @@
+---
+/**
+ * The one document shell every page shares, so the discovery tags (canonical,
+ * markdown mirror, AI Catalog, sitemap, JSON-LD) cannot differ page to page.
+ */
+import "@kuhyx/web-ui/tokens.css";
+import "../index.css";
+import "../site/prose.css";
+import { isListed, jsonLdScript } from "../site/head.ts";
+import { markdownPath } from "../site/pages.ts";
+import type { SitePage } from "../site/pageTypes.ts";
+import { CATALOG_PATH, CATALOG_TYPE, LLMS_PATH, SITEMAP_PATH, absoluteUrl } from "../site/siteConfig.ts";
+
+interface Props {
+  readonly page: SitePage;
+}
+
+const { page } = Astro.props;
+const listed = isListed(page);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    {listed ? (
+      <>
+        <link rel="canonical" href={absoluteUrl(page.path)} />
+        <link rel="alternate" type="text/markdown" href={markdownPath(page)} />
+        <script type="application/ld+json" is:inline set:html={jsonLdScript(page)} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <link rel="ai-catalog" type={CATALOG_TYPE} href={CATALOG_PATH} />
+    <link rel="sitemap" type="application/xml" href={SITEMAP_PATH} />
+    <link rel="alternate" type="text/plain" href={LLMS_PATH} title="llms.txt" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

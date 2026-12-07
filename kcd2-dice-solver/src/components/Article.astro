@@ -1,0 +1,51 @@
+---
+/**
+ * A page's semantic content as static HTML: what agents and no-JS readers get.
+ * Code blocks are not part of the page model; if one is added it must carry a
+ * `class="language-x"` (AgentReady READ-05).
+ */
+import { navLinks } from "../site/head.ts";
+import type { SitePage } from "../site/pageTypes.ts";
+import { AUTHOR } from "../site/siteConfig.ts";
+
+interface Props {
+  readonly page: SitePage;
+}
+
+const { page } = Astro.props;
+const nav = navLinks(page);
+---
+<article class="prose">
+  <nav aria-label="Site">
+    {nav.map((link, index) => (
+      <>{index > 0 && " · "}<a href={link.href}>{link.label}</a></>
+    ))}
+  </nav>
+  <h1>{page.heading}</h1>
+  <p class="lead">{page.description}</p>
+  {page.sections.map((section) => (
+    <section>
+      <h2>{section.heading}</h2>
+      {section.blocks.map((block) => {
+        switch (block.kind) {
+          case "p":
+            return <p>{block.text}</p>;
+          case "ul":
+            return <ul>{block.items.map((item) => <li>{item}</li>)}</ul>;
+          case "table":
+            return (
+              <table>
+                <thead><tr>{block.head.map((cell) => <th scope="col">{cell}</th>)}</tr></thead>
+                <tbody>{block.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+              </table>
+            );
+          case "links":
+            return (
+              <ul>{block.items.map((link) => <li><a href={link.href}>{link.label}</a>: {link.note}</li>)}</ul>
+            );
+        }
+      })}
+    </section>
+  ))}
+  <footer><p>Made by {AUTHOR}. Dice data from the Kingdom Come wiki.</p></footer>
+</article>
