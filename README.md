@@ -49,7 +49,6 @@ My public repos that are no longer worked on. Each one lives in its own folder w
 | [reverse-survivors](reverse-survivors/) | React/Vite game where you play the horde | 2026-08-23 | was already archived |
 | [scripts](scripts/) | Scripts helping with setting up Linux installation, maintaining digital well being or providing nice utiltiies | 2026-02-06 | was already archived |
 | [slavic_game_jam](slavic_game_jam/) |  | 2025-08-03 | was already archived |
-| [testsAndMisc](testsAndMisc/) |  | 2026-12-06 | last real work 2026-11-27 |
 | [testsAndMisc-archive](testsAndMisc-archive/) | Archived / unmaintained items from kuhyx/testsAndMisc | 2026-10-11 | was already archived |
 | [toDo](toDo/) |  | 2023-10-16 | was already archived |
 | [tunedeck](tunedeck/) |  | 2026-12-06 | last real work 2026-11-27 |

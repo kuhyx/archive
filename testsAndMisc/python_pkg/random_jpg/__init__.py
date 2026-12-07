@@ -1,1 +1,0 @@
-"""Random JPEG generator package."""
