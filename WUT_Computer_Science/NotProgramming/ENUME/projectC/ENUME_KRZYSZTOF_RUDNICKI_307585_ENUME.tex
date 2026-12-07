@@ -1,0 +1,75 @@
+\documentclass[12pt]{report}
+
+\usepackage{tikz}
+\usepackage{eqparbox}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{systeme}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{bigfoot}
+\usepackage[numbered, framed]{matlab-prettifier}
+\usepackage{filecontents}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\hypersetup{
+colorlinks,
+citecolor=black,
+filecolor=black,
+linkcolor=black,
+urlcolor=black
+linkto=all,
+}
+
+\usetikzlibrary{automata, shapes.geometric, arrows.meta, calc, matrix, positioning}
+
+\tikzstyle{startstop} = [rectangle, text width=5cm, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black]
+\tikzstyle{io} = [trapezium, text width=3cm, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+\newenvironment{simplechar}{%
+   \catcode`\^=12
+}{}
+
+\title{Numerical Methods, project C, Number 32}
+\author{Krzysztof Rudnicki\\ Student number: 307585 \\ Advisor: dr hab. Piotr Marusak}
+\date{\today}
+
+\let\ph\mlplaceholder % shorter macro
+\lstMakeShortInline"
+
+\lstset{
+  style              = Matlab-editor,
+  basicstyle         = \mlttfamily,
+  escapechar         = ",
+  mlshowsectionrules = true,
+}
+
+\newcommand\myeq{\mathrel{\overset{\makebox[0pt]{\mbox{\normalfont\tiny\sffamily def}}}{=}}}
+
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Determine polynomial function fitting experimental data}
+	\input{sections/01-problem}
+	\input{sections/02-theoretical-introduction}
+	\input{sections/03-results}
+	\input{sections/04-discussion-of-results}
+	\input{sections/05-a-runge-kutta-method-of-4}
+	\input{sections/06-b-runge-kutta-method-of-4}
+	\input{sections/07-results}
+	\input{sections/08-discussion-of-results}
+	\input{sections/09-functiondatapoints-m}
+	\input{sections/10-task1-m}
+	\input{sections/11-task2-m}
+	\input{sections/12-adamspcmethod-m}
+	\input{sections/13-qrdecomposition-m}
+	\input{sections/14-rk4-m}
+	\input{sections/15-rk4automatic-m}
+	\input{sections/16-backsubstitution-m}
+	\input{sections/17-rk4phi-m}
+\end{document}

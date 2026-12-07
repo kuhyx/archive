@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+% T1 is required for Polish ogonek characters; without it pdflatex
+% fails with "Command \k unavailable in encoding OT1".
+\usepackage[T1]{fontenc}
+\usepackage{polski}
+\usepackage{amsmath}
+\usepackage{relsize,amsfonts}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+
+\newcommand\bigexists{%
+  \mathop{\lower0.75ex\hbox{\ensuremath{%
+    \mathlarger{\mathlarger{\mathlarger{\mathlarger{\exists}}}}}}}%
+  \limits}
+  
+\newcommand\bigforall{%
+  \mathop{\lower0.75ex\hbox{\ensuremath{%
+    \mathlarger{\mathlarger{\mathlarger{\mathlarger{\forall}}}}}}}%
+  \limits}
+  
+\title{Wspomaganie Decyzji w Warunkach Ryzyka\\ Projekt numer 25406\\}
+\author{Krzysztof Rudnicki\\ numer albumu: 307585}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+	\input{sections/01-tresc-zadania}
+	\input{sections/02-polecenia}
+	\input{sections/03-wstep-teoretyczny}
+	\input{sections/04-model-dwukryterialny-zysku-i-ryzyka}
+\end{document}

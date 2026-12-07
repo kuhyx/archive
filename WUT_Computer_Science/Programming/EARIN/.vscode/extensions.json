@@ -1,0 +1,12 @@
+{
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.pylint",
+        "mikoz.black-py",
+        "james-yu.latex-workshop",
+        "kisstkondoros.vscode-gutter-preview",
+        "streetsidesoftware.code-spell-checker",
+        "wesbos.theme-cobalt2",
+        "rebornix.prolog"
+    ]
+}

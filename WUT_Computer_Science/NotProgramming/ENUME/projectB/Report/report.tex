@@ -1,0 +1,60 @@
+\documentclass[12pt]{report}
+
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{systeme}
+\usepackage{siunitx}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{bigfoot}
+\usepackage[numbered, framed]{matlab-prettifier}
+\usepackage{filecontents}
+\usepackage{graphicx}
+\hypersetup{
+colorlinks,
+citecolor=black,
+filecolor=black,
+linkcolor=black,
+urlcolor=black
+linkto=all,
+}
+
+\newenvironment{simplechar}{%
+   \catcode`\^=12
+}{}
+
+\title{Numerical Methods, project B, Number 32}
+\author{Krzysztof Rudnicki\\ Student number: 307585 \\ Advisor: dr Adam Krzemieniowski}
+\date{\today}
+
+\let\ph\mlplaceholder % shorter macro
+\lstMakeShortInline"
+
+\lstset{
+  style              = Matlab-editor,
+  basicstyle         = \mlttfamily,
+  escapechar         = ",
+  mlshowsectionrules = true,
+}
+
+\begin{document}
+
+
+
+\maketitle
+\tableofcontents
+
+\chapter{Find all zeros of function}
+
+	\input{sections/01-a-false-position-method}
+	\input{sections/02-b-the-newton-s-method}
+	\input{sections/03-problem}
+	\input{sections/04-theoretical-introduction}
+	\input{sections/05-results}
+	\input{sections/06-problem}
+	\input{sections/07-theoretical-introduction}
+	\input{sections/08-results}
+	\input{sections/09-task-1}
+	\input{sections/10-task-2}
+	\input{sections/11-task-3}
+\end{document}
