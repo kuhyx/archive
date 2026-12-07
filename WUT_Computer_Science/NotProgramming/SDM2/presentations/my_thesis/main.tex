@@ -1,0 +1,66 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+% T1 is required for Polish ogonek characters; without it pdflatex
+% fails with "Command \k unavailable in encoding OT1".
+\usepackage[T1]{fontenc}
+
+\usepackage[fontsize=20pt]{fontsize}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{changepage} % Add to your preamble
+\usepackage{svg}
+\usepackage[polish]{babel}
+
+
+\graphicspath{ {./images/} }
+\usetheme{Warsaw}
+
+
+
+%Information to be included in the title page:
+
+% Custom title page layout adjustments
+\title{\large Porównanie wydajności i możliwości współczesnych silników do gier komputerowych}
+\author{Krzysztof Rudnicki}
+\institute{
+    \textbf{Promotor} \\
+    dr inż. Michał Chwesiuk
+}
+\date{\scriptsize \today} % Adjust the font size here
+
+
+\setbeamertemplate{footline}[frame number]{}
+\beamertemplatenavigationsymbolsempty
+\setbeamertemplate{headline}{}
+
+
+
+
+
+
+\begin{document}
+
+\begin{frame}
+  \vspace{-0.5cm} % Adjust vertical space above title
+  \maketitle
+  % Alternatively, use a completely custom layout:
+  %\begin{center}
+  %    {\Large\inserttitle\par}
+  %    \vskip1em
+  %    {\insertauthor\par}
+  %    \vskip1em
+  %    {\insertinstitute\par}
+  %    \vskip1em
+  %    {\insertdate\par}
+  %\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{Plan prezentacji}
+\tableofcontents
+\end{frame}
+
+	\input{sections/01-definicje}
+	\input{sections/02-narzedzia}
+	\input{sections/03-zrodla}
+\end{document}

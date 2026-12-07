@@ -1,0 +1,25 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+% T1 is required for Polish ogonek characters; without it pdflatex
+% fails with "Command \k unavailable in encoding OT1".
+\usepackage[T1]{fontenc}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+
+\title{EARIN Preliminary Project \\ 
+19 - Anime Recomender}
+\author{Jakub Kliszko, Krzysztof Rudnicki }
+\date{\today}
+
+\begin{document}
+\maketitle
+
+The goal of this project is to develop a model for anime recommendation, which takes an anime name as an input and recommends a list of related anime's based on this name.  \\ 
+
+
+	\input{sections/01-algorithm-description-and-examples}
+	\input{sections/02-selection-and-description-of-the-data}
+	\input{sections/03-general-plan-of-tests-experiments}
+	\input{sections/04-methods-of-result-visualization}
+	\input{sections/05-definition-of-quality-measures-that-will}
+\end{document}

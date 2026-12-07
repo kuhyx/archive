@@ -1,0 +1,45 @@
+\documentclass[12pt]{article}
+\usepackage[left=0.75in,right=0.75in,bottom=0.75in]{geometry}
+\usepackage[polish]{babel}
+\usepackage[utf8]{inputenc}
+% T1 is required for Polish ogonek characters; without it pdflatex
+% fails with "Command \k unavailable in encoding OT1".
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\graphicspath{ {../images/} }
+
+% Configure hyperlinks
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={System e-Toll - Dokumentacja},
+    pdfauthor={},
+    pdfsubject={Wymagania funkcjonalne i niefunkcjonalne systemu e-Toll},
+    pdfkeywords={e-Toll, wymagania, architektura, system}
+}
+
+\title{System e-Toll \\
+\large Dokumentacja systemu do zbierania danych na temat ruchu pojazdów\\po polskich drogach i naliczania należności za przejazdy}
+\author{Dawid Budzyński, Filip Budzyński \\ Artur Romaniuk, Krzysztof Rudnicki, Jakub Woźniak}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+	\input{sections/01-wymagania-funkcjonalne}
+	\input{sections/02-wymagania-niefunkcjonalne}
+	\input{sections/03-decyzje-architektoniczne}
+	\input{sections/04-projekt-systemu-w-postaci-modelu-c4}
+\end{document}
