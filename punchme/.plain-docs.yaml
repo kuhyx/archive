@@ -1,0 +1,12 @@
+# Words the README needs to talk about work time.
+lang: en
+terms:
+  calendar:
+    forms: [calendar, calendars]
+    means: A calendar shows the days of a month in a grid.
+  export:
+    forms: [export, exports]
+    means: An export writes the logged days to a file that you can share.
+  alarm:
+    forms: [alarm, alarms]
+    means: An alarm makes the phone ring at a set time.
