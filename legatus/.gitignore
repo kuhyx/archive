@@ -1,0 +1,22 @@
+# generated / dependencies
+.godot/
+addons/gut/
+.venv/
+__pycache__/
+*.log
+# compiled GDExtension and its objects
+bin/
+gdextension/src/*.os
+gdextension/src/*.o
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+# headless screenshots (scenes take --screenshot=PATH)
+.shots/
+# agent worktrees
+.claude/
+gdextension/.sconsign.dblite
+# CC0 sound samples: fetched by scripts/fetch_audio.sh, only the manifest is tracked
+assets/audio/*
+!assets/audio/sources.tsv
