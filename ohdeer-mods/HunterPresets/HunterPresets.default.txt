@@ -1,0 +1,38 @@
+# HunterPresets settings. Every player in the lobby needs this SAME file.
+#
+# When a player listed under [players] becomes the hunter, their preset is
+# applied on top of the lobby's settings for that round. Everyone else
+# plays with the lobby settings as usual.
+#
+# How to write a change:
+#   x1.5   multiply the lobby value by 1.5
+#   +2     add 2      -1   subtract 1
+#   10     use exactly 10
+#
+# Settings you can change:
+#   Hunter Movement Speed, Hunter Jump Height, Max Stored Arrows,
+#   Arrow Recharge Rate, Arrow Firing Delay, Trail Cam Recharge Rate,
+#   Sanity Speed, Deer Movement Speed, Hunger Speed, Fart Delay,
+#   Fart Strength
+
+[easier]
+Hunter Movement Speed = x1.15
+Hunter Jump Height = x1.15
+Max Stored Arrows = +2
+Arrow Recharge Rate = x0.75
+Trail Cam Recharge Rate = x0.75
+Sanity Speed = x0.75
+
+[harder]
+Hunter Movement Speed = x0.9
+Hunter Jump Height = x0.9
+Max Stored Arrows = -1
+Arrow Recharge Rate = x1.33
+Trail Cam Recharge Rate = x1.33
+Sanity Speed = x1.33
+
+[players]
+# Write the player's in-game name exactly as the mod's log shows it
+# (ue4ss/UE4SS.log, line "HunterPresets: hunter is ..."), then = preset.
+# Example:
+# SomeFriend = easier
