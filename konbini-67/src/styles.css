@@ -1,0 +1,768 @@
+/*
+ * Tokens from ~/src/utils/unified-design-system/tokens.md.
+ *
+ * Two closed rules from that doc are load-bearing here:
+ *  - dark surfaces get NO shadows; elevation is the ink-raised fill steps.
+ *  - text on any filled accent/success/warning/danger surface is `on-fill`,
+ *    never near-white — near-white measures 2.2:1-3.6:1 on all four.
+ */
+
+:root {
+  --ink: #211d1b;
+  --ink-raised-1: #2b2624;
+  --ink-raised-2: #362f2c;
+  --text-on-dark: #eceae9;
+  --muted-on-dark: #aaa09a;
+
+  --accent: #b8862e;
+  --success: #8a9a3c;
+  --warning: #e0a63c;
+  --danger: #e2585f;
+  --on-fill: #211d1b;
+
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 32px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text-on-dark);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--ink-raised-2);
+  padding: var(--sp-sm) var(--sp-md);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--sp-lg) var(--sp-md);
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-md);
+}
+
+.sign {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.sign small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--muted-on-dark);
+  font-weight: 400;
+}
+
+/* The wall clock, rendered only while you are looking up at it. Hands, no
+   digits: reading it is the job. */
+.clock-face {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto var(--sp-sm);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #f3ede0, #d9d2c2);
+  border: 6px solid #2f2a26;
+  box-shadow: inset 0 3px 10px rgb(0 0 0 / 22%);
+}
+
+.mark {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 2px;
+  height: 8px;
+  margin-left: -1px;
+  background: #7d766a;
+  transform-origin: 50% 87px;
+}
+
+.mark.quarter {
+  height: 14px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #2f2a26;
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  background: #23201c;
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+}
+
+.hand.hour {
+  width: 6px;
+  height: 48px;
+  margin-left: -3px;
+}
+
+.hand.minute {
+  width: 4px;
+  height: 70px;
+  margin-left: -2px;
+}
+
+.pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-md);
+  align-items: start;
+}
+
+.panel {
+  background: var(--ink-raised-1);
+  border-radius: var(--r-md);
+  padding: var(--sp-md);
+}
+
+.panel h2 {
+  margin: 0 0 var(--sp-sm);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+  font-weight: 600;
+}
+
+.message {
+  background: var(--ink-raised-2);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: var(--sp-sm) var(--sp-md);
+  margin-bottom: var(--sp-md);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.speech {
+  font-style: italic;
+  color: var(--text-on-dark);
+}
+
+/* The register display. The only number the game hands you: a real till does
+   the arithmetic for the total, and nothing else. */
+.register {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--mono);
+  background: #10130f;
+  border: 1px solid #2c3329;
+  border-radius: var(--r-sm);
+  padding: var(--sp-sm) var(--sp-md);
+}
+
+.register-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #5f7a55;
+}
+
+.register-total {
+  font-size: 26px;
+  font-weight: 700;
+  color: #86e06a;
+  text-shadow: 0 0 10px rgb(134 224 106 / 45%);
+}
+
+/* The open drawer, below the counter. Pieces are pulled out of here and land
+   on the counter — this is a source, not a scoreboard. */
+.till {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: var(--sp-xs);
+  align-items: start;
+  background: var(--ink-raised-1);
+  border-radius: var(--r-md);
+  padding: var(--sp-sm);
+}
+
+.till-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.till-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--sp-sm) 2px;
+  font-family: var(--mono);
+  background: var(--ink-raised-2);
+  border: 1px solid #443c38;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  width: 100%;
+}
+
+.till-slot .count {
+  font-size: 11px;
+  color: var(--muted-on-dark);
+}
+
+.till-slot.has {
+  background: var(--accent);
+  color: var(--on-fill);
+  border-color: var(--accent);
+}
+
+.till-slot.has .count,
+.till-slot.has .left {
+  color: var(--on-fill);
+}
+
+.take-back {
+  padding: 2px;
+  font-size: 14px;
+  line-height: 1;
+  background: var(--ink-raised-2);
+  border: 1px solid #443c38;
+  border-radius: var(--r-sm);
+  color: var(--muted-on-dark);
+  cursor: pointer;
+}
+
+/* Saying the price out loud. */
+.price-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+}
+
+.price-entry label {
+  font-size: 13px;
+  color: var(--muted-on-dark);
+  margin-right: var(--sp-xs);
+}
+
+.price-entry .yen-sign {
+  font-family: var(--mono);
+  font-size: 18px;
+  color: var(--muted-on-dark);
+}
+
+.price-entry input {
+  width: 7ch;
+  padding: var(--sp-sm);
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: right;
+  background: #10130f;
+  color: #86e06a;
+  border: 1px solid #2c3329;
+  border-radius: var(--r-sm);
+}
+
+.till-slot .face {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.till-slot .left {
+  font-size: 11px;
+  color: var(--muted-on-dark);
+}
+
+.till-slot.empty {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--sp-xs);
+}
+
+.slot {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--ink-raised-2);
+  border: 1px solid #443c38;
+  border-radius: var(--r-sm);
+}
+
+.slot.empty {
+  opacity: 0.35;
+}
+
+.slot .brand {
+  font-size: 8px;
+  line-height: 1.1;
+  color: var(--muted-on-dark);
+  text-align: center;
+  overflow: hidden;
+}
+
+.slot.faded .brand {
+  opacity: 0.12;
+}
+
+.actions {
+  display: flex;
+  gap: var(--sp-sm);
+  margin-top: var(--sp-md);
+  flex-wrap: wrap;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-fill);
+  font-weight: 700;
+  border-color: var(--accent);
+}
+
+.ghost {
+  background: transparent;
+  border-color: #443c38;
+}
+
+.chart {
+  font-family: var(--mono);
+  font-size: 12px;
+  columns: 2;
+  margin-top: var(--sp-sm);
+  color: var(--muted-on-dark);
+}
+
+.hint {
+  color: var(--muted-on-dark);
+  font-size: 12px;
+  margin-top: var(--sp-sm);
+}
+
+.over {
+  text-align: center;
+  padding: var(--sp-xl) var(--sp-md);
+}
+
+.grade {
+  font-family: var(--mono);
+  font-size: 72px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* Two columns once there is room for them. The summary grew from nine rows
+   to fifteen when the housekeeping tallies started being shown, and a single
+   column pushed "Another shift" below the fold on a 768px-tall laptop — the
+   whole shift should be readable, and restartable, without scrolling. */
+.summary {
+  list-style: none;
+  padding: 0;
+  max-width: 320px;
+  margin: var(--sp-lg) auto;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+@media (min-width: 640px) {
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-xl);
+    max-width: 680px;
+  }
+}
+
+/* Too narrow for a second column, so the fifteen rows have to be won back
+   from the whitespace instead: a smaller grade, tighter rows, less padding.
+   Without this the restart button lands exactly on the fold of a phone. */
+@media (max-width: 639px) {
+  .over {
+    padding: var(--sp-md) var(--sp-sm);
+  }
+
+  .grade {
+    font-size: 48px;
+  }
+
+  .summary {
+    margin: var(--sp-md) auto;
+  }
+
+  .summary li {
+    padding: 2px 0;
+  }
+}
+
+.summary li {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-xs) 0;
+  border-bottom: 1px solid var(--ink-raised-2);
+}
+
+/* The counter surface: loose goods, scattered cash, and the scanner beam.
+   Positions come from the game's unit coordinates as percentages, so nothing
+   here needs to measure anything. */
+.counter-top {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 220px;
+  border-radius: var(--r-md);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 39px, rgb(255 255 255 / 3%) 39px 40px),
+    var(--ink-raised-1);
+  overflow: hidden;
+}
+
+.laser {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--danger), transparent);
+  box-shadow: 0 0 12px var(--danger);
+}
+
+.good,
+.cash {
+  position: absolute;
+  translate: -50% -50%;
+  /* No transition on a held piece: it must track the cursor exactly, or the
+     drag feels like it is dragging something on elastic. */
+  user-select: none;
+}
+
+.good {
+  /* Per-item size comes from the catalog as `--thing-size`, a multiplier on the
+     base draw size. It sizes the glyph rather than transform-scaling the box,
+     because the box is centred with the standalone `translate` property and a
+     `transform: scale()` would compose against that instead of resizing the
+     thing. Falls back to 1 for any piece rendered without a size. */
+  font-size: calc(1.9rem * var(--thing-size, 1));
+  line-height: 1;
+  padding: var(--sp-xs);
+  background: none;
+  border: none;
+  cursor: grab;
+}
+
+.good:hover {
+  filter: brightness(1.3);
+}
+
+/* Whatever is currently in your hand: lifted off the counter, and above
+   everything else so it is never hidden under the pile it came from. */
+.held {
+  cursor: grabbing;
+  z-index: 5;
+  filter: brightness(1.35) drop-shadow(0 6px 8px rgb(0 0 0 / 45%));
+  scale: 1.12;
+}
+
+.cash {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Change you have counted out is yours to move; the customer's own money is
+   not, so only this half responds to the mouse. */
+.cash.change {
+  pointer-events: auto;
+  cursor: grab;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Their side of the counter. Change dropped past this line has been handed
+   over; anything short of it is still sitting in front of you. */
+.customer-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  border-left: 1px dashed rgb(255 255 255 / 18%);
+  background: rgb(255 255 255 / 2.5%);
+  pointer-events: none;
+}
+
+.customer-side span {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted-on-dark);
+}
+
+.cash.note {
+  background: #d9d2b6;
+  color: #2b2b2b;
+  border: 1px solid #b8ad86;
+  padding: 5px 10px;
+}
+
+.cash.coin {
+  background: #b9b19c;
+  color: #2b2b2b;
+  border-radius: 50%;
+  padding: 7px 5px;
+}
+
+.stuck {
+  display: block;
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: var(--sp-xs);
+}
+
+/* The stockroom: crates you can put out on the shelf. Listed lowest-first,
+   because under time pressure the question is "what is nearly gone", not
+   "what does the catalog contain". */
+.crates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--sp-xs);
+  margin: var(--sp-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crate {
+  display: flex;
+  gap: var(--sp-xs);
+  align-items: center;
+  width: 100%;
+  padding: var(--sp-xs) var(--sp-sm);
+  font: inherit;
+  color: var(--text-on-dark);
+  text-align: left;
+  cursor: pointer;
+  background: var(--ink-raised-2);
+  border: 1px solid #443c38;
+  border-radius: var(--r-sm);
+}
+
+.crate:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* An empty shelf is the thing that loses you a sale, so it is the one state
+   worth colouring. */
+.crate.empty {
+  border-color: var(--warning);
+}
+
+.crate-emoji {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.crate-label {
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crate-count {
+  font-size: 0.75rem;
+  color: var(--muted-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* An action whose whole point is that something has gone wrong. */
+.ghost.warn {
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+/* Spills and litter. Positioned like everything else on the counter, and
+   clicked rather than dragged: wiping is one motion with no decision in it,
+   so a drag would be friction rather than physicality. */
+.mess {
+  position: absolute;
+  translate: -50% -50%;
+  padding: var(--sp-xs);
+  font-size: 1.4rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.85;
+  filter: saturate(0.7);
+}
+
+.mess:hover {
+  opacity: 1;
+  filter: saturate(1) brightness(1.15);
+}
+
+/* How the customer is taking it. Posture and speech, never a bar: a clerk
+   reads a face, and a percentage on screen would do that reading for you. */
+.tell {
+  margin: var(--sp-sm) 0 0;
+  font-size: 0.85rem;
+  color: var(--muted-on-dark);
+}
+
+.tell .posture {
+  font-style: italic;
+}
+
+/* Only once they have actually said something does the colour change — the
+   restless stage stays quiet on purpose. */
+.tell.annoyed {
+  color: var(--warning);
+}
+
+.tell.leaving {
+  color: var(--danger);
+}
+
+/* The hot case. Two halves: what you can start, and what is already going.
+   The second half is the only thing in the shop that changes while you are
+   looking elsewhere, so it is drawn as objects rather than as a timer list. */
+.hot-starters,
+.hot-going {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+  margin: var(--sp-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.starter {
+  display: flex;
+  gap: var(--sp-xs);
+  align-items: center;
+  padding: var(--sp-xs) var(--sp-sm);
+  background: var(--ink-raised-2);
+  border: 1px solid #443c38;
+  border-radius: var(--r-sm);
+}
+
+.starter-emoji {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.starter-label {
+  font-size: 0.8rem;
+}
+
+.starter-price {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted-on-dark);
+}
+
+/* A portion in the case. The bar fills while it cooks; after that the border
+   is the only thing that speaks, because a countdown would do the watching
+   for you. */
+.portion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: var(--sp-xs) var(--sp-sm);
+  background: var(--ink-raised-2);
+  border: 1px solid #443c38;
+  border-radius: var(--r-sm);
+}
+
+.portion-emoji {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.portion-bar {
+  display: block;
+  width: 2.2rem;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) calc(var(--cooked, 0) * 100%),
+    #443c38 calc(var(--cooked, 0) * 100%)
+  );
+}
+
+.portion.ready {
+  border-color: var(--success);
+}
+
+/* Left too long. Money the shop spent on nothing. */
+.portion.ruined {
+  border-color: var(--danger);
+  opacity: 0.6;
+}

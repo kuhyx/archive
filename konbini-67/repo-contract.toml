@@ -1,0 +1,5 @@
+# Repo-contract settings, read by ~/src/utils/repo_contract (see web.py for keys).
+# Not gated by AgentReady: the web build is temporary, the game moves to Godot.
+
+[agent_ready]
+skip = "temporary web build; game is being ported to Godot (kuhy, 2026-10-22)"
