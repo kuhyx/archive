@@ -1,0 +1,25 @@
+# Words this README needs to talk about the photo proof, the phone, and the gate.
+lang: en
+terms:
+  photo:
+    forms: [photo, photos]
+    means: A photo holds a shot that the phone takes of a place.
+  camera:
+    means: The camera takes the shot on the phone.
+  token:
+    forms: [token, tokens]
+    means: A token holds a code that the PC makes for one use.
+  timer:
+    means: The timer starts the gate at set times.
+  kitchen:
+    means: The kitchen holds the room where you cook.
+  counter:
+    means: The counter gives a flat top in the room where you cook.
+names:
+  RTDB: Firebase calls its live data store RTDB.
+  APK: An APK holds an Android app in one file.
+  OAuth: OAuth lets an app sign you in through Google.
+  HMAC: The gate signs each log line with an HMAC key.
+  LLM: An LLM writes text that fits a prompt.
+  Xvfb: Xvfb draws a fake screen that no one sees.
+  Tk: Tk draws the lock window.
