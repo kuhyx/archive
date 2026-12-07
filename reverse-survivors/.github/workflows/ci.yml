@@ -1,0 +1,24 @@
+name: CI
+
+# Extracted from the testsAndMisc monorepo, where this ran as
+# reverse-survivors-ci.yml with a paths filter and a working-directory. Neither
+# is needed now that the game owns its repository root.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
