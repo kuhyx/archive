@@ -1,0 +1,27 @@
+# Words the README needs to talk about i3 and its parts.
+lang: en
+terms:
+  layout:
+    forms: [layout, layouts]
+    means: A layout sets how i3 puts the windows side by side.
+  focus:
+    means: The window in focus gets the keys that you type.
+  workspace:
+    forms: [workspace, workspaces]
+    means: A workspace holds a group of windows on one screen.
+  container:
+    forms: [container, containers]
+    means: A container holds one window or a group of them in the i3 tree.
+  env:
+    means: The env holds the names and values that a shell gives to each program.
+  async:
+    means: Async code starts a task and does not wait for it to end.
+names:
+  i3: i3 lays out the windows on a Linux screen.
+  Sway: Sway lays out the windows on a Linux screen, the same way as i3.
+  IPC: IPC lets two programs on one PC talk.
+  Inspector: The MCP Inspector lets you test the tools of a server.
+  Glama: Glama lists MCP servers and rates their tools.
+  TDQS: TDQS gives the docs of each tool a score.
+  MIT: The MIT terms let you use and share the code.
+  stdio: A program on stdio reads text in and writes text out.
