@@ -1,0 +1,34 @@
+{
+  "name": "mahjong-teacher",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/agent_artifacts.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit && bash scripts/check_determinism.sh",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "bridge": "node services/bridge/main.ts",
+    "relay": "node services/relay/main.ts",
+    "tutorial-brief": "node scripts/tutorial_brief.ts",
+    "e2e": "node scripts/e2e_done_check.ts",
+    "e2e:phone": "node scripts/e2e_phone_mark.ts",
+    "tutorial-coverage": "node scripts/tutorial_coverage.ts",
+    "tutorial-doc": "node scripts/tutorial_doc.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "4.11.0",
+    "playwright-core": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "dependencies": {
+    "firebase": "13.4.0"
+  }
+}
