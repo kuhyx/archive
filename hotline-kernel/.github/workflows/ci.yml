@@ -1,0 +1,30 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # No `version:` here on purpose. pnpm/action-setup errors outright when
+      # it is given one AND package.json declares `packageManager`, and the
+      # manifest is the right single source: it is what corepack, local
+      # installs and the dependency-freshness gate all read.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.1"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: File length (250-line cap)
+        run: bash scripts/check-file-length.sh --all
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm coverage
+      - run: pnpm build
+      - name: Invariant soak
+        run: pnpm soak 3
