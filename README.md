@@ -51,7 +51,6 @@ My public repos that are no longer worked on. Each one lives in its own folder w
 | [slavic_game_jam](slavic_game_jam/) |  | 2025-08-03 | was already archived |
 | [testsAndMisc-archive](testsAndMisc-archive/) | Archived / unmaintained items from kuhyx/testsAndMisc | 2026-10-11 | was already archived |
 | [toDo](toDo/) |  | 2023-10-16 | was already archived |
-| [tunedeck](tunedeck/) |  | 2026-12-06 | last real work 2026-11-27 |
 | [umbrella](umbrella/) | Should I take an umbrella today? One answer, once a day. | 2026-12-06 | last real work 2026-11-21 |
 | [untools](untools/) |  | 2026-11-02 | was already archived |
 | [vapor](vapor/) | Enforce your Steam backlog: one game at a time, tracked with HowLongToBeat data | 2026-12-06 | last real work 2026-11-22 |

@@ -1,9 +1,0 @@
-[Unit]
-Description=Spool new tunedeck error reports to app-errors (never starts Claude)
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/python3 %h/.local/share/tunedeck-log-inbox/log_inbox.py scan
-Nice=19
-IOSchedulingClass=idle
-TimeoutStartSec=2min

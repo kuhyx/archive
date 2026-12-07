@@ -1,4 +1,0 @@
-extend = "../../core/pyproject.toml"
-
-[lint.per-file-ignores]
-"tests/**" = ["S101", "D", "PLR2004", "ANN", "INP001", "E402", "I001"]
