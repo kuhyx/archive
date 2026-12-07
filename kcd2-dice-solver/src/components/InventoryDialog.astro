@@ -1,0 +1,24 @@
+<button type="button" class="clear io-open" data-io-open>Import / export</button>
+<dialog class="io" aria-labelledby="io-title" data-io>
+  <h2 id="io-title">Import / export</h2>
+  <div class="io-row">
+    <button type="button" class="clear" data-io-download>Download .json</button>
+    <button type="button" class="clear" data-io-copy-json>Copy JSON</button>
+    <button type="button" class="clear" data-io-copy-link>Copy link</button>
+  </div>
+  <label class="io-file">
+    Load a .json file
+    <input type="file" accept="application/json" data-io-file />
+  </label>
+  <textarea
+    class="io-text"
+    rows="4"
+    placeholder="…or paste an exported inventory here"
+    aria-label="Inventory JSON"
+    data-io-text></textarea>
+  <div class="io-row">
+    <button type="button" class="clear" disabled data-io-import>Import pasted</button>
+    <button type="button" class="clear" data-io-close>Close</button>
+  </div>
+  <p class="io-status" role="status" hidden data-io-status></p>
+</dialog>
