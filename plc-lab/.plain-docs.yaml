@@ -1,0 +1,31 @@
+lang: en
+names:
+  PLC: A PLC runs the code that drives a plant.
+terms:
+  runtime:
+    means: The runtime runs the PLC code on a device.
+  editor:
+    forms: [editor, editors]
+    means: The editor lets you write and send the PLC code.
+  sensor:
+    forms: [sensor, sensors]
+    means: A sensor sees a box and sends a bit.
+  coil:
+    forms: [coil, coils]
+    means: A coil holds one bit that the PLC can write.
+  relay:
+    forms: [relay, relays]
+    means: A relay lets a small bit switch a big load.
+  opto:
+    means: An opto board sends a bit from one side to the next with light.
+  input:
+    forms: [input, inputs]
+    means: An input brings one bit from the plant to the PLC.
+  certificate:
+    forms: [certificate, certificates, cert, certs]
+    means: A certificate shows that you passed the test of a course.
+  tutor:
+    means: The tutor shows you the cards and checks your work.
+  motor:
+    forms: [motor, motors]
+    means: A motor turns the belt.
