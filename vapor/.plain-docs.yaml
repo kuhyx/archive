@@ -1,0 +1,16 @@
+lang: en
+names:
+  HLTB: "HLTB tells you how long it takes to beat a game."
+  DLC: "A DLC adds new parts to a game that you own."
+  Librarian: "You may play the game Librarian in a full block."
+  Proton: "Proton lets Steam run games made for Windows on Linux."
+  Enforcer: "The Enforcer keeps you to the backlog rule."
+  SDK: "An SDK gives you the code to build on a tool."
+terms:
+  backlog:
+    means: "The backlog lists the games you still have to play."
+  achievement:
+    forms: [achievement, achievements]
+    means: "Steam gives you an achievement when you reach a goal in a game."
+  daemon:
+    means: "The daemon runs the tool in the back from the start of the PC."
