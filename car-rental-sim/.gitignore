@@ -1,0 +1,8 @@
+# Godot 4 editor cache and imported-asset metadata
+.godot/
+.import/
+export.cfg
+*.translation
+
+# Editor-specific
+.vscode/
