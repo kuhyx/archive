@@ -1,0 +1,262 @@
+[project]
+name = "steam-backlog-enforcer"
+version = "1.0.0"
+description = "Enforce your Steam backlog: one game at a time, tracked with HowLongToBeat data. Also ships steam_installer, a fast Steam game installer."
+# 3.11 floor: websockets 17 (and its successors) drop 3.10, and this repo
+# tracks newest stable rather than the oldest interpreter still alive.
+requires-python = ">=3.14"
+dependencies = [
+    "requests==2.34.2",
+    "howlongtobeatpy==1.0.24",
+    # Directly imported by the package (aiohttp: _hltb_* async lookups;
+    # websockets: library_hider). aiohttp was previously satisfied only
+    # transitively via howlongtobeatpy and websockets was undeclared — both
+    # are declared here so a clean install imports the package.
+    "aiohttp==3.14.5",
+    "websockets==17.4",
+    # The earner registry (gaming budget terms); stdlib-only, so the root
+    # daemon imports it from the desktop user's site-packages.
+    "earned-time @ git+https://github.com/kuhyx/utils@earned-time-v0.24.0#subdirectory=earned_time",
+    # The shared /proc game scan and the signed leisure facts (shadow budget,
+    # contract C4); stdlib-only, imported by root from the user site like
+    # earned-time.
+    "leisure-watch @ git+https://github.com/kuhyx/leisure-watch@leisure-watch-v0.2.10",
+    # kuhy's shared "Created by kuhy" credit, shown at the end of the
+    # installer's --help (steam_installer).
+    "kuhy-credit @ git+https://github.com/kuhyx/utils@kuhy-credit-v0.3.4#subdirectory=kuhy_credit",
+]
+
+# The installer's console script; the daemon itself runs
+# `python3 -m steam_installer.cli` from the checkout.
+[project.scripts]
+steam-game-installer = "steam_installer.cli:main"
+
+# Optional extras. The `mcp` group is ONLY needed by the MCP server
+# (steam_backlog_enforcer._mcp), which Claude Code spawns via a dedicated
+# venv (see scripts/setup_mcp.sh / .mcp.json). It is deliberately NOT a core
+# dependency so the systemd/CLI system-python path stays dependency-light and
+# never has to import the MCP SDK.
+[project.optional-dependencies]
+mcp = ["mcp==2.3.0"]
+
+# Explicit package discovery. Without this, setuptools' flat-layout
+# auto-discovery aborts because the repo root holds two top-level dirs
+# (`steam_backlog_enforcer/` and the React `web/` frontend) and it refuses
+# to guess. Scoping discovery to the Python package fixes `pip install -e .`
+# for the CLI, systemd, AND the dedicated MCP venv.
+[tool.setuptools.packages.find]
+include = ["steam_backlog_enforcer*", "steam_installer*"]
+
+[tool.setuptools.package-data]
+# The pinned Proton lock, its signing key and the compat overrides are read
+# at run time through `Path(__file__).parent / "data"`.
+steam_installer = ["data/*"]
+
+# ============================================================================
+# RUFF - Fast Python linter and formatter
+# ============================================================================
+[tool.ruff]
+target-version = "py314"
+include = ["*.py", "**/*.py"]
+# scripts/file_length is a VENDORED copy of ~/src/utils/file_length and must stay
+# byte-identical to upstream; ruff --unsafe-fixes otherwise strips its print()
+# calls (T201) and silently guts the gate's reporting.
+exclude = [".git", ".venv", "__pycache__", "build", "dist", ".eggs", "scripts/file_length"]
+# scripts/ has no __init__.py on purpose (one would make it a second top-level
+# package for requirements-sync), yet pylint imports scripts.pylint_symilar_cache
+# from it: an implicit namespace package, declared so INP001 knows.
+namespace-packages = ["scripts"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203",   # conflicts with D211
+    "D213",   # conflicts with D212
+    "COM812", # formatter handles this
+    "ISC001", # formatter may create these
+    "S603",   # prone to false positives
+    "CPY001", # personal repo, no copyright policy (ruff 0.17 made CPY001 stable under select=ALL)
+    # Conflicts with SIM117. A `pytest.raises` that needs patches in scope has
+    # no legal form: combine them into one `with` and PT012 objects to the
+    # extra context managers; nest `raises` inside and SIM117 objects to the
+    # nested `with`. SIM117's combined form is the style used across this repo,
+    # so PT012 is the one that loses.
+    "PT012",
+]
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**/*.py" = ["ARG", "D", "PLC0415", "PLR2004", "S101", "SLF001"]
+"**/test_*.py" = ["ARG", "D", "PLC0415", "PLR2004", "S101", "SLF001"]
+# libX11 puts local display sockets in /tmp/.X11-unix; the path is not ours to
+# move to a private temp dir (and `# noqa` is banned by pre-commit).
+"steam_backlog_enforcer/_desktop_env.py" = ["S108"]
+# open_https() allows only https URLs: the scheme is checked just above the
+# urlopen call, so the S310 "file:/custom scheme" worry cannot occur there.
+"steam_installer/_http.py" = ["S310"]
+# The pinned Proton package is fetched from lock.repo or SGI_PROTON_REPO (an
+# operator-set local mirror, file:// or http://); the db is sha256-pinned and
+# the package sha256- and gpg-verified, so the transport needs no restriction.
+"steam_installer/proton_native.py" = ["S310"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+force-single-line = false
+force-sort-within-sections = true
+known-first-party = ["steam_backlog_enforcer", "steam_installer"]
+
+[tool.ruff.lint.flake8-quotes]
+docstring-quotes = "double"
+inline-quotes = "double"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+
+# ============================================================================
+# MYPY - Static type checker
+# ============================================================================
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+disallow_any_unimported = true
+disallow_any_explicit = false
+disallow_any_generics = true
+disallow_subclassing_any = true
+strict_equality = true
+extra_checks = true
+ignore_missing_imports = true
+show_error_codes = true
+color_output = true
+exclude = [".venv/"]
+
+# ============================================================================
+# PYLINT
+# ============================================================================
+[tool.pylint.main]
+# The repo root on the path, so pylint resolves the package's own imports the
+# same way pytest does instead of reporting import-error for them.
+init-hook = "import sys; sys.path.insert(0, '.')"
+# Hashes each file once for duplicate-code instead of once per file PAIR; same
+# R0801 output, whole-tree pylint fits the 60 s cap. Needs the init-hook above
+# (pylint runs it before loading config-file plugins, never CLI ones).
+load-plugins = ["scripts.pylint_symilar_cache"]
+analyse-fallback-blocks = true
+persistent = true
+# Serial on purpose: with jobs != 1 pylint ships the linter to its workers via
+# dill.dumps(PyLinter), which crashes on Python 3.15 (dill does not handle the
+# removed code.co_lnotab yet). Restore parallel runs once dill supports 3.15.
+jobs = 1
+py-version = "3.14"
+ignore = [".venv", "__pycache__"]
+# Tests are linted like the package (kuhy, 2026-11-10): no ignore-paths, no
+# per-test disables. A private name a test needs is imported directly, and a
+# fixture that would shadow its own name is declared with
+# ``@pytest.fixture(name=...)``.
+ignore-patterns = [".*\\.pyi$"]
+
+[tool.pylint.basic]
+# snake_case, plus the ``do_<METHOD>`` names http.server dispatches on: the
+# stdlib looks handlers up as ``"do_" + command``, so ``do_GET`` is the only
+# spelling that works and cannot be renamed to satisfy the style.
+method-rgx = "([^\\W\\dA-Z][^\\WA-Z]{2,}|_[^\\WA-Z]*|__[^\\W\\dA-Z][^\\WA-Z]+__|do_[A-Z]+)$"
+
+[tool.pylint.messages_control]
+enable = "all"
+# Globally disabled checks, matching wake-alarm / diet-guard: each is a
+# stylistic preference that conflicts with deliberate, clearer code.
+# Everything else stays at max strictness.
+disable = [
+    # use-implicit-booleaness family (C1803/C1804/C1805): pylint wants
+    # `not x` / `not s` instead of `x == 0` / `s == ""`. Explicit comparisons
+    # against 0 and "" state numeric/string intent more clearly than truthiness
+    # (and are not equivalent when the value may be None), so we keep them.
+    "use-implicit-booleaness-not-comparison",
+    "use-implicit-booleaness-not-comparison-to-string",
+    "use-implicit-booleaness-not-comparison-to-zero",
+]
+
+[tool.pylint.design]
+min-public-methods = 0
+max-module-lines = 250
+# 10, the repo's original value: wider persisted records group their
+# fields into nested dataclasses and keep a flat on-disk JSON shape.
+max-attributes = 10
+
+[tool.pylint.typecheck]
+generated-members = [
+    ".*\\.assert_called_once_with",
+    ".*\\.assert_called_once",
+    ".*\\.assert_called",
+    ".*\\.assert_not_called",
+    ".*\\.assert_any_call",
+    ".*\\.call_args",
+    ".*\\.call_args_list",
+    ".*\\.call_count",
+]
+
+# ============================================================================
+# BANDIT - Security linter
+# ============================================================================
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+# ============================================================================
+# PYTEST
+# ============================================================================
+[tool.pytest.ini_options]
+testpaths = ["steam_backlog_enforcer/tests", "steam_installer/tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--strict-config",
+    "-ra",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning",
+    "default::pytest.PytestUnraisableExceptionWarning",
+]
+
+# ============================================================================
+# COVERAGE
+# ============================================================================
+[tool.coverage.run]
+source = ["steam_backlog_enforcer", "steam_installer"]
+branch = true
+omit = ["*/__pycache__/*", "*/tests/*", "*/.venv/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "raise AssertionError",
+    "if TYPE_CHECKING:",
+    'if __name__ == "__main__":',
+]
+partial_branches = ["pragma: no branch"]
