@@ -1,0 +1,26 @@
+# Raspberry Pi setup config (contains auto-discovered IPs and passwords)
+scripts/features/.nextcloud_raspberry.conf
+scripts/features/.raspberry_pi.conf
+.nextcloud_raspberry.conf
+.raspberry_pi.conf
+
+# WireGuard/SSH remote-access setup config (contains the DuckDNS token)
+features/.wireguard_ssh.conf
+.wireguard_ssh.conf
+
+# dufs cloud setup config (contains the plaintext web password) — never commit.
+features/.dufs_cloud.conf
+.dufs_cloud.conf
+**/.dufs_cloud.conf
+
+# Generated study materials (repo_to_study.sh output)
+study_materials/
+**/study_materials/
+documentation_links.md
+anki_cards.txt
+llm_anki_prompt.md
+
+# Repo analysis temp files
+/tmp/repo_analysis/
+*.cscope.out*
+tags
