@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Krzysztof Rudnicki. MIT License.
 """Test runner that auto-creates .venv if missing, then runs pytest under xvfb."""
 
 import logging
 import os
+from pathlib import Path
 import subprocess
 import sys
 import venv
 
-
 _log = logging.getLogger(__name__)
 
 
-def ensure_venv():
+def ensure_venv() -> str:
     """Create .venv and install package if it doesn't exist or is incomplete."""
     venv_path = ".venv"
-    pip = os.path.join(venv_path, "bin", "pip")
-    python = os.path.join(venv_path, "bin", "python")
+    pip = str(Path(venv_path, "bin", "pip"))
+    python = str(Path(venv_path, "bin", "python"))
 
-    if not os.path.exists(venv_path):
+    if not Path(venv_path).exists():
         _log.warning("Creating virtual environment...")
         venv.create(venv_path, with_pip=True)
         subprocess.check_call([pip, "install", "--upgrade", "pip"])
@@ -36,7 +37,7 @@ def ensure_venv():
     return python
 
 
-def main():
+def main() -> int:
     python = ensure_venv()
     # Run pytest under xvfb
     cmd = [
@@ -48,10 +49,11 @@ def main():
         "-p",
         "no:cacheprovider",
         "-q",
-    ] + sys.argv[1:]
+        *sys.argv[1:],
+    ]
     env = os.environ.copy()
     env.pop("DISPLAY", None)  # unset DISPLAY like "env -u DISPLAY"
-    result = subprocess.run(cmd, env=env)
+    result = subprocess.run(cmd, env=env, check=False)
     return result.returncode
 
 
