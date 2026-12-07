@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2023-08-22T18:11:37.527Z" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36" etag="0olIT6wjvbmV1MDH4mnX" version="21.6.9" type="device">
+  <diagram name="Page-1" id="ByHwjhXYzWFU9m0dng50">
+    <mxGraphModel dx="1430" dy="753" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="60_8Hu65HhzC94KNDSKq-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=24;" edge="1" parent="1" source="60_8Hu65HhzC94KNDSKq-1" target="60_8Hu65HhzC94KNDSKq-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60_8Hu65HhzC94KNDSKq-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=24;" edge="1" parent="1" source="60_8Hu65HhzC94KNDSKq-1" target="60_8Hu65HhzC94KNDSKq-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60_8Hu65HhzC94KNDSKq-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=24;" edge="1" parent="1" source="60_8Hu65HhzC94KNDSKq-1" target="60_8Hu65HhzC94KNDSKq-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="60_8Hu65HhzC94KNDSKq-1" value="Game Engine" style="rounded=0;whiteSpace=wrap;html=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="325" y="30" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="60_8Hu65HhzC94KNDSKq-2" value="Transformations" style="rounded=0;whiteSpace=wrap;html=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="570" y="220" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="60_8Hu65HhzC94KNDSKq-3" value="Input Handling" style="rounded=0;whiteSpace=wrap;html=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="80" y="220" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="60_8Hu65HhzC94KNDSKq-4" value="Rendering Engine" style="rounded=0;whiteSpace=wrap;html=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="325" y="220" width="200" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
