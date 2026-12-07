@@ -1,0 +1,10 @@
+# Long words that the README of leisure-watch needs (see ~/src/utils/plain_docs).
+lang: en
+terms:
+  leisure:
+    means: You spend leisure time on games, clips, the web, or chat, not on work.
+  budget:
+    forms: [budget]
+    means: The budget caps the time that you may spend on leisure each day.
+  focus:
+    means: The window with focus takes the keys that you type.
