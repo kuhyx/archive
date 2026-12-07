@@ -1,0 +1,116 @@
+name: home_inventory
+description: >-
+  Offline-first household inventory: what you own, where it is, what is
+  running low, and what you need to buy or can sell. CRDT-synced between
+  phone and desktop through a private GitHub repo used as dumb storage.
+publish_to: 'none'
+# The build number is deliberately far above CI's counter. CI overrides it with
+# `--build-number=${{ github.run_number }}` on every release build, so this
+# value only ever reaches a LOCAL build — and a local build has to out-rank the
+# CI-built APK already on the phone or `adb install -r` refuses it as a
+# downgrade. Left at +1 it always loses, which makes local install-over
+# impossible rather than merely awkward. Raise it, never lower it.
+version: 0.1.0+61
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  # Shared CRDT log + GitHub-as-storage sync, pinned to the same tag the
+  # other consumers (todo, diet_guard) use. Never track a branch: a library
+  # change would then break the app with no local diff to explain it.
+  crdt_sync:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: crdt_sync_dart-v0.14.2
+      path: crdt_sync_dart
+  # End-to-end encryption bootstrap (keystore passphrase + key cache) and the
+  # text-free lock button; Flutter-only, so SyncService stays pure Dart.
+  crdt_sync_flutter:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: crdt_sync_flutter-v0.9.2
+      path: crdt_sync_flutter
+
+  cupertino_icons: 2.0.0
+
+  # Export/import file plumbing (Save-as picker, open picker), shared.
+  data_transfer_flutter:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: data_transfer_flutter-v0.2.4
+      path: data_transfer_flutter
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: 11.2.0
+
+  github_device_auth:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: github_device_auth-v0.5.1
+      path: github_device_auth
+  # One-tap sign-in for the sync account (AccountManager, no Play Services).
+  # App-side only: crdt_sync stays pure Dart so it keeps working on Linux
+  # desktop and headless.
+  google_account_token:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: google_account_token-v0.1.0
+      path: google_account_token
+  http: 1.6.0
+  idb_shim: 2.11.3
+  # The shared kuhy credit logo (tap → "Created by kuhy" panel → tap opens
+  # https://kuhy.duckdns.org). No text in the closed state; the app keeps its
+  # no-words guarantee.
+  kuhy_credit:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: kuhy-credit-v0.3.2
+      path: kuhy_credit/flutter
+  # Flutter 3.50 deprecates package:flutter/material.dart; new crdt_sync_flutter
+  # / sync_settings_ui are built on this alternative Material implementation.
+  material_ui: 1.11.1
+  # For @immutable on the pure-Dart models. Deliberately not
+  # `package:flutter/foundation.dart`, which exports the same annotation: the
+  # models are reachable from `tool/sync_smoke.dart`, which runs under plain
+  # `dart run` and cannot load the Flutter SDK.
+  meta: 1.19.0
+  path: 1.9.1
+  path_provider: 2.1.6
+  shared_preferences: 2.5.6
+  # Shared "Sync settings" screen (Firebase + Backup), identical in shape
+  # across every kuhy app that syncs. GitHub mirror stays app-local (see
+  # lib/screens/github_mirror_screen.dart) since here it also triggers a real
+  # inventory sync, not just a settings save.
+  sync_settings_ui:
+    git:
+      url: https://github.com/kuhyx/utils
+      ref: sync_settings_ui-v0.8.6
+      path: sync_settings_ui
+  url_launcher: 6.3.3
+  uuid: 4.6.0
+
+dev_dependencies:
+  fake_async: 1.3.3
+  # Platform-interface packages let widget tests fake the picker/launcher
+  # instead of reaching a real platform channel — which is what keeps the
+  # settings-screen paths genuinely covered rather than `coverage:ignore`d.
+  file_selector_platform_interface: 2.7.0
+  flutter_launcher_icons: 0.14.4
+  flutter_test:
+    sdk: flutter
+  plugin_platform_interface: 2.1.8
+  url_launcher_platform_interface: 2.3.2
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#211D1B"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/icon_monochrome.png"
+  min_sdk_android: 21
