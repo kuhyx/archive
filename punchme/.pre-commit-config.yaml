@@ -1,0 +1,225 @@
+# Pre-commit configuration for punchme.
+#
+# Install:  scripts/install_hooks.sh
+# Run:      pre-commit run --all-files
+#
+# Only NON-MUTATING checks belong here. A hook that rewrites a tracked file
+# (the patch-version bump) runs from the wrapper hook installed by
+# scripts/install_hooks.sh instead -- rewriting pubspec.yaml inside
+# pre-commit's stash window makes its `git apply` conflict and silently drops
+# the developer's uncommitted edits.
+
+default_stages: [pre-commit]
+fail_fast: true
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=2000]
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: local
+    hooks:
+
+      - id: md-naming
+        name: markdown naming convention
+        entry: scripts/check_md_naming.sh
+        language: system
+        files: \.(md|markdown)$
+
+      - id: plain-docs
+        name: plain docs (short words, short lines, active voice, S-V-O)
+        entry: scripts/check_plain_docs.sh
+        language: system
+        files: \.(md|markdown|mdx|rst)$
+
+      - id: todo-closer
+        name: close Todo trailer tasks
+        entry: scripts/todo_hooks.sh closer
+        language: system
+        stages: [post-commit]
+        always_run: true
+        pass_filenames: false
+
+      - id: todo-import-pr-merge
+        name: import PR Todo sections (pull)
+        entry: scripts/todo_hooks.sh import-pr post-merge
+        language: system
+        stages: [post-merge]
+        always_run: true
+        pass_filenames: false
+
+      - id: todo-import-pr-rewrite
+        name: import PR Todo sections (pull --rebase)
+        entry: scripts/todo_hooks.sh import-pr post-rewrite
+        language: system
+        stages: [post-rewrite]
+        always_run: true
+        pass_filenames: false
+
+      # Every dependency on its ecosystem's newest STABLE release, exact-pinned
+      # so the question is mechanically answerable at all.
+      #
+      # `files:` is what keeps this cheap: a commit touching only Dart makes
+      # ZERO network requests, and a manifest commit mostly hits a 6h cache.
+      #
+      # Deliberately WITHOUT --strict. Offline the gate degrades to its cached
+      # answer and passes with a loud banner; `--no-verify` is banned, so a
+      # hook that hard-failed on a flaky connection would leave no way to
+      # commit. This local hook is the only freshness gate: GitHub CI does not
+      # run it. For a full online sweep run
+      # `scripts/check_dependency_freshness.sh --all --strict` by hand.
+      - id: dependency-freshness
+        name: dependencies on newest stable
+        entry: scripts/check_dependency_freshness.sh
+        language: system
+        pass_filenames: true
+        files: >-
+          (pubspec\.(yaml|lock)|pyproject\.toml|requirements.*\.txt|uv\.lock
+          |package\.json|package-lock\.json|pnpm-lock\.yaml
+          |Cargo\.(toml|lock)|go\.(mod|sum)
+          |\.fvmrc|\.nvmrc|\.python-version)$
+
+      # Minutes-long, so pre-push; split into <60 s steps, run in this order.
+      - id: ci-mirror-setup
+        name: CI mirror 1 (clean, pub get)
+        entry: bash scripts/ci_mirror.sh setup
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-format
+        name: CI mirror 3 (format)
+        entry: bash scripts/ci_mirror.sh format
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-test-1
+        name: CI mirror 4 (tests, shard 1/6)
+        entry: bash scripts/ci_mirror.sh test --shard 0/6
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-test-2
+        name: CI mirror 5 (tests, shard 2/6)
+        entry: bash scripts/ci_mirror.sh test --shard 1/6
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-test-3
+        name: CI mirror 6 (tests, shard 3/6)
+        entry: bash scripts/ci_mirror.sh test --shard 2/6
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-test-4
+        name: CI mirror 7 (tests, shard 4/6)
+        entry: bash scripts/ci_mirror.sh test --shard 3/6
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-test-5
+        name: CI mirror 8 (tests, shard 5/6)
+        entry: bash scripts/ci_mirror.sh test --shard 4/6
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-test-6
+        name: CI mirror 9 (tests, shard 6/6)
+        entry: bash scripts/ci_mirror.sh test --shard 5/6
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-build-config
+        name: CI mirror 11 (apk config)
+        entry: bash scripts/ci_mirror.sh build-stage config
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-build-dart
+        name: CI mirror 12 (apk dart AOT)
+        entry: bash scripts/ci_mirror.sh build-stage dart
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-build-kotlin
+        name: CI mirror 13 (apk kotlin)
+        entry: bash scripts/ci_mirror.sh build-stage kotlin
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-build-plugins
+        name: CI mirror 14 (apk plugin javac)
+        entry: bash scripts/ci_mirror.sh build-stage plugins
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-build-shrink
+        name: CI mirror 15 (apk R8)
+        entry: bash scripts/ci_mirror.sh build-stage shrink
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+      - id: ci-mirror-build-assemble
+        name: CI mirror 16 (apk assemble)
+        entry: bash scripts/ci_mirror.sh build-stage assemble
+        language: system
+        pass_filenames: false
+        always_run: true
+        require_serial: true
+        stages: [manual]
+
+  - repo: local
+    hooks:
+      # The only pre-push hook. Everything that used to run here is now
+      # `stages: [manual]` -- run on demand with `scripts/check_gate_stamp.sh
+      # full`, and by CI on every push. finish_auto.sh stamps HEAD after its
+      # gate; a tree without that receipt cannot leave the machine.
+      - id: gate-stamp
+        name: pushed tree passed the local gate (stamp check)
+        entry: scripts/check_gate_stamp.sh check
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+      - id: repo-contract
+        name: repo contract (CLAUDE.md Commands + test_changed)
+        entry: scripts/check_repo_contract.sh
+        language: system
+        pass_filenames: false
+        files: ^(CLAUDE\.md|AGENTS\.md|scripts/test_changed\.sh)$|(^|/)(AndroidManifest\.xml|build\.gradle(\.kts)?|strings\.xml|pubspec\.yaml|repo-contract\.toml|[^/]+\.desktop|assets/icon/[^/]+\.png)$
