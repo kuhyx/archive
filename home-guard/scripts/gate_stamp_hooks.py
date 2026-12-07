@@ -10,9 +10,9 @@ declares `stages:` containing `manual`. Used by
 Output: one hook id per line.
 """
 
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
 
 
 def manual_hook_ids(config_path):
