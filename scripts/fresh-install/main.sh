@@ -298,7 +298,6 @@ sudo scripts/features/setup_activitywatch.sh
 sudo scripts/utils/setup_media_organizer.sh
 sudo scripts/digital_wellbeing/setup_pc_startup_monitor.sh
 yes | sudo scripts/setup_periodic_system.sh
-sudo scripts/setup_thorium_startup.sh
 yes | protonup
 yes | sudo pacman -Syuu
 

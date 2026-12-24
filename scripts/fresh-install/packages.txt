@@ -90,7 +90,6 @@ gst-plugins-base
 libgphoto2
 lapacke
 opencv
-cuda
 vulkan-validation-layers
 libltc
 libavtp
@@ -194,7 +193,6 @@ protobuf
 lapacke
 vulkan-utility-libraries
 vulkan-validation-layers
-cuda
 libltc
 libavtp
 chromaprint
@@ -225,7 +223,6 @@ bluez
 lynx
 pacman
 mold
-thorium-browser-bin
 glu
 mupdf
 exiv2
@@ -262,4 +259,3 @@ jq
 iw
 deluge
 nvm
-unityhub-beta
