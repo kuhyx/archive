@@ -102,7 +102,7 @@ packages:
     description:
       path: crdt_sync_dart
       ref: "crdt_sync_dart-v0.14.2"
-      resolved-ref: "af37d4e8b5e9e0dba594455e36d48641f2c62cf2"
+      resolved-ref: af37d4e8b5e9e0dba594455e36d48641f2c62cf2
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.14.2"
@@ -152,7 +152,7 @@ packages:
     description:
       path: data_transfer_flutter
       ref: "data_transfer_flutter-v0.2.4"
-      resolved-ref: "a4ef8329416380422b5b523da31acf3961b77258"
+      resolved-ref: a4ef8329416380422b5b523da31acf3961b77258
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.2.4"
@@ -487,7 +487,7 @@ packages:
     description:
       path: "kuhy_credit/flutter"
       ref: "kuhy-credit-v0.3.2"
-      resolved-ref: 82a257ec8237d74c8b3551a56d6ed12aae657c0b
+      resolved-ref: "82a257ec8237d74c8b3551a56d6ed12aae657c0b"
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.3.2"

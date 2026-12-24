@@ -243,7 +243,7 @@ packages:
     description:
       path: "kuhy_credit/flutter"
       ref: "kuhy-credit-v0.3.2"
-      resolved-ref: 82a257ec8237d74c8b3551a56d6ed12aae657c0b
+      resolved-ref: "82a257ec8237d74c8b3551a56d6ed12aae657c0b"
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.3.2"
@@ -372,7 +372,7 @@ packages:
     description:
       path: platform_location
       ref: "platform_location-v0.1.0"
-      resolved-ref: 506e05cfe42387af466676ec8f2b7daf745f1212
+      resolved-ref: "506e05cfe42387af466676ec8f2b7daf745f1212"
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.1.0"

@@ -187,7 +187,7 @@ packages:
     description:
       path: "kuhy_credit/flutter"
       ref: "kuhy-credit-v0.3.2"
-      resolved-ref: 82a257ec8237d74c8b3551a56d6ed12aae657c0b
+      resolved-ref: "82a257ec8237d74c8b3551a56d6ed12aae657c0b"
       url: "https://github.com/kuhyx/utils"
     source: git
     version: "0.3.2"
