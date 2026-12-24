@@ -10,9 +10,12 @@
  * left-to-right scan is a few lines shorter, but it binds the "d" of a query
  * like "die" to the "d" that ends "Weighted", which both under-scores the right
  * answer and underlines the wrong letters.
+ *
+ * A query that no name holds is compared letter by letter instead, so a typo
+ * still finds its die and the list is never empty. `@kuhyx/ts-core` does the
+ * same for longer texts, but its 840 packed bytes push the page over the
+ * first-response budget (scripts/one-response.ts).
  */
-
-import { fuzzySearch } from "@kuhyx/ts-core";
 
 export interface FuzzyMatch<T> {
   readonly item: T;
@@ -123,13 +126,53 @@ export function fuzzyMatch(query: string, haystack: string): Alignment | null {
   return { score: best.score - target.length * LENGTH_PENALTY, indices: best.indices };
 }
 
+/** The rows of the keyboard, padded so that keys touch when their places differ by 1, 10 or 11. */
+const KEYS = "qwertyuiop asdfghjkl  zxcvbnm";
+
+/** What one wrong letter costs: half as much when its key touches the right one. */
+function wrongKeyCost(typed: string, wanted: string): number {
+  if (typed === wanted) {
+    return 0;
+  }
+  const gap = Math.abs(KEYS.indexOf(typed) - KEYS.indexOf(wanted));
+  return gap === 1 || gap === 10 || gap === 11 ? 2 : 4;
+}
+
+/**
+ * How far a query is from the nearest stretch of a name.
+ *
+ * An edit distance that is free to start and stop anywhere in the name. A missed
+ * or an extra letter costs 3, two swapped letters 2.
+ */
+function slipCost(query: string, name: string): number {
+  let previous: number[] = [];
+  let row = Array.from({ length: name.length + 1 }, () => 0);
+  for (let i = 0; i < query.length; i += 1) {
+    const next = [row[0] + 3];
+    for (let k = 1; k <= name.length; k += 1) {
+      const swapped = query[i] === name[k - 2] && query[i - 1] === name[k - 1];
+      next.push(
+        Math.min(
+          row[k] + 3,
+          next[k - 1] + 3,
+          row[k - 1] + wrongKeyCost(query[i], name[k - 1]),
+          swapped ? previous[k - 2] + 2 : Infinity,
+        ),
+      );
+    }
+    previous = row;
+    row = next;
+  }
+  return Math.min(...row);
+}
+
 /**
  * Filter and rank a list by fuzzy name match.
  *
  * @param query - What the user typed. An empty query keeps the original order.
  * @param items - The items to search.
  * @param key - Extracts the searchable string from an item.
- * @returns Matching items, best first.
+ * @returns Matching items, best first; with no match, the closest ones.
  */
 export function fuzzyFilter<T>(
   query: string,
@@ -140,14 +183,15 @@ export function fuzzyFilter<T>(
   for (const item of items) {
     const match = fuzzyMatch(query, key(item));
     if (match) {
-      matches.push({ item, score: match.score, indices: match.indices });
+      matches.push({ item, ...match });
     }
   }
-  if (query.trim().length === 0) {
-    return matches;
+  if (matches.length > 0) {
+    return matches.sort((a, b) => b.score - a.score);
   }
-  if (matches.length === 0) {
-    return fuzzySearch(query, items, (item) => [key(item)]).map((item) => ({ item, score: 0, indices: [] }));
-  }
-  return matches.sort((a, b) => b.score - a.score);
+  const typed = query.trim().toLowerCase();
+  return items
+    .map((item) => ({ item, score: -slipCost(typed, key(item).toLowerCase()), indices: [] }))
+    .sort((a, b) => b.score - a.score)
+    .filter((match, at) => at === 0 || match.score > -typed.length);
 }

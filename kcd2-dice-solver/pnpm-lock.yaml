@@ -169,9 +169,6 @@ importers:
 
   .:
     dependencies:
-      '@kuhyx/ts-core':
-        specifier: github:kuhyx/utils#ts_core-v0.2.0&path:/ts_core
-        version: https://codeload.github.com/kuhyx/utils/tar.gz/3a10d879f43694e64fb3554a86197ba17463f7e0#path:/ts_core
       '@kuhyx/web-ui':
         specifier: github:kuhyx/utils#web_ui-v0.5.0&path:/web_ui
         version: https://codeload.github.com/kuhyx/utils/tar.gz/decf5824e609b099f9455be93c4d09b4c1fd6cae#path:/web_ui(astro@7.4.7(yaml@2.9.1))
@@ -727,11 +724,6 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
-
-  '@kuhyx/ts-core@https://codeload.github.com/kuhyx/utils/tar.gz/3a10d879f43694e64fb3554a86197ba17463f7e0#path:/ts_core':
-    resolution: {gitHosted: true, integrity: sha512-n5y8GKSqFlWD11OXHbVD6CwJCg3NDni6/sYShWZGuRkgSNiniGGeqgOoPDVdDsyE2r5qEW2eGz/VH24b1vuZ3Q==, path: /ts_core, tarball: https://codeload.github.com/kuhyx/utils/tar.gz/3a10d879f43694e64fb3554a86197ba17463f7e0}
-    version: 0.2.0
-    engines: {node: '>=24', pnpm: '>=10'}
 
   '@kuhyx/web-ui@https://codeload.github.com/kuhyx/utils/tar.gz/decf5824e609b099f9455be93c4d09b4c1fd6cae#path:/web_ui':
     resolution: {gitHosted: true, integrity: sha512-Uf0AXSh0DaeI/mC7UpgpGrty1g0FlLOIUBtYh1I/qSWiJ/oQeUKoAHfOW/eTJzWurVFLTQMQgP4DFfmBgaz1fw==, path: /web_ui, tarball: https://codeload.github.com/kuhyx/utils/tar.gz/decf5824e609b099f9455be93c4d09b4c1fd6cae}
@@ -3117,8 +3109,6 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
-
-  '@kuhyx/ts-core@https://codeload.github.com/kuhyx/utils/tar.gz/3a10d879f43694e64fb3554a86197ba17463f7e0#path:/ts_core': {}
 
   '@kuhyx/web-ui@https://codeload.github.com/kuhyx/utils/tar.gz/decf5824e609b099f9455be93c4d09b4c1fd6cae#path:/web_ui(astro@7.4.7(yaml@2.9.1))':
     dependencies:

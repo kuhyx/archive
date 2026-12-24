@@ -52,8 +52,17 @@ describe("fuzzyFilter", () => {
     expect(result[0]?.item.id).toBe("painters_b");
   });
 
-  it("forgives a slip, and shows the closest name when none matches", () => {
-    expect(fuzzyFilter("wieghted", DICE, byName)[0]?.item.name).toBe("Weighted die");
-    expect(fuzzyFilter("qqqq", DICE, byName).length).toBeGreaterThan(0);
+  it.each([
+    ["swapped letters", "wieghted"],
+    ["a missed and a wrong letter", "weihtef"],
+    ["an extra letter", "weightted"],
+    ["a neighbouring key", "weightrd"],
+  ])("forgives %s", (_slip, query) => {
+    expect(fuzzyFilter(query, DICE, byName)[0]?.item.id).toBe("weighted");
+  });
+
+  it("shows the closest name when nothing is near, and nothing for no items", () => {
+    expect(fuzzyFilter("qqqq", DICE, byName)).toHaveLength(1);
+    expect(fuzzyFilter("qqqq", [], byName)).toEqual([]);
   });
 });
