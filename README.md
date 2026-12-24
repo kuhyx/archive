@@ -15,7 +15,6 @@ My public repos that are no longer worked on. Each one lives in its own folder w
 | [build-your-x](build-your-x/) | Build-your-own-x difficulty ladder + crdt_sync-backed progress tracker, and the builds themselves | 2026-10-11 | was already archived |
 | [car-rental-sim](car-rental-sim/) |  | 2026-11-10 | was already archived |
 | [cyberpunk-mods](cyberpunk-mods/) |  | 2026-11-02 | was already archived |
-| [diskmap](diskmap/) |  | 2026-12-06 | last real work 2026-11-20 |
 | [dread-grid](dread-grid/) | Five horror concepts x three perspectives: 15 small Godot 4 games | 2026-11-02 | was already archived |
 | [engineer-thesis-WUT](engineer-thesis-WUT/) |  | 2024-02-15 | was already archived; cut to a tenth of its size, see its REMOVED_FILES.md |
 | [flax-editor-mcp](flax-editor-mcp/) | MCP server for controlling the Flax Engine editor via an in-process C# EditorPlugin | 2026-11-02 | was already archived |
