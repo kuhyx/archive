@@ -12,6 +12,8 @@
  * answer and underlines the wrong letters.
  */
 
+import { fuzzySearch } from "@kuhyx/ts-core";
+
 export interface FuzzyMatch<T> {
   readonly item: T;
   readonly score: number;
@@ -143,6 +145,9 @@ export function fuzzyFilter<T>(
   }
   if (query.trim().length === 0) {
     return matches;
+  }
+  if (matches.length === 0) {
+    return fuzzySearch(query, items, (item) => [key(item)]).map((item) => ({ item, score: 0, indices: [] }));
   }
   return matches.sort((a, b) => b.score - a.score);
 }

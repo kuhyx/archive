@@ -106,11 +106,13 @@ describe("<dice-list>", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
   });
 
-  it("says so when nothing matches, and recovers", () => {
+  it("keeps the closest die when nothing matches, and recovers", () => {
     const { list } = diceList("qqqqq");
-    expect(screen.getByText("No die matches “qqqqq”.")).toBeInTheDocument();
+    const kept = screen.getAllByRole("listitem").length;
+    expect(kept).toBeGreaterThan(0);
+    expect(kept).toBeLessThan(DICE.length);
     list.update("", {});
-    expect(screen.queryByText(/No die matches/)).not.toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(DICE.length);
   });
 
   it("marks owned rows, tags wildcard dice, and shows the count", () => {

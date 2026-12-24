@@ -67,8 +67,9 @@ describe("fuzzyFilter", () => {
     expect(results[0].item).toBe("Painter's die B");
   });
 
-  it("drops non-matches", () => {
-    expect(fuzzyFilter("zzzz", names, (name) => name)).toHaveLength(0);
+  it("drops non-matches, but never the closest name", () => {
+    expect(fuzzyFilter("paintb", names, (name) => name).map((result) => result.item)).not.toContain("Ordinary die");
+    expect(fuzzyFilter("zzzz", names, (name) => name).length).toBeGreaterThan(0);
   });
 
   it("keeps the original order for an empty query", () => {

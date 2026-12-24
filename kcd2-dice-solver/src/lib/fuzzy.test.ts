@@ -52,7 +52,8 @@ describe("fuzzyFilter", () => {
     expect(result[0]?.item.id).toBe("painters_b");
   });
 
-  it("returns nothing when no name matches", () => {
-    expect(fuzzyFilter("qqqq", DICE, byName)).toEqual([]);
+  it("forgives a slip, and shows the closest name when none matches", () => {
+    expect(fuzzyFilter("wieghted", DICE, byName)[0]?.item.name).toBe("Weighted die");
+    expect(fuzzyFilter("qqqq", DICE, byName).length).toBeGreaterThan(0);
   });
 });

@@ -23,13 +23,12 @@ export class DiceList extends HTMLElement {
   readonly #rows: Row[] = [];
   // `role="list"`: list-style:none makes Safari/VoiceOver drop list semantics.
   readonly #list = h("ul", { class: "die-list", role: "list" });
-  readonly #empty = h("p", { class: "empty", hidden: "" });
   #query: string | null = null;
 
   update(query: string, counts: Readonly<Record<string, number>>): void {
     if (this.#rows.length === 0) {
       this.#rows.push(...DICE.map((die) => this.#buildRow(die)));
-      this.replaceChildren(this.#list, this.#empty);
+      this.replaceChildren(this.#list);
     }
     // Rows move only when the query changes, so focus survives count edits.
     if (query !== this.#query) {
@@ -45,9 +44,6 @@ export class DiceList extends HTMLElement {
 
   #filter(query: string): void {
     const matches = fuzzyFilter(query, this.#rows, (row) => row.die.name);
-    this.#empty.hidden = matches.length > 0;
-    this.#list.hidden = matches.length === 0;
-    this.#empty.textContent = matches.length > 0 ? "" : `No die matches “${query}”.`;
     this.#list.replaceChildren(
       ...matches.map(({ item: row, indices }) => {
         row.name.replaceChildren(...highlightName(row.die.name, indices));
