@@ -1,18 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Tomato body -->
-  <ellipse cx="128" cy="148" rx="100" ry="90" fill="#e74c3c"/>
-  <!-- Highlight -->
-  <ellipse cx="100" cy="120" rx="30" ry="40" fill="#ec7063" opacity="0.5"/>
-  <!-- Stem -->
-  <rect x="120" y="52" width="16" height="24" rx="4" fill="#27ae60"/>
-  <!-- Leaf -->
-  <path d="M136 64 Q160 40 156 62 Q150 72 136 68Z" fill="#2ecc71"/>
-  <!-- Clock face -->
-  <circle cx="128" cy="152" r="50" fill="none" stroke="#fff" stroke-width="4" opacity="0.85"/>
-  <!-- Minute hand -->
-  <line x1="128" y1="152" x2="128" y2="112" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
-  <!-- Hour hand -->
-  <line x1="128" y1="152" x2="152" y2="140" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
-  <!-- Center dot -->
-  <circle cx="128" cy="152" r="4" fill="#fff" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#211D1B"/>
+  <g fill="none" stroke="#B8862E" stroke-width="78.9129" stroke-linecap="round" stroke-linejoin="round" transform="translate(44.8522,57.6258) scale(0.912398)">
+    <path fill="#B8862E" stroke="none" fill-rule="evenodd" d="M 512 372 C 640 312 832 380 832 592 C 832 768 696 860 512 860 C 328 860 192 768 192 592 C 192 380 384 312 512 372 Z M 480 464 L 544 464 L 544 600 L 664 600 L 664 664 L 480 664 Z"/>
+    <path fill="#B8862E" stroke="none" d="M 512 316 Q 408 268 328 292 Q 376 204 468 220 L 488 136 L 552 136 L 556 220 Q 648 204 696 292 Q 616 268 512 316 Z"/>
+  </g>
 </svg>

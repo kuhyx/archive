@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g fill="none" stroke="#B8862E" stroke-width="87.9655" stroke-linecap="round" stroke-linejoin="round" transform="translate(92.9266,73.2826) scale(0.818503)">
+    <path fill="#B8862E" stroke="none" fill-rule="evenodd" d="M 212 248 Q 512 184 812 248 L 812 488 Q 812 744 512 856 Q 212 744 212 488 Z M 296 448 A 80 80 0 0 1 456 448 Z M 568 448 A 80 80 0 0 1 728 448 Z M 328 552 Q 512 632 696 552 Q 664 728 512 728 Q 360 728 328 552 Z"/>
+  </g>
+</svg>
