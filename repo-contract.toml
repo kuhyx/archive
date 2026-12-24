@@ -3,3 +3,7 @@
 # Browser version for kuhy.duckdns.org/apps (rules: ~/src/utils/site_app/CLAUDE.md).
 [site_app]
 skip = "old repos kept for their history, no longer worked on"
+
+# Launcher names and icons (rules: ~/src/utils/repo_contract/README.md): kuhy, 2026-12-24, "exempt".
+[launcher]
+skip = "old apps kept for their history, no longer worked on"
